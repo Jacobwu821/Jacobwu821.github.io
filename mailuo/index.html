@@ -9,8 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090e1a'/%3E%3Cpath d='M9 22 16 9l8 9-15 4z' fill='none' stroke='%236fa5ff' stroke-width='1.6'/%3E%3Ccircle cx='9' cy='22' r='3' fill='%233fd3bd'/%3E%3Ccircle cx='16' cy='9' r='3.4' fill='%23ffc247'/%3E%3Ccircle cx='24' cy='18' r='3' fill='%236fa5ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Nunito:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
-<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <script defer src="vendor/katex/katex.min.js"></script>
 <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
@@ -131,21 +130,6 @@ button.chip:hover{border-color:var(--ink-3)}
 /* ---------- stage ---------- */
 .stage{flex:1;min-width:0;position:relative;overflow:hidden;background:radial-gradient(900px 600px at 55% 40%,var(--glow),transparent 70%),var(--bg)}
 .view{position:absolute;inset:0}
-#bg3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s}
-#bg3d.on{opacity:1}
-#lab3d{position:absolute;inset:0;overflow:hidden;z-index:2;display:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-#lab3d.grabbing{cursor:grabbing}
-.stage.is3d #lab3d{display:block}
-.stage.is3d #cv,.stage.is3d #btnLink,.stage.is3d #btnRelay{display:none}
-.stage.is3d #bg3d{opacity:1}
-.l3{position:absolute;left:0;top:0;width:178px;margin-left:-89px;text-align:center;font:500 12px/1.3 var(--font-body);color:var(--ink-2);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 7px var(--bg),0 0 12px var(--bg);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;transform-origin:top center;will-change:transform,opacity;cursor:pointer}
-.l3:hover,.l3.sel{color:var(--ink)}
-.l3.sel{font-weight:600}
-.l3.up{transform-origin:bottom center}
-.stage.night .l3{color:#b4c0d6;text-shadow:0 0 3px #04060e,0 0 3px #04060e,0 0 7px #04060e,0 0 12px #04060e}
-.stage.night .l3:hover,.stage.night .l3.sel{color:#fff}
-.stage.night .hint{color:#8090ad}
-.stage:not(.is3d) #modelTool{display:none}
 #cv{position:absolute;inset:0;touch-action:none;cursor:grab;display:block}
 #cv.grabbing{cursor:grabbing}
 .float{position:absolute;display:flex;gap:8px;z-index:5}
@@ -314,46 +298,6 @@ table.list{width:100%;border-collapse:separate;border-spacing:0;background:var(-
   .rel-row{flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* ---------- 田园 theme: frosted glass panels over a soft pastel sky; cream, grass green, sky blue, sakura pink, wheat gold ---------- */
-:root[data-theme="meadow"]{
-  --bg:#fbf5e8; --surface:rgba(255,252,245,.52); --raise:rgba(255,255,255,.6); --sunk:rgba(150,170,120,.13);
-  --ink:#4b3f34; --ink-2:#7a6a58; --ink-3:#a8977f; --line:rgba(150,125,95,.22); --line-2:rgba(150,125,95,.12);
-  --grid:rgba(120,160,100,.22); --glow:rgba(255,215,160,.3);
-  --accent:#f7b84b; --accent-ink:#4a3000; --accent-text:#b77812; --accent-soft:rgba(247,184,75,.22);
-  --c-paper:#5d9fdc; --c-concept:#5fb46a; --c-method:#a081df; --c-question:#ec7fa6;
-  --good:#5fb46a; --bad:#e97575;
-  --shadow:0 2px 6px rgba(130,105,70,.08),0 16px 36px rgba(130,105,70,.16);
-  --font-display:"Nunito","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
-  --font-body:"Nunito","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
-  color-scheme:light;
-}
-:root[data-theme="meadow"] body{background:
-  radial-gradient(38vw 30vw at 6% 10%,rgba(246,205,214,.4),transparent 70%),radial-gradient(36vw 28vw at 94% 6%,rgba(190,215,232,.45),transparent 70%),
-  radial-gradient(44vw 34vw at 88% 96%,rgba(200,222,184,.45),transparent 70%),radial-gradient(40vw 30vw at 12% 92%,rgba(245,226,184,.42),transparent 70%),#f8f4ec}
-:root[data-theme="meadow"] .stage{background:linear-gradient(175deg,#d5ecf8 0%,#eef8f3 52%,#f6f4dc 100%)}
-:root[data-theme="meadow"] #viewList{background:transparent}
-:root[data-theme="meadow"] .top,:root[data-theme="meadow"] .rail{background:rgba(255,252,245,.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border-color:rgba(255,255,255,.75)}
-:root[data-theme="meadow"] :is(.panel,.tool,.dlg,.banner,.tip,.relpop,table.list){background:rgba(255,255,255,.56);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.8);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.9)}
-:root[data-theme="meadow"] :is(.drop,.menu){background:rgba(255,252,246,.96)}
-:root[data-theme="meadow"] .panel{border-radius:20px}
-:root[data-theme="meadow"] .tool{border-radius:18px}
-:root[data-theme="meadow"] :is(.btn,.seg,.seg button,.search input,.tool-btn,.tool .icon-btn,.icon-btn){border-radius:999px}
-:root[data-theme="meadow"] .seg{background:rgba(255,255,255,.4)}
-:root[data-theme="meadow"] .seg button[aria-pressed="true"],:root[data-theme="meadow"] .seg button[aria-checked="true"]{background:#fff;box-shadow:0 2px 8px rgba(130,105,70,.16)}
-:root[data-theme="meadow"] .btn{background:rgba(255,255,255,.7)}
-:root[data-theme="meadow"] .btn.primary{background:linear-gradient(135deg,#ffd77f,#ffae8f);color:#5a3500;box-shadow:0 4px 14px rgba(255,170,120,.35)}
-:root[data-theme="meadow"] .search input{background:rgba(255,255,255,.55)}
-:root[data-theme="meadow"] .search input:focus{background:#fff}
-:root[data-theme="meadow"] .brand-name,:root[data-theme="meadow"] .stat-n{font-weight:800}
-:root[data-theme="meadow"] .scrim{background:rgba(250,238,220,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-:root[data-theme="meadow"] .toast{background:rgba(75,63,52,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.stage.arch{background:#c9d3da}
-.stage.arch::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 95% at 50% 45%,transparent 55%,rgba(20,24,30,.28) 100%)} /* a lens vignette */
-.stage.arch .l3{width:150px;margin-left:-75px;padding:0 9px;border:4px solid transparent;border-radius:9px;-webkit-line-clamp:2;color:#2c3036;font:600 10.5px/1.35 var(--font-body);text-shadow:none;
-  background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 4px 14px rgba(20,30,40,.18)}
-.stage.arch .l3:hover,.stage.arch .l3.sel{background:rgba(255,255,255,.88);color:#111}
-.stage.arch .hint{color:rgba(255,255,255,.9);text-shadow:0 1px 3px rgba(0,0,0,.4)}
 </style>
 </head>
 <body>
@@ -375,7 +319,7 @@ table.list{width:100%;border-collapse:separate;border-spacing:0;background:var(-
   </div>
   <div class="top-actions">
     <button class="btn primary" id="btnNew"><i data-ic="plus" data-s="16"></i><span class="lbl-d">新建</span></button>
-    <button class="icon-btn" id="btnTheme" aria-label="切换主题"></button>
+    <button class="icon-btn" id="btnTheme" aria-label="切换明暗主题"></button>
     <button class="icon-btn" id="btnMenu" aria-label="更多" aria-haspopup="true"><i data-ic="more"></i></button>
     <div class="menu" id="menu" hidden>
       <button data-act="export"><i data-ic="down" data-s="16"></i>导出备份 (JSON)</button>
@@ -400,28 +344,18 @@ table.list{width:100%;border-collapse:separate;border-spacing:0;background:var(-
   <aside class="rail" id="rail" aria-label="筛选与统计"></aside>
   <div class="rail-scrim" id="railScrim"></div>
   <section class="stage" id="stage">
-    <canvas id="bg3d" aria-hidden="true"></canvas>
     <div class="view" id="viewGraph">
       <canvas id="cv" aria-label="文献关系图"></canvas>
-      <div id="lab3d"></div>
       <div class="float tl">
         <div class="tool"><div class="seg" id="layoutSeg" role="group" aria-label="布局">
-          <button data-layout="3d" aria-pressed="true">立体</button>
-          <button data-layout="tidy" aria-pressed="false">整齐</button>
+          <button data-layout="tidy" aria-pressed="true">整齐</button>
           <button data-layout="force" aria-pressed="false">力导向</button>
           <button data-layout="time" aria-pressed="false">时间轴</button>
-        </div></div>
-        <div class="tool" id="modelTool"><div class="seg" id="modelSeg" role="group" aria-label="立体模型" title="立体模型 (M)">
-          <button data-model="galaxy" aria-pressed="true">星系</button>
-          <button data-model="city" aria-pressed="false">城市</button>
-          <button data-model="atom" aria-pressed="false">原子</button>
-          <button data-model="arch" aria-pressed="false">建筑</button>
         </div></div>
         <div class="tool">
           <button class="tool-btn" id="btnLink" aria-pressed="false" title="连线模式 (L)"><i data-ic="link" data-s="16"></i>连线</button>
           <button class="tool-btn" id="btnLabels" aria-pressed="true" title="显示或隐藏标签" aria-label="标签"><i data-ic="label" data-s="16"></i><span class="lbl-d">标签</span></button>
           <button class="tool-btn" id="btnRelay" title="解除所有固定位置并重新排布" aria-label="重排"><i data-ic="relay" data-s="16"></i><span class="lbl-d">重排</span></button>
-          <button class="tool-btn" id="btn3d" aria-pressed="true" title="三维背景：近共心腔的驻波模式" aria-label="三维背景"><i data-ic="cube" data-s="16"></i><span class="lbl-d">3D</span></button>
         </div>
       </div>
       <div class="float br">
@@ -495,7 +429,6 @@ const I={
  plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
- flower:'<circle cx="12" cy="12" r="2.2"/><path d="M12 9.8C9.5 7.5 10 3.5 12 3.5s2.5 4 0 6.3zM12 14.2c2.5 2.3 2 6.3 0 6.3s-2.5-4 0-6.3zM9.8 12c-2.3 2.5-6.3 2-6.3 0s4-2.5 6.3 0zM14.2 12c2.3-2.5 6.3-2 6.3 0s-4 2.5-6.3 0z"/>',
  more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
  filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',
  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
@@ -508,7 +441,7 @@ const I={
  star:'<path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/>',
  swap:'<path d="M7 7h13l-3-3M17 17H4l3 3"/>',key:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/>',
  spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
- label:'<path d="M5 7h14M5 12h9M5 17h12"/>',cube:'<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',left:'<path d="m14 6-6 6 6 6"/>',right:'<path d="m10 6 6 6-6 6"/>',img:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/>',pin:'<path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7"/>',relay:'<path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
+ label:'<path d="M5 7h14M5 12h9M5 17h12"/>',left:'<path d="m14 6-6 6 6 6"/>',right:'<path d="m10 6 6 6-6 6"/>',img:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/>',pin:'<path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7"/>',relay:'<path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
 };
 const ic=(n,s=18)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
 $$('[data-ic]').forEach(el=>{el.outerHTML=ic(el.dataset.ic,+el.dataset.s||18)});
@@ -545,7 +478,7 @@ function defaultLink(a,b){
 /* ---------- data ---------- */
 let db={version:1,nodes:[],edges:[],demo:false,gone:[],libEdges:[]},libReady=false;
 let byId=new Map(), adj=new Map();
-const ui={view:'graph',layout:'3d',model:'galaxy',theme:null,labels:true,bg3d:true,q:'',sel:null,linkMode:false,sort:{key:'year',dir:-1},
+const ui={view:'graph',layout:'tidy',theme:null,labels:true,q:'',sel:null,linkMode:false,sort:{key:'year',dir:-1},
   f:{types:new Set(Object.keys(TYPES)),status:new Set(Object.keys(STATUS)),tags:new Set(),y0:null,y1:null}};
 const undoStack=[];
 
@@ -593,7 +526,7 @@ async function syncLibrary(){
 }
 let saveT=0;
 function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(LS_DB,JSON.stringify(db))}catch(e){toast('保存失败：浏览器存储不可用，请先导出备份',{bad:true})}},200)}
-function saveUi(){try{localStorage.setItem(LS_UI,JSON.stringify({view:ui.view,layout3:ui.layout,model:ui.model,theme:ui.theme,labels:ui.labels,bg3d:ui.bg3d}))}catch(e){}}
+function saveUi(){try{localStorage.setItem(LS_UI,JSON.stringify({view:ui.view,layout2:ui.layout,theme:ui.theme,labels:ui.labels}))}catch(e){}}
 function checkpoint(){undoStack.push(JSON.stringify(db));if(undoStack.length>40)undoStack.shift()}
 function undo(){const s=undoStack.pop();if(!s)return toast('没有可以撤销的操作');db=JSON.parse(s);if(!db.nodes.some(n=>n.id===ui.sel))ui.sel=null;changed();toast('已撤销')}
 function reindex(){
@@ -725,7 +658,6 @@ function resize(){
   if(first){G.x=G.w/2;G.y=G.h/2} G.dirty=true;
 }
 // 整齐 layout: each connected thread is one column, oldest paper on top; unlinked entries fill extra columns
-const isTidy=()=>ui.layout==='tidy'||ui.layout==='3d',live3d=()=>ui.layout==='3d'&&!!(window.__bg&&window.__bg.live3d);
 function tidyLayout(){
   G.tgt=new Map();const seen=new Set(),comps=[],single=[],yr=n=>n.year||9999,ord=(a,b)=>yr(a)-yr(b)||a.title.localeCompare(b.title);
   const nb=new Map(G.vis.map(n=>[n.id,[]]));for(const e of G.visEdges){nb.get(e.source).push(e.target);nb.get(e.target).push(e.source)}
@@ -733,7 +665,6 @@ function tidyLayout(){
     while(q.length){const id=q.pop();c.push(byId.get(id));for(const o of nb.get(id))if(!seen.has(o)){seen.add(o);q.push(o)}}
     c.length>1?comps.push(c.sort(ord)):single.push(c[0])}
   comps.sort((a,b)=>yr(a[0])-yr(b[0])||b.length-a.length);single.sort(ord);
-  G.comps=comps;G.single=single;
   const ROW=74,COL=370,cols=[...comps];for(let i=0;i<single.length;i+=8)cols.push(single.slice(i,i+8));
   if(G.w&&G.w<700){let y=0;for(const c of cols){for(const n of c){G.tgt.set(n.id,[0,y]);y+=ROW}y+=30}} // phone: stack the threads
   else cols.forEach((c,ci)=>c.forEach((n,ri)=>G.tgt.set(n.id,[ci*COL,ri*ROW])));
@@ -742,9 +673,9 @@ function refreshGraph(heat=0){
   G.vis=db.nodes.filter(passes);G.visSet=new Set(G.vis.map(n=>n.id));
   G.visEdges=db.edges.filter(e=>G.visSet.has(e.source)&&G.visSet.has(e.target));
   const q=ui.q.trim();G.qm=q?new Set(G.vis.filter(n=>matches(n,q)).map(n=>n.id)):null;
-  if(isTidy())tidyLayout();G.ver=(G.ver||0)+1;
+  if(ui.layout==='tidy')tidyLayout();
   let i=0;for(const n of G.vis){ if(n.x===undefined||n.y===undefined){ // place near a neighbour, else on a loose ring
-      const t=isTidy()&&G.tgt.get(n.id);if(t){n.x=t[0];n.y=t[1];continue}
+      const t=ui.layout==='tidy'&&G.tgt.get(n.id);if(t){n.x=t[0];n.y=t[1];continue}
       const nb=[...(adj.get(n.id)||[])].map(id=>byId.get(id)).find(m=>m&&m.x!==undefined);
       const a=Math.random()*TAU,r=nb?70:140+40*Math.sqrt(i++);
       n.x=(nb?nb.x:0)+Math.cos(a)*r;n.y=(nb?nb.y:0)+Math.sin(a)*r;} }
@@ -757,7 +688,7 @@ function refreshGraph(heat=0){
 }
 function tick(){
   const ns=G.vis,n=ns.length,a=G.alpha,tl=ui.layout==='time'; if(!n)return;
-  if(isTidy()){for(const A of ns){const t=G.tgt.get(A.id);if(!t||A===G.dragNode)continue;A.x+=(t[0]-A.x)*.2;A.y+=(t[1]-A.y)*.2}G.alpha*=.94;return}
+  if(ui.layout==='tidy'){for(const A of ns){const t=G.tgt.get(A.id);if(!t||A===G.dragNode)continue;A.x+=(t[0]-A.x)*.2;A.y+=(t[1]-A.y)*.2}G.alpha*=.94;return}
   const tall=G.h>G.w*1.15,gx=tall?.07:.035,gy=tall?.026:.045;
   for(let i=0;i<n;i++){const A=ns[i],va=V(A);
     for(let j=i+1;j<n;j++){const B=ns[j];let dx=B.x-A.x,dy=B.y-A.y,d2=dx*dx+dy*dy;
@@ -800,13 +731,9 @@ function draw(){
   const c=G.cols,k=G.k,z=zf();
   ctx.setTransform(G.dpr,0,0,G.dpr,0,0);ctx.clearRect(0,0,G.w,G.h);
   // graticule
-  const bg=window.__bg;if(live3d()){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);return}
-  if(bg)bg.view(G.x,G.y,G.k,G.w,G.h);
-  if(!(ui.bg3d&&bg&&bg.active)){
   let step=34*k;while(step<20)step*=2;while(step>80)step/=2;
   const ox=((G.x%step)+step)%step,oy=((G.y%step)+step)%step;ctx.fillStyle=c.grid;
   for(let x=ox;x<G.w;x+=step)for(let y=oy;y<G.h;y+=step)ctx.fillRect(x-.7,y-.7,1.4,1.4);
-  }
   // year columns
   if(ui.layout==='time'&&G.yx.size){
     ctx.font=`500 11px ${c.mono}`;ctx.textAlign='center';ctx.textBaseline='middle';
@@ -820,7 +747,7 @@ function draw(){
   const dim=n=>(hi&&!hi.has(n.id))||(qm&&!qm.has(n.id));
   const S=n=>[n.x*k+G.x,n.y*k+G.y];
   // edges
-  const tags=[],tidy=isTidy();
+  const tags=[],tidy=ui.layout==='tidy';
   for(const e of G.visEdges){
     const A=byId.get(e.source),B=byId.get(e.target),[ax,ay]=S(A),[bx,by]=S(B),ra=rad(A)*z,rb=rad(B)*z;
     const dx=bx-ax,dy=by-ay,d=Math.hypot(dx,dy); if(d<ra+rb+6)continue;
@@ -901,8 +828,7 @@ function stepAnim(){const a=G.anim;let t=(performance.now()-a.t0)/a.d;if(t>=1){t
 const wide=()=>innerWidth>860;
 function fit(animate=true){
   if(!G.vis.length||!G.w)return;
-  if(live3d()){window.__bg.reset();return}
-  const tidy=isTidy(),P=n=>tidy&&G.tgt.get(n.id)||[n.x,n.y];
+  const tidy=ui.layout==='tidy',P=n=>tidy&&G.tgt.get(n.id)||[n.x,n.y];
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const n of G.vis){const [x,y]=P(n);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
   if(tidy){x0-=70;x1+=270;y0-=20;y1+=20}
   const side=wide()?96:44,pl=tidy?(wide()?70:16):side,pr=tidy?16:side,pt=ui.layout==='time'?110:80,pb=(ui.sel&&!wide()?G.h*.6:0)+(tidy?40:76);
@@ -1010,8 +936,7 @@ $('#empty').addEventListener('click',e=>{const a=e.target.closest('button')?.dat
 function select(id,focus=false){
   ui.sel=id&&byId.has(id)?id:null;renderDetail();G.dirty=true;
   $$('#viewList tr.sel').forEach(r=>r.classList.remove('sel'));if(ui.sel)$(`#viewList tr[data-id="${CSS.escape(ui.sel)}"]`)?.classList.add('sel');
-  if(ui.sel&&ui.view==='graph'&&live3d()){if(focus||!wide())window.__bg.focus(ui.sel,!wide())}
-  else if(ui.sel&&ui.view==='graph'){const n=byId.get(ui.sel);
+  if(ui.sel&&ui.view==='graph'){const n=byId.get(ui.sel);
     if(focus){if(!G.visSet.has(n.id)){resetFilters();renderRail();refreshGraph(.3);renderList()}focusNode(n)}
     else if(G.visSet.has(n.id)&&!wide()&&n.y*G.k+G.y>G.h*.36)focusNode(n)}
 }
@@ -1041,10 +966,8 @@ function renderDetail(){
   placeCard(true);paintFigs();
 }
 // the card sits beside its node and follows it
-// where a node is on screen: from the 2D camera, or from the 3D scene when that is showing
-function scr(n){const p=live3d()&&window.__bg.screen(n.id);return p||[n.x*G.k+G.x,n.y*G.k+G.y,rad(n)*zf()]}
 function cardRect(side,n,w,h,sw,sh){
-  const [sx,sy,r0]=scr(n),r=r0+14,lb=ui.layout==='tidy'&&G.lbox.get(n.id),x=side==='r'?(lb?lb[1]+12:sx+r):side==='l'?sx-r-w-(lb?40:0):sx-w/2,y=side==='b'?sy+r:side==='t'?sy-r-h:sy-30;
+  const sx=n.x*G.k+G.x,sy=n.y*G.k+G.y,r=rad(n)*zf()+14,lb=ui.layout==='tidy'&&G.lbox.get(n.id),x=side==='r'?(lb?lb[1]+12:sx+r):side==='l'?sx-r-w-(lb?40:0):sx-w/2,y=side==='b'?sy+r:side==='t'?sy-r-h:sy-30;
   return [clamp(x,10,Math.max(10,sw-w-10)),clamp(y,62,Math.max(62,sh-h-10)),sx,sy];
 }
 function placeCard(pick){
@@ -1055,7 +978,7 @@ function placeCard(pick){
       let best=null;
       for(const side of ['r','l','b','t']){const [cx,cy,sx,sy]=cardRect(side,n,w,h,sw,sh);
         let sc=(sx>cx-6&&sx<cx+w+6&&sy>cy-6&&sy<cy+h+6?100:0)+'rlbt'.indexOf(side)*.1;
-        for(const m of G.vis){if(m===n)continue;const [mx,my]=scr(m);if(mx>cx-24&&mx<cx+w+24&&my>cy-50&&my<cy+h+16)sc+=adj.get(n.id).has(m.id)?2:1}
+        for(const m of G.vis){if(m===n)continue;const mx=m.x*G.k+G.x,my=m.y*G.k+G.y;if(mx>cx-24&&mx<cx+w+24&&my>cy-50&&my<cy+h+16)sc+=adj.get(n.id).has(m.id)?2:1}
         if(!best||sc<best[0])best=[sc,side]}
       G.cardSide=best[1]}
     [x,y]=cardRect(G.cardSide,n,w,h,sw,sh)}
@@ -1129,7 +1052,7 @@ function openEditor(id,opts={}){
   ed={id:n?n.id:null,type:n?n.type:(opts.type||'paper'),pos:opts.pos||null,tags:n?[...n.tags]:[],status:n?n.status:'todo',rels:[]};
   if(n)for(const e of db.edges){if(e.source===n.id)ed.rels.push({other:e.target,rel:e.rel,dir:'out'});else if(e.target===n.id)ed.rels.push({other:e.source,rel:e.rel,dir:'in'})}
   const set=(k,v)=>{$('#f_'+k).value=v??''};
-  set('doi',n?.doi);set('title',n?.title);set('authors',n?.authors);set('year',n?.year);set('venue',n?.venue);set('core',n?.core);set('notes',n?.notes);set('fx',(n?.formulas||[]).map(f=>f.tex?(f.t?f.t+' :: ':'')+f.tex:f.t+' ::').join('\n'));set('url',n?.url);set('tagIn','');set('rel','');
+  set('doi',n?.doi);set('title',n?.title);set('authors',n?.authors);set('year',n?.year);set('venue',n?.venue);set('core',n?.core);set('notes',n?.notes);set('fx',(n?.formulas||[]).map(f=>f.tex?(f.t?f.t+' :: ':'')+f.tex:f.t).join('\n'));set('url',n?.url);set('tagIn','');set('rel','');
   $('#f_star').checked=!!n?.star;$('#edTitle').textContent=n?'编辑条目':'新建条目';$('#edDelete').hidden=!n;$('#relDrop').hidden=true;
   paintEdType();paintEdTags();paintEdRels();$('#edScrim').hidden=false;
   setTimeout(()=>$(n||ed.type!=='paper'?'#f_title':'#f_doi').focus(),30);
@@ -1195,7 +1118,7 @@ $('#edForm').addEventListener('submit',e=>{
   let n=ed.id?byId.get(ed.id):null;
   const data={type:ed.type,title,authors:isP?g('authors'):'',year:isP&&yr>0?yr:null,venue:isP?g('venue'):'',doi:isP?g('doi').replace(/^https?:\/\/(dx\.)?doi\.org\//i,''):'',url:isP?g('url'):'',
     core:g('core'),notes:$('#f_notes').value.replace(/\s+$/,''),
-    formulas:$('#f_fx').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf('::');return i<0?(/\\|[_^=]/.test(l)&&!/[$\u3400-\u9fff]/.test(l)?{t:'',tex:l}:{t:l,tex:''}):{t:l.slice(0,i).trim(),tex:l.slice(i+2).trim()}}),tags:[...ed.tags],status:isP?ed.status:'todo',star:isP&&$('#f_star').checked};
+    formulas:$('#f_fx').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf('::');return i<0?(/\\|[_^=]/.test(l)?{t:'',tex:l}:{t:l,tex:''}):{t:l.slice(0,i).trim(),tex:l.slice(i+2).trim()}}),tags:[...ed.tags],status:isP?ed.status:'todo',star:isP&&$('#f_star').checked};
   if(n)Object.assign(n,data);
   else{n={id:uid(),created:today(),...data};
     if(ed.pos){n.x=ed.pos.x;n.y=ed.pos.y;if(ui.layout==='force'){n.pin=true;n.px=n.x;n.py=n.y}}
@@ -1239,28 +1162,23 @@ async function autofill(){
 /* ---------- chrome: views, search, theme, menu ---------- */
 function renderChrome(){
   $$('#viewTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===ui.view));
-  $$('#layoutSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.layout===ui.layout));$$('#modelSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.model===ui.model));
+  $$('#layoutSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.layout===ui.layout));
   $('#viewGraph').hidden=ui.view!=='graph';$('#viewList').hidden=ui.view!=='list';
-  $('#btnLink').setAttribute('aria-pressed',ui.linkMode);$('#btnLabels').setAttribute('aria-pressed',ui.labels);$('#btn3d').setAttribute('aria-pressed',ui.bg3d);
-  {const nx=NEXT_THEME[document.documentElement.dataset.theme]||'light';$('#btnTheme').innerHTML=ic({light:'sun',dark:'moon',meadow:'flower'}[nx]);$('#btnTheme').title='切换主题（下一个：'+{light:'浅色',dark:'深色',meadow:'田园'}[nx]+'）'}
+  $('#btnLink').setAttribute('aria-pressed',ui.linkMode);$('#btnLabels').setAttribute('aria-pressed',ui.labels);
+  $('#btnTheme').innerHTML=ic(document.documentElement.dataset.theme==='dark'?'sun':'moon');
   paintHint();
-  $('#hint').textContent=ui.linkMode?'连线模式：从一个节点拖到另一个节点':ui.layout==='3d'?'拖动旋转 · 滚轮缩放 · 点'+({galaxy:'星球',city:'大楼',atom:'原子',arch:'大楼'}[ui.model])+'或标题看详情 · 连线请切到其他布局':ui.layout==='force'?'拖动节点可固定它的位置 · Shift+拖动连线 · 双击空白处新建':'点标题看详情 · Shift+拖动连线 · 双击空白处新建';
-  window.__bg&&window.__bg.sync();
+  $('#hint').textContent=ui.linkMode?'连线模式：从一个节点拖到另一个节点':ui.layout==='force'?'拖动节点可固定它的位置 · Shift+拖动连线 · 双击空白处新建':'点标题看详情 · Shift+拖动连线 · 双击空白处新建';
 }
 function setView(v){ui.view=v;saveUi();renderChrome();if(v==='list')renderList();else{resize();G.dirty=true}}
-function setLayout(l){if(ui.layout===l)return;ui.layout=l;if(l==='3d')ui.linkMode=false;saveUi();refreshGraph(1);renderChrome();G.alpha=1;G.dirty=true;setTimeout(()=>fit(),RM||l==='tidy'||l==='3d'?30:900)}
-const NEXT_THEME={light:'meadow',meadow:'dark',dark:'light'};
-function setTheme(t){ui.theme=t;document.documentElement.dataset.theme=t;$('meta[name=theme-color]').content=t==='dark'?'#090e1a':t==='meadow'?'#fbf5e8':'#f8fafd';readCols();renderChrome();saveUi();window.__bg&&window.__bg.theme()}
+function setLayout(l){if(ui.layout===l)return;ui.layout=l;saveUi();renderChrome();refreshGraph(1);G.alpha=1;G.dirty=true;setTimeout(()=>fit(),RM||l==='tidy'?30:900)}
+function setTheme(t){ui.theme=t;document.documentElement.dataset.theme=t;$('meta[name=theme-color]').content=t==='dark'?'#090e1a':'#f8fafd';readCols();renderChrome();saveUi()}
 $('#viewTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.view)});
 $('#layoutSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLayout(b.dataset.layout)});
-function setModel(m){if(ui.model===m)return;ui.model=m;saveUi();renderChrome();if(ui.sel)select(null)}
-$('#modelSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setModel(b.dataset.model)});
 $('#btnLink').onclick=()=>{ui.linkMode=!ui.linkMode;renderChrome()};
 $('#btnRelay').onclick=()=>{for(const n of db.nodes)n.pin=false;save();renderDetail();G.alpha=1;setTimeout(()=>fit(),RM?30:900);toast('已重新排布')};
-$('#btn3d').onclick=()=>{ui.bg3d=!ui.bg3d;saveUi();renderChrome();G.dirty=true};
 $('#btnLabels').onclick=()=>{ui.labels=!ui.labels;saveUi();renderChrome();G.dirty=true};
-$('#zIn').onclick=()=>live3d()?window.__bg.zoom(.8):zoomAt(G.w/2,G.h/2,G.k*1.3);$('#zOut').onclick=()=>live3d()?window.__bg.zoom(1.25):zoomAt(G.w/2,G.h/2,G.k/1.3);$('#zFit').onclick=()=>fit();
-$('#btnTheme').onclick=()=>setTheme(NEXT_THEME[document.documentElement.dataset.theme]||'light');
+$('#zIn').onclick=()=>zoomAt(G.w/2,G.h/2,G.k*1.3);$('#zOut').onclick=()=>zoomAt(G.w/2,G.h/2,G.k/1.3);$('#zFit').onclick=()=>fit();
+$('#btnTheme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 $('#btnNew').onclick=()=>openEditor();
 $('#btnRail').onclick=()=>toggleRail(true);$('#railScrim').onclick=()=>toggleRail(false);
 function toggleRail(on){$('#rail').classList.toggle('open',on);$('#railScrim').classList.toggle('open',on)}
@@ -1411,7 +1329,7 @@ function importBib(text){
 $('#bibIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{importBib(await f.text())}catch(_){toast('读取文件失败',{bad:true})}});
 function showKeys(){
   $('#askT').textContent='快捷键';
-  $('#askB').innerHTML=`<div class="keys">${[['N','新建条目'],['/','搜索'],['F','适应窗口'],['L','连线模式'],['1 / 2','图谱 / 文献表'],['T','切换布局'],['M','立体模型：星系 / 城市 / 原子 / 建筑'],['E','编辑选中的条目'],['Delete','删除选中的条目'],['Ctrl+Z','撤销'],['Esc','关闭']].map(([k,v])=>`<kbd>${k}</kbd><span>${v}</span>`).join('')}</div>`;
+  $('#askB').innerHTML=`<div class="keys">${[['N','新建条目'],['/','搜索'],['F','适应窗口'],['L','连线模式'],['1 / 2','图谱 / 文献表'],['T','力导向 / 时间轴'],['E','编辑选中的条目'],['Delete','删除选中的条目'],['Ctrl+Z','撤销'],['Esc','关闭']].map(([k,v])=>`<kbd>${k}</kbd><span>${v}</span>`).join('')}</div>`;
   $('#askF').innerHTML='<span class="grow"></span><button type="button" class="btn primary">知道了</button>';$('#askF button').onclick=()=>$('#askScrim').hidden=true;
   askCancel=()=>{$('#askScrim').hidden=true};$('#askScrim').hidden=false;
 }
@@ -1455,545 +1373,27 @@ document.addEventListener('keydown',e=>{
   else if(k==='n'){e.preventDefault();openEditor()}
   else if(k==='f')fit();
   else if(k==='l'){ui.linkMode=!ui.linkMode;renderChrome()}
-  else if(k==='t')setLayout({'3d':'tidy',tidy:'force',force:'time',time:'3d'}[ui.layout]);
-  else if(k==='m'&&ui.layout==='3d')setModel({galaxy:'city',city:'atom',atom:'arch',arch:'galaxy'}[ui.model]);
+  else if(k==='t')setLayout({tidy:'force',force:'time',time:'tidy'}[ui.layout]);
   else if(k==='1')setView('graph'); else if(k==='2')setView('list');
   else if(k==='e'&&ui.sel)openEditor(ui.sel);
   else if((k==='delete'||k==='backspace')&&ui.sel)removeNode(ui.sel);
 });
 
 /* ---------- boot ---------- */
-try{const s=JSON.parse(localStorage.getItem(LS_UI)||'{}');if(s.view==='list'||s.view==='graph')ui.view=s.view;if(['3d','tidy','force','time'].includes(s.layout3))ui.layout=s.layout3;if(s.model==='meadow'||s.model==='mecha')s.model='arch';if(['galaxy','city','atom','arch'].includes(s.model))ui.model=s.model;if(s.theme)ui.theme=s.theme;if(s.bg3d===false)ui.bg3d=false;if(s.labels===false)ui.labels=false}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(LS_UI)||'{}');if(s.view==='list'||s.view==='graph')ui.view=s.view;if(['tidy','force','time'].includes(s.layout2))ui.layout=s.layout2;if(s.theme==='dark'||s.theme==='light')ui.theme=s.theme;if(s.labels===false)ui.labels=false}catch(e){}
 document.documentElement.dataset.theme=ui.theme||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
 $('meta[name=theme-color]').content=document.documentElement.dataset.theme==='dark'?'#090e1a':'#f8fafd';
 load();reindex();readCols();renderRail();renderChrome();resize();
 const unplaced=db.nodes.some(n=>n.x===undefined);refreshGraph(unplaced?1:0);
 if(unplaced)for(let i=0;i<260;i++)tick();
-fit(false);G.alpha=unplaced?.05:isTidy()?1:0;renderList();renderDetail();
+fit(false);G.alpha=unplaced?.05:ui.layout==='tidy'?1:0;renderList();renderDetail();
 new ResizeObserver(()=>{const had=G.w;resize();if(!had&&G.w)fit(false)}).observe($('#stage'));
 if(document.fonts?.ready)document.fonts.ready.then(()=>{G.dirty=true});
 syncLibrary();
 window.addEventListener('beforeunload',()=>{try{clearTimeout(saveT);if(byId.size||localStorage.getItem(LS_DB))localStorage.setItem(LS_DB,JSON.stringify(db))}catch(e){}});
-window.__mailuo={get db(){return db},G,ui,fit,setModel,parseBib,detex,select,openEditor,placeCard,setLayout,toast,adj:()=>adj};
+window.__mailuo={get db(){return db},G,ui,fit,parseBib,detex};
 requestAnimationFrame(frame);
 })();
-</script>
-<script type="module">
-// Three.js layer. Two things are drawn on one canvas:
-//  1. a backdrop (stylised near-concentric Fabry-Perot standing-wave mode between two mirrors, distant stars);
-//  2. the 立体 view, in one of three models that share one engine (camera, picking, labels, relation arcs):
-//     星系 — every thread of papers is a star system on a spiral arm; 城市 — every entry is a tower in a night city; 原子阵列 — atoms in optical tweezers.
-// The 2D engine stays the source of truth for data, filters and selection; this module only reads it.
-const cv=document.getElementById('bg3d'),stage=cv.parentElement,lab=document.getElementById('lab3d'),app=window.__mailuo;
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let T=null,renderer,ready=false,failed=false,raf=0,tex;
-const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const isDark=()=>document.documentElement.dataset.theme==='dark';
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),t0=performance.now(),mouse={x:0,y:0},TAN=Math.tan(20*Math.PI/180);
-function disc(){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);
-  r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.35,'rgba(255,255,255,.55)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new T.CanvasTexture(c)}
-
-/* ---------- 1. backdrop ---------- */
-let bgScene,bgCam,rig,mode,stars,mirrorMats=[],capMats=[];const want={x:0,y:0,z:9};
-function buildBackdrop(){
-  bgScene=new T.Scene();bgCam=new T.PerspectiveCamera(40,1,.1,200);bgCam.position.set(0,0,9);rig=new T.Group();bgScene.add(rig);
-  const L=8,w0=.11,zR=.5,kz=Math.PI*23/L,n=innerWidth<700?4500:10000,pos=new Float32Array(n*3);
-  // standing wave: intensity ~ cos^2(kz) exp(-2 r^2/w(z)^2), w(z)=w0 sqrt(1+(z/zR)^2); the tight waist and wide ends are the near-concentric shape
-  for(let i=0;i<n;){const z=(Math.random()-.5)*L;if(Math.random()>Math.cos(kz*z)**2)continue;
-    const w=w0*Math.sqrt(1+(z/zR)**2),r=w/2*Math.sqrt(-2*Math.log(1-Math.random())),a=Math.random()*6.2832;pos[i*3]=z;pos[i*3+1]=r*Math.cos(a);pos[i*3+2]=r*Math.sin(a);i++}
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));
-  mode=new T.Points(g,new T.PointsMaterial({size:.05,map:tex,transparent:true,depthWrite:false,sizeAttenuation:true}));rig.add(mode);
-  const R=4.3,th=.275; // mirrors: spherical caps whose centres of curvature sit just past the middle
-  for(const sgn of [1,-1]){
-    const zc=sgn*(L/2-R),m=new T.LineBasicMaterial({transparent:true});mirrorMats.push(m);
-    for(let j=1;j<=5;j++){const t=th*j/5,pts=[];for(let q=0;q<=72;q++){const a=q/72*6.2832;pts.push(new T.Vector3(zc+sgn*R*Math.cos(t),R*Math.sin(t)*Math.cos(a),R*Math.sin(t)*Math.sin(a)))}
-      rig.add(new T.Line(new T.BufferGeometry().setFromPoints(pts),m))}
-    for(let q=0;q<8;q++){const a=q/8*6.2832,pts=[];for(let j=0;j<=12;j++){const t=th*j/12;pts.push(new T.Vector3(zc+sgn*R*Math.cos(t),R*Math.sin(t)*Math.cos(a),R*Math.sin(t)*Math.sin(a)))}
-      rig.add(new T.Line(new T.BufferGeometry().setFromPoints(pts),m))}
-    const cap=new T.Mesh(new T.SphereGeometry(R,48,12,0,6.2832,0,th),new T.MeshBasicMaterial({transparent:true,side:T.DoubleSide,depthWrite:false}));
-    cap.rotation.z=-sgn*Math.PI/2;cap.position.x=zc;capMats.push(cap.material);rig.add(cap)}
-  const sn=700,sp=new Float32Array(sn*3);for(let i=0;i<sn;i++){sp[i*3]=(Math.random()-.5)*60;sp[i*3+1]=(Math.random()-.5)*36;sp[i*3+2]=-6-Math.random()*40}
-  const sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(sp,3));
-  stars=new T.Points(sg,new T.PointsMaterial({size:.16,map:tex,transparent:true,depthWrite:false,sizeAttenuation:true}));bgScene.add(stars);
-}
-function themeBackdrop(){
-  const night=api.live3d&&M.night,dark=isDark()||night,soft=api.live3d?.55:1; // quieter behind the 3D view; the night models keep only the stars
-  rig.visible=!night;
-  mode.material.color.set(css('--accent'));mode.material.opacity=(dark?.42:.34)*(innerWidth<700?.7:1)*soft;mode.material.blending=dark?T.AdditiveBlending:T.NormalBlending;mode.material.needsUpdate=true;
-  for(const m of mirrorMats){m.color.set(css('--c-paper'));m.opacity=(dark?.42:.3)*soft}
-  for(const m of capMats){m.color.set(css('--c-paper'));m.opacity=dark?.06:.05}
-  stars.material.color.set(night?NIGHT['--ink-2']:css('--ink-2'));stars.material.opacity=dark?.55:.22;stars.material.blending=dark?T.AdditiveBlending:T.NormalBlending;stars.material.needsUpdate=true;
-}
-function updateBackdrop(t){
-  rig.rotation.y=(RM?.35:.42*Math.sin(t*.11))+mouse.x*.12;rig.rotation.x=.2+(RM?0:.07*Math.sin(t*.07))+mouse.y*.08;
-  const f=RM?1:.06;bgCam.position.x+=(want.x-bgCam.position.x)*f;bgCam.position.y+=(want.y-bgCam.position.y)*f;bgCam.position.z+=(want.z-bgCam.position.z)*f;
-  stars.position.x=-bgCam.position.x*.5;stars.position.y=-bgCam.position.y*.5;
-}
-
-/* ---------- 2. the 立体 view: shared engine ---------- */
-const REL={based:'--ink-3',improves:'--good',refutes:'--bad',uses:'--c-method',about:'--c-concept',answers:'--c-question',related:'--ink-3'};
-// the galaxy and the city are night scenes in both themes
-const NIGHT={'--bg':'#04060e','--c-paper':'#6fa5ff','--c-concept':'#3fd3bd','--c-method':'#ab92ff','--c-question':'#ff7daa','--accent':'#ffc247','--ink-2':'#a8b4c8','--ink-3':'#9cc2ff','--good':'#4cd08b','--bad':'#ff6b6b'};
-// the 建筑 model is a photographic scene in every theme; these colours are only its light strips
-const ARCH={'--bg':'#cfd8de','--c-paper':'#5aa0ff','--c-concept':'#4fd1a5','--c-method':'#b28cff','--c-question':'#ff7a90','--accent':'#ffd27a','--ink-2':'#4a5560','--ink-3':'#dfe6ee','--good':'#55d68b','--bad':'#ff6b6b'};
-const MODELS={
-  galaxy:{pal:NIGHT,night:true,moving:true,az:-.55,pol:.98,ty:0,hy:1.6,arc0:.3,arcK:.22,min:3.2,fog:.01,hov:1.22,bloom:[.45,.3,.7]},
-  city:{pal:NIGHT,night:true,flat:true,hl:true,corr:true,az:-.6,pol:1.07,ty:1.2,hy:3.4,arc0:.7,arcK:.18,min:4,fog:.026,hov:1.05,bloom:[.6,.4,.5]},
-  atom:{az:-.25,pol:.9,ty:-.25,hy:1.9,arc0:.65,arcK:.2,min:4,fog:.018,hov:1.22},
-  arch:{pal:ARCH,arch:true,flat:true,hl:true,sky:true,shadow:true,bridge:true,az:-.38,pol:1.2,ty:.35,hy:1.6,arc0:.3,arcK:.1,min:2.2,fog:0,hov:1}};
-let M=MODELS.atom,model='';
-const col=k=>M.pal?M.pal[k]:css(k);
-let seed=1;const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}; // seeded, so a rebuild draws the same sky
-const DX=2.35,DZ=3.2,FLOOR=-1.3,BH=1.25,TU={value:0},PX={value:900};
-let scene,cam,world,GEO,items=new Map(),links=[],pulses=null,selRing,ver=-1,fitDist=12,extent={hx:3,hz:2},introAt=0,touched=0,hoverId=null,scrMap=new Map(),orbT=0,lastT=0,tickFn=null;
-const orb={az:-.25,pol:.9,dist:12,tx:0,ty:-.25,tz:0},cur={az:-1.6,pol:.4,dist:30,tx:0,ty:-.25,tz:0};
-let V,V2,Q0,ONE,MAT,amb,sun,Q1,E1;
-function buildWorld(){
-  scene=new T.Scene();cam=new T.PerspectiveCamera(40,1,.1,500);world=new T.Group();scene.add(world);V=new T.Vector3();V2=new T.Vector3();Q0=new T.Quaternion();ONE=new T.Vector3(1,1,1);MAT=new T.Matrix4();Q1=new T.Quaternion();E1=new T.Euler();
-  amb=new T.AmbientLight(0xffffff,1.1);sun=new T.DirectionalLight(0xffffff,2.2);sun.position.set(4,9,6);scene.add(amb,sun);sun.shadow.mapSize.set(innerWidth<700?1024:2048,innerWidth<700?1024:2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;scene.add(sun.target);
-  const lathe=[];for(let i=0;i<=28;i++){const y=-BH+2*BH*i/28;lathe.push(new T.Vector2(.04*Math.sqrt(1+(y/.17)**2),y))} // tweezer: a focused beam, waist at the atom
-  const circ=[];for(let i=0;i<96;i++)circ.push(new T.Vector3(Math.cos(i/96*6.2832),0,Math.sin(i/96*6.2832)));
-  const tri=a=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(a),3));g.computeVertexNormals();return g};
-  const up=g=>g.translate(0,.5,0),box=up(new T.BoxGeometry(1,1,1)),cyl=up(new T.CylinderGeometry(.5,.5,1,24)),hex=up(new T.CylinderGeometry(.5,.5,1,6));
-  GEO={paper:new T.SphereGeometry(.27,40,24),concept:new T.OctahedronGeometry(.36),method:new T.CylinderGeometry(.3,.3,.34,6),question:new T.BoxGeometry(.42,.42,.42),
-    shell:new T.SphereGeometry(.3,14,10),ring:new T.TorusGeometry(.46,.012,8,72),halo:new T.TorusGeometry(.6,.016,8,80),beam:new T.LatheGeometry(lathe,28),
-    circle:new T.BufferGeometry().setFromPoints(circ),box,cyl,hex,boxE:new T.EdgesGeometry(box),cylE:new T.EdgesGeometry(cyl,30),hexE:new T.EdgesGeometry(hex),
-    shaft:new T.CylinderGeometry(.3,.1,1,16,1,true).translate(0,.5,0),
-    flagTri:tri([-.075,0,0,.075,0,0,0,-.18,0]),pillar:new T.CylinderGeometry(.03,.03,1,8,1,true).translate(0,.5,0),roof:new T.ConeGeometry(.7071,.55,4).rotateY(Math.PI/4).translate(0,.275,0)};
-  selRing=new T.Mesh(new T.TorusGeometry(.72,.022,8,90),new T.MeshBasicMaterial({transparent:true,depthWrite:false}));selRing.visible=false;scene.add(selRing);
-}
-function clearWorld(){
-  for(const o of [...world.children]){world.remove(o);o.traverse(c=>{if(c.material&&c.material.dispose&&!c.userData.keep){if(c.material.userData.tex)for(const k of ['map','emissiveMap','roughnessMap','normalMap'])c.material[k]&&c.material[k].dispose();c.material.dispose()}if(c.geometry&&c.userData.own)c.geometry.dispose()})}
-  for(const it of items.values())it.el.remove();items=new Map();links=[];pulses=null;tickFn=null;
-}
-const own=o=>{o.userData.own=true;o.frustumCulled=false;world.add(o);return o};
-function addItem(n,g,home,core,o){
-  const el=document.createElement('div');el.className='l3'+(o.up?' up':'');el.dataset.id=n.id;el.textContent=n.title;lab.appendChild(el);core.userData.id=n.id;world.add(g);
-  const it={n,g,home,core,el,sc:o.sc||1,s:o.old?1:0,delay:o.old?0:o.delay||0,dims:[],r:.3,cy:0,ly:0,lpx:.42,up:!!o.up,ay:0,ayAbs:null,selY:0,selS:1};items.set(n.id,it);return it}
-// a glowing body for the galaxy and the atom array: shape by type, wire shell while unread, ring once 精读, golden halo for 关键文献
-function mkNode(n,home,o){
-  const dark=isDark()||M.night,c=col('--c-'+n.type),todo=n.type==='paper'&&n.status==='todo',deep=n.type==='paper'&&n.status==='deep',e=o.glow||1,nb=M.night?.55:1;
-  const g=new T.Group();g.position.copy(o.old||home);
-  const mat=new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:(todo?(dark?.3:.06):deep?(dark?1.2:.35):(dark?.75:.2))*e*nb,roughness:.32,metalness:.12,transparent:true,opacity:todo?.5:1});
-  const core=new T.Mesh(GEO[n.type],mat);if(n.type==='question')core.rotation.set(.6,.78,0);g.add(core);
-  if(todo)g.add(new T.Mesh(GEO.shell,new T.MeshBasicMaterial({color:c,wireframe:true,transparent:true,opacity:dark?.26:.34})));
-  const glow=new T.Sprite(new T.SpriteMaterial({map:tex,color:c,transparent:true,opacity:(todo?.22:deep?.8:.55)*(dark?1:.5)*nb*nb,blending:dark?T.AdditiveBlending:T.NormalBlending,depthWrite:false,fog:false}));glow.scale.setScalar((todo?1.5:deep?2.5:2)*e);g.add(glow);
-  const it=addItem(n,g,home,core,o);it.dims.push([mat,mat.opacity,.18],[glow.material,glow.material.opacity,.12]);
-  if(deep){it.ring=new T.Mesh(GEO.ring,new T.MeshBasicMaterial({color:c,transparent:true,opacity:.85}));it.ring.rotation.x=1.1;g.add(it.ring)}
-  if(n.star){it.halo=new T.Mesh(GEO.halo,new T.MeshBasicMaterial({color:col('--accent'),transparent:true,opacity:.9}));it.halo.rotation.x=Math.PI/2;g.add(it.halo)}
-  return it}
-const spin=it=>{if(RM)return;if(it.n.type!=='paper'&&!M.flat)it.core.rotation.y+=.006;if(it.ring)it.ring.rotation.z+=.012;if(it.halo)it.halo.rotation.z-=.008};
-const fadeBeam=(c,op,h,add)=>new T.ShaderMaterial({uniforms:{uColor:{value:new T.Color(c)},uOp:{value:op},uH:{value:h}},transparent:true,depthWrite:false,side:T.DoubleSide,blending:add?T.AdditiveBlending:T.NormalBlending,
-  vertexShader:'varying float vY;void main(){vY=position.y;vec4 p=vec4(position,1.0);\n#ifdef USE_INSTANCING\np=instanceMatrix*p;\n#endif\ngl_Position=projectionMatrix*modelViewMatrix*p;}',
-  fragmentShader:'uniform vec3 uColor;uniform float uOp;uniform float uH;varying float vY;void main(){float a=1.0-abs(vY)/uH;gl_FragColor=vec4(uColor,uOp*a*a);}'});
-const rowsOf=G=>{const per=stage.clientWidth/stage.clientHeight<.8?3:8,rows=[...(G.comps||[])];for(let i=0;i<(G.single||[]).length;i+=per)rows.push(G.single.slice(i,i+per));return rows};
-
-/* ---- model: 原子阵列 ---- */
-function buildAtoms(G,adj,old){
-  // rows: each connected thread of papers, oldest on the left; entries without links fill further rows
-  const dark=isDark(),rows=rowsOf(G),w=Math.max(1,...rows.map(r=>r.length)),ox=-(w-1)*DX/2,oz=-(rows.length-1)*DZ/2;extent={hx:(w-1)*DX/2+2.1,hz:(rows.length-1)*DZ/2+1.3};
-  const all=rows.flat(),beams=new T.InstancedMesh(GEO.beam,fadeBeam(css('--c-paper'),dark?.2:.16,BH,dark),Math.max(1,all.length));beams.count=all.length;beams.frustumCulled=false;world.add(beams); // the beam fades away from its waist
-  let k=0;rows.forEach((row,j)=>row.forEach((n,i)=>{
-    const deg=adj.get(n.id)?.size||0,home=new T.Vector3(ox+i*DX,0,oz+j*DZ);
-    const it=mkNode(n,home,{sc:1+Math.min(.45,Math.sqrt(deg)*.16)+(n.star?.12:0),delay:(j*3+i)*70,old:old.get(n.id)});it.ayAbs=.1;
-    it.anim=t=>{it.g.position.lerp(home,RM?1:.12);it.g.scale.setScalar(Math.max(.0001,it.s));it.g.position.y=RM?0:.05*Math.sin(t*1.1+home.x*1.7+home.z);spin(it)}; // atoms breathe a little in their traps
-    MAT.compose(home,Q0,ONE);beams.setMatrixAt(k++,MAT)}));
-  // the trap plane: a faint lattice under the array
-  const nx=Math.ceil(extent.hx/1.15)+7,nz=Math.ceil(extent.hz/1.15)+6,fp=[];for(let a=-nx;a<=nx;a++)for(let b=-nz;b<=nz;b++)fp.push(a*1.15,FLOOR,b*1.15);
-  const fg=new T.BufferGeometry();fg.setAttribute('position',new T.BufferAttribute(new Float32Array(fp),3));
-  own(new T.Points(fg,new T.PointsMaterial({size:.07,map:tex,color:css('--ink-3'),transparent:true,opacity:dark?.5:.45,depthWrite:false})));
-}
-
-/* ---- model: 星系 ---- */
-// A spiral galaxy drawn from scratch. Each connected thread of papers is a star system sitting on an arm: the oldest paper is the star,
-// the later ones orbit it in order of year (Kepler: the outer ones are slower). Entries without relations are lone stars.
-function buildGalaxy(G,adj,old){
-  const sys=[...(G.comps||[]),...(G.single||[]).map(n=>[n])],ARMS=3,SP=.3,placed=[];let Rs=3;
-  sys.forEach((c,i)=>{
-    const np=c.length-1,R=np?1.05+.72*np:.8;let r=Math.max(2.7,R+1.5),x=0,z=0;
-    for(let q=0;q<600;q++){const a=(i%ARMS)/ARMS*6.2832+r*SP;x=r*Math.cos(a);z=r*Math.sin(a);if(placed.every(p=>Math.hypot(p.x-x,p.z-z)>p.R+R+.8))break;r+=.3}
-    placed.push({x,z,R});Rs=Math.max(Rs,r+R);
-    const ctr=new T.Vector3(x,0,z),tilt=new T.Quaternion().setFromEuler(new T.Euler(.26*Math.sin(i*2.4+1),0,.26*Math.cos(i*1.7)));
-    c.forEach((n,k)=>{
-      const deg=adj.get(n.id)?.size||0,base=1+Math.min(.45,Math.sqrt(deg)*.16)+(n.star?.12:0),home=ctr.clone();
-      const it=mkNode(n,home,{sc:base*(k?.78:np?1.4:1.05),glow:k?1:1.25,delay:i*150+k*110,old:old.get(n.id)});
-      if(k){const rho=.6+.72*k,w=.3*Math.pow(rho,-1.5),ph=i*1.3+k*2.4,place=()=>home.set(rho*Math.cos(ph+orbT*w),0,rho*Math.sin(ph+orbT*w)).applyQuaternion(tilt).add(ctr);place();if(!old.has(n.id))it.g.position.copy(home);
-        const lp=new T.LineLoop(GEO.circle,new T.LineBasicMaterial({color:col('--c-'+n.type),transparent:true,opacity:.32,depthWrite:false}));lp.position.copy(ctr);lp.quaternion.copy(tilt);lp.scale.setScalar(rho);world.add(lp);it.dims.push([lp.material,.32,.3]);
-        it.anim=()=>{place();it.g.position.lerp(home,RM?1:.25);it.g.scale.setScalar(Math.max(.0001,it.s));spin(it)}}
-      else{const co=new T.Sprite(new T.SpriteMaterial({map:tex,color:new T.Color(col('--c-'+n.type)).lerp(new T.Color('#fff4dd'),.45),transparent:true,opacity:np?.05:.03,blending:T.AdditiveBlending,depthWrite:false,fog:false}));co.scale.setScalar(np?3.8:3);it.g.add(co);it.dims.push([co.material,co.material.opacity,.2]);
-        it.anim=t=>{it.g.position.lerp(home,RM?1:.12);it.g.scale.setScalar(Math.max(.0001,it.s));co.scale.setScalar((np?3.8:3)*(RM?1:1+.07*Math.sin(t*1.3+i)));spin(it)}}
-    })});
-  extent={hx:Rs+1,hz:Rs+1};
-  const Rg=Rs+3.5,N=innerWidth<700?15000:38000,pos=new Float32Array(N*3),cc=new Float32Array(N*3),sz=new Float32Array(N),ph=new Float32Array(N);
-  const cin=new T.Color('#ffc58a'),cout=new T.Color('#4a6dff'),cpk=new T.Color('#ff5fa8'),c=new T.Color(),kk=()=>Math.pow(rnd(),2.4)*(rnd()<.5?1:-1);
-  for(let i=0;i<N;i++){
-    const halo=i%7===0,r=Math.pow(rnd(),halo?.75:1.3)*Rg*(halo?1.2:1),a=halo?rnd()*6.2832:(i%ARMS)/ARMS*6.2832+r*SP,sp=halo?0:.28+.12*r;
-    pos[i*3]=Math.cos(a)*r+kk()*sp;pos[i*3+1]=kk()*(.1+.03*r+1.1*Math.exp(-r/1.3))*(halo?2.5:1);pos[i*3+2]=Math.sin(a)*r+kk()*sp;
-    c.copy(cin).lerp(cout,Math.min(1,r/Rg*1.2));if(!halo&&rnd()<.05)c.copy(cpk);const b=(halo?.2:.34+.4*rnd())*clamp(r/1.6,.5,1);cc[i*3]=c.r*b;cc[i*3+1]=c.g*b;cc[i*3+2]=c.b*b;sz[i]=.5+Math.pow(rnd(),4)*3.2;ph[i]=rnd()*6.2832}
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('aC',new T.BufferAttribute(cc,3));g.setAttribute('aS',new T.BufferAttribute(sz,1));g.setAttribute('aPh',new T.BufferAttribute(ph,1));
-  own(new T.Points(g,new T.ShaderMaterial({uniforms:{uT:TU,uPx:PX,uSize:{value:.075}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
-    vertexShader:'attribute vec3 aC;attribute float aS;attribute float aPh;uniform float uT;uniform float uPx;uniform float uSize;varying vec3 vC;void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);gl_Position=projectionMatrix*mv;vC=aC*(0.72+0.28*sin(uT*1.7+aPh));gl_PointSize=max(1.0,uSize*aS*uPx/(-mv.z));}',
-    fragmentShader:'varying vec3 vC;void main(){float a=max(0.0,1.0-length(gl_PointCoord-0.5)*2.0);a*=a;gl_FragColor=vec4(vC*a,a);\n#include <colorspace_fragment>\n}'})));
-  const fogless=(c,o,s,x,y,z)=>{const sp=new T.Sprite(new T.SpriteMaterial({map:tex,color:c,transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false,fog:false}));sp.scale.setScalar(s);sp.position.set(x,y,z);world.add(sp);return sp};
-  fogless('#ffd9a8',.55,3,0,0,0);fogless('#ffb070',.05,8,0,0,0);fogless('#7f8cff',.004,Rg*1.6,0,0,0); // the bright core and a wide halo
-  const nb=['#7a4fe0','#2f6fff','#ff5f9e','#1fb6a6'];for(let i=0;i<9;i++){const r=2+rnd()*Rg*.75,a=(i%ARMS)/ARMS*6.2832+r*SP+(rnd()-.5)*.5;fogless(nb[i%4],.012+.016*rnd(),4.5+rnd()*5.5,r*Math.cos(a),(rnd()-.5)*.6,r*Math.sin(a))} // nebulae along the arms
-}
-
-/* ---- model: 城市 ---- */
-// A night city. Every entry is a tower: taller with more relations and formulas and with deeper reading, lit windows once read, dark while unread.
-// A thread of papers is one street, oldest at the left; 关键文献 carry a golden searchlight, 精读 a rotating crown.
-function towerMat(o){return new T.ShaderMaterial({fog:true,transparent:true,extensions:{derivatives:true},
-  uniforms:{...T.UniformsUtils.clone(T.UniformsLib.fog),uColor:{value:new T.Color(o.color)},uBody:{value:new T.Color(o.body||'#0a0f1e')},uH:{value:o.h||1},uSeed:{value:o.seed||0},uLit:{value:o.lit},uOp:{value:1},uCols:{value:o.cols||4},uRound:{value:o.round?1:0},uT:TU},
-  vertexShader:'uniform float uH;uniform float uSeed;varying vec3 vP;varying vec3 vN;varying float vH;varying float vSeed;\n#include <fog_pars_vertex>\nvoid main(){vec4 p=vec4(position,1.0);vH=uH;vSeed=uSeed;\n#ifdef USE_INSTANCING\nvH=length(instanceMatrix[1].xyz);vSeed=instanceMatrix[3].x*12.9+instanceMatrix[3].z*78.2;p=instanceMatrix*p;\n#endif\nvP=position;vN=normal;vec4 mvPosition=modelViewMatrix*p;gl_Position=projectionMatrix*mvPosition;\n#include <fog_vertex>\n}',
-  fragmentShader:'uniform vec3 uColor;uniform vec3 uBody;uniform float uLit;uniform float uOp;uniform float uT;uniform float uCols;uniform float uRound;varying vec3 vP;varying vec3 vN;varying float vH;varying float vSeed;\n#include <fog_pars_fragment>\nfloat hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7))+vSeed)*43758.5453);}\nvoid main(){vec3 c=uBody;if(abs(vN.y)<0.5){float u=uRound>0.5?atan(vP.z,vP.x)*0.15915+0.5:(abs(vN.x)>abs(vN.z)?vP.z:vP.x)+0.5;vec2 g=vec2(u*uCols,vP.y*vH*3.2);vec2 id=floor(g);vec2 f=fract(g);vec2 aa=fwidth(g);'
-    +'float win=smoothstep(0.2-aa.x,0.2+aa.x,f.x)*(1.0-smoothstep(0.8-aa.x,0.8+aa.x,f.x))*smoothstep(0.28-aa.y,0.28+aa.y,f.y)*(1.0-smoothstep(0.78-aa.y,0.78+aa.y,f.y));win*=clamp(1.2-max(aa.x,aa.y)*1.6,0.35,1.0);'
-    +'float on=step(1.0-uLit,hs(id));float fl=0.82+0.18*sin(uT*(0.6+hs(id+5.0))+hs(id+9.0)*40.0);c=mix(uBody,uColor*(0.4+0.85*hs(id+3.0))*fl,win*on);c+=uColor*0.14*smoothstep(0.7,1.0,vP.y)*uLit;}else if(vN.y>0.5){float e=uRound>0.5?length(vP.xz):max(abs(vP.x),abs(vP.z));c=uBody*1.35+uColor*(0.03+0.3*smoothstep(0.44,0.49,e));}gl_FragColor=vec4(c,uOp);\n#include <colorspace_fragment>\n#include <fog_fragment>\n}'})}
-function buildCity(G,adj,old){
-  const CX=2.5,CZ=3.2,rows=rowsOf(G),w=Math.max(1,...rows.map(r=>r.length)),ox=-(w-1)*CX/2,oz=-(rows.length-1)*CZ/2;extent={hx:(w-1)*CX/2+1.8,hz:(rows.length-1)*CZ/2+1.4};
-  const bg=new T.Color(NIGHT['--bg']);
-  rows.forEach((row,j)=>row.forEach((n,i)=>{
-    const c=col('--c-'+n.type),paper=n.type==='paper',todo=paper&&n.status==='todo',deep=paper&&n.status==='deep',deg=adj.get(n.id)?.size||0,round=n.type==='concept'||n.type==='method';
-    const wd=n.type==='question'?.72:round?1.05:1,h=Math.min(6,1.15+.55*deg+.22*Math.min(5,(n.formulas||[]).length)+(deep?.8:paper&&n.status==='read'?.35:0)+(n.star?.3:0));
-    const home=new T.Vector3(ox+i*CX,0,oz+j*CZ),g=new T.Group();g.position.copy(home);
-    const geo=n.type==='concept'?'cyl':n.type==='method'?'hex':'box',mat=towerMat({color:c,body:new T.Color('#0a0f1e').lerp(new T.Color(c),.045),h,seed:i*7.3+j*3.1+1,lit:todo?.2:deep?.92:.62,cols:round?12:4,round});
-    const body=new T.Mesh(GEO[geo],mat);body.scale.set(wd,h,wd);g.add(body);
-    const em=new T.LineBasicMaterial({color:c,transparent:true,opacity:todo?.6:1}),edge=new T.LineSegments(GEO[geo+'E'],em);edge.scale.copy(body.scale);g.add(edge);
-    const glow=new T.Sprite(new T.SpriteMaterial({map:tex,color:c,transparent:true,opacity:todo?.12:deep?.75:.45,blending:T.AdditiveBlending,depthWrite:false,fog:false}));glow.scale.setScalar(deep?1.7:1.2);glow.position.y=h+.1;g.add(glow);
-    const it=addItem(n,g,home,body,{up:true,delay:(j*3+i)*90,old:old.get(n.id)});it.dims.push([mat,1,.22],[em,em.opacity,.2],[glow.material,glow.material.opacity,.1,2.4]);
-    const pl=new T.LineSegments(GEO.boxE,em);pl.scale.set(wd*1.7,.001,wd*1.7);pl.position.y=.02;g.add(pl); // the plot it stands on
-    const pm=fadeBeam(c,todo?.16:deep?.55:.34,1.02,true),pil=new T.Mesh(GEO.pillar,pm);pil.scale.set(1,deep?8:6,1);pil.position.y=h;g.add(pil);it.dims.push([pm,pm.uniforms.uOp.value,.1,2.2]); // a pillar of light marks every entry
-    if(n.type==='question'){const rf=new T.Mesh(GEO.roof,new T.MeshBasicMaterial({color:c,wireframe:true,transparent:true,opacity:.8}));rf.scale.setScalar(wd);rf.position.y=h;g.add(rf);it.dims.push([rf.material,.8,.2])}
-    if(deep){it.ring=new T.Mesh(GEO.ring,new T.MeshBasicMaterial({color:c,transparent:true,opacity:.9}));it.ring.rotation.x=Math.PI/2;it.ring.scale.setScalar(wd*1.35);it.ring.position.y=h+.28;g.add(it.ring)}
-    if(n.star){it.halo=new T.Mesh(GEO.halo,new T.MeshBasicMaterial({color:NIGHT['--accent'],transparent:true,opacity:.95}));it.halo.rotation.x=Math.PI/2;it.halo.scale.setScalar(wd*1.15);it.halo.position.y=h+.12;g.add(it.halo);
-      const sh=new T.Mesh(GEO.shaft,fadeBeam(NIGHT['--accent'],.3,1.02,true));sh.scale.set(1,7,1);sh.position.y=h;g.add(sh)}
-    it.h=h;it.r=wd*.8;it.cy=h/2;it.ly=h+(n.star||deep?.62:.36);it.ayAbs=h+.06;it.selY=.04;it.selS=wd*1.2;
-    it.anim=()=>{g.scale.set(1,Math.max(.001,it.s),1);spin(it)}; // towers rise from the ground
-  }));
-  // the rest of the city: dark blocks around the downtown, taller towards the horizon
-  const fill=[],lim=Math.max(extent.hx,extent.hz)+32,sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
-  for(let x=-lim;x<=lim;x+=1.3)for(let z=-lim;z<=lim;z+=1.3){
-    const d=Math.hypot(Math.max(0,Math.abs(x)-extent.hx),Math.max(0,Math.abs(z)-extent.hz));if(d<1.6||d>32||rnd()<.3+.015*d)continue;
-    fill.push([x+(rnd()-.5)*.4,z+(rnd()-.5)*.4,.5+rnd()*.5,.12+rnd()*.4+sm(9,24,d)*rnd()*4.2])}
-  const fm=new T.InstancedMesh(GEO.box,towerMat({color:'#8298cf',lit:.13,body:'#060914'}),Math.max(1,fill.length));fm.count=fill.length;fm.frustumCulled=false;world.add(fm);
-  fill.forEach((f,i)=>{MAT.compose(V.set(f[0],0,f[1]),Q0,V2.set(f[2],f[3],f[2]));fm.setMatrixAt(i,MAT)});
-  // ground: a glowing street grid that fades into the night, with a slow pulse running outwards
-  const gr=new T.Mesh(new T.PlaneGeometry(360,360).rotateX(-Math.PI/2),new T.ShaderMaterial({extensions:{derivatives:true},uniforms:{uBg:{value:bg},uLine:{value:new T.Color('#3f6dff')},uR:{value:lim*.42},uT:TU},
-    vertexShader:'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
-    fragmentShader:'uniform vec3 uBg;uniform vec3 uLine;uniform float uR;uniform float uT;varying vec3 vW;void main(){vec2 c=vW.xz/1.3;vec2 g=abs(fract(c-0.5)-0.5)/fwidth(c);float l=1.0-min(min(g.x,g.y),1.0);float d=length(vW.xz);float fade=exp(-d/uR);float ring=(1.0-smoothstep(0.0,0.5,abs(d-mod(uT*2.2,uR*3.0))))*fade;gl_FragColor=vec4(uBg*1.4+uLine*(l*fade*0.5+ring*0.1),1.0);\n#include <colorspace_fragment>\n}'}));own(gr);
-  // the glow on the horizon
-  own(new T.Mesh(new T.SphereGeometry(185,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,transparent:true,blending:T.AdditiveBlending,
-    vertexShader:'varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-    fragmentShader:'varying vec3 vD;void main(){float y=vD.y;vec3 c=mix(vec3(0.62,0.12,0.45),vec3(0.08,0.14,0.5),smoothstep(0.0,0.14,y))*exp(-max(y,0.0)*10.0)*step(0.0,y);gl_FragColor=vec4(c*0.8,1.0);\n#include <colorspace_fragment>\n}'})));
-  // traffic on the streets between the rows: white head lights one way, red tail lights the other
-  const lanes=[];for(let j=0;j<=rows.length;j++)for(const s of [1,-1])for(let q=0;q<3;q++)lanes.push({z:oz+(j-.5)*CZ+s*.13,s,v:.9+rnd()*.8,ph:rnd()});
-  const cp=new Float32Array(lanes.length*3),cl=new Float32Array(lanes.length*3);lanes.forEach((a,i)=>{cl.set(a.s>0?[1,.95,.8]:[1,.16,.2],i*3);cp[i*3+1]=.06;cp[i*3+2]=a.z});
-  const cg=new T.BufferGeometry();cg.setAttribute('position',new T.BufferAttribute(cp,3));cg.setAttribute('color',new T.BufferAttribute(cl,3));
-  own(new T.Points(cg,new T.PointsMaterial({size:.2,map:tex,vertexColors:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false})));
-  const span=(extent.hx+9)*2;tickFn=t=>{if(RM)t=0;lanes.forEach((a,i)=>{cp[i*3]=a.s*(((t*a.v*.06+a.ph)%1)-.5)*span});cg.attributes.position.needsUpdate=true};
-}
-
-// the glass shell of a sky corridor: bands of light run from the citing paper to the cited one; a 相关 corridor glows evenly
-const flowMat=(c,dir,add=true,base=.12)=>new T.ShaderMaterial({uniforms:{uColor:{value:c},uOp:{value:1},uB:{value:base},uDir:{value:dir?1:0},uLen:{value:1},uT:TU},transparent:true,depthWrite:false,side:T.DoubleSide,blending:add?T.AdditiveBlending:T.NormalBlending,
-  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-  fragmentShader:'uniform vec3 uColor;uniform float uOp;uniform float uB;uniform float uDir;uniform float uLen;uniform float uT;varying vec2 vUv;void main(){float s=fract(vUv.x*uLen*1.4-uT*0.8);float band=smoothstep(0.0,0.12,s)*(1.0-smoothstep(0.4,0.62,s));float a=uDir>0.5?uB+(0.74-uB)*band+0.12*step(0.5,uB)*band:max(0.3,uB+0.2);gl_FragColor=vec4(uColor,a*uOp);\n#include <colorspace_fragment>\n}'});
-/* ---- model: 建筑 ---- */
-// A photographic architectural render. Light comes from a real HDR sky (Poly Haven "Quarry 01", CC0) with a matching low sun,
-// soft shadows and ambient occlusion; materials are physically based (glass, concrete, aluminium, timber, brass).
-// Every thread of related papers is ONE building: its papers are towers standing side by side on a shared stone podium,
-// with recessed glass joints between them, oldest on the left. A relation is a glazed skybridge between two towers, with a light strip
-// whose bands run from the citing paper to the cited one. A paper without relations is a small building of its own.
-// Facade by type: paper = glass curtain wall, concept = concrete with punched windows, method = timber louvres, question = dark metal with ribbon windows.
-// Lit rooms show reading progress; 精读 adds a green roof; 关键文献 a brass crown. A light line in the type colour runs round each roof.
-let KIT=null,kitP=null,MG=null;
-const hh=n=>{const s=Math.sin(n*12.9898)*43758.5453;return s-Math.floor(s)},addW=o=>{o.frustumCulled=false;world.add(o);return o};
-async function loadKit(){
-  const k={};
-  try{const A='./vendor/three/addons/',[a,b,c,d]=await Promise.all([import(A+'geometries/RoundedBoxGeometry.js'),import(A+'utils/BufferGeometryUtils.js'),import(A+'loaders/RGBELoader.js'),import(A+'objects/GroundProjectedSkybox.js')]);
-    k.RB=a.RoundedBoxGeometry;k.U=b;k.Sky=d.GroundProjectedSkybox;
-    const hdr=await new c.RGBELoader().loadAsync('./vendor/env/quarry_01_1k.hdr');hdr.mapping=T.EquirectangularReflectionMapping;k.hdr=hdr;
-    const pm=new T.PMREMGenerator(renderer);k.env=pm.fromEquirectangular(hdr).texture;pm.dispose();
-    const TL=new T.TextureLoader(),tx=(f,srgb=true,rep=1)=>{const t=TL.load('./vendor/tex/'+f);if(srgb)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=renderer.capabilities.getMaxAnisotropy();t.repeat.set(rep,rep);return t};
-    k.tex={meadow:tx('meadow.jpg'),concrete:tx('concrete.jpg'),concreteR:tx('concrete_r.jpg',false),paving:tx('paving.jpg'),pavingN:tx('paving_n.jpg',false),lawn:tx('lawn.jpg'),wood:tx('wood.jpg'),gravel:tx('gravel.jpg')};
-    const img=new Image();img.src='./vendor/tex/concrete.jpg';await img.decode().catch(()=>{});k.concreteImg=img;
-  }catch(e){console.warn('建筑 assets',e)}
-    let leafy=new T.IcosahedronGeometry(1,5);leafy.deleteAttribute('normal');leafy.deleteAttribute('uv');if(k.U)leafy=k.U.mergeVertices(leafy,1e-4);const lp=leafy.attributes.position;for(let i=0;i<lp.count;i++){V.fromBufferAttribute(lp,i);const nz=1+.13*Math.sin(V.x*7.1+V.y*3.3)*Math.cos(V.z*6.2-V.x*2.1)+.08*Math.sin(V.y*13+V.z*11)+.05*Math.sin(V.x*23+V.z*19)*Math.cos(V.y*21);V.multiplyScalar(nz);lp.setXYZ(i,V.x,V.y,V.z)}leafy.computeVertexNormals(); // leafy clumps, smooth-shaded
-  KIT=k;MG={box:new T.BoxGeometry(1,1,1),cyl:new T.CylinderGeometry(1,1,1,16),ico:new T.IcosahedronGeometry(1,3),leafy,plane:new T.PlaneGeometry(1,1).rotateX(-Math.PI/2)};
-}
-// facade textures, drawn per tower: colour, emission (lit rooms) and roughness (glass is glossy, walls are not)
-function facadeTex(kind,floors,lit,seed){
-  const bays=6,fw=512/bays,fh=72,Wd=512,Ht=floors*fh,mk=()=>{const c=document.createElement('canvas');c.width=Wd;c.height=Ht;return[c,c.getContext('2d')]};
-  const [cm,gm]=mk(),[ce,ge]=mk(),[cr,gr]=mk();ge.fillStyle='#000';ge.fillRect(0,0,Wd,Ht);
-  const R=k=>hh(seed*31.7+k*1.37);
-  const glassy=kind==='paper'||kind==='method';
-  if(glassy){gm.fillStyle='#4a6475';gm.fillRect(0,0,Wd,Ht);gr.fillStyle='#141414';gr.fillRect(0,0,Wd,Ht)}
-  else if(kind==='concept'){if(KIT.concreteImg&&KIT.concreteImg.complete){for(let y=0;y<Ht;y+=512)gm.drawImage(KIT.concreteImg,0,y,Wd,512)}else{gm.fillStyle='#c9c4bc';gm.fillRect(0,0,Wd,Ht)}gr.fillStyle='#d8d8d8';gr.fillRect(0,0,Wd,Ht)}
-  else{gm.fillStyle='#3a3d41';gm.fillRect(0,0,Wd,Ht);gr.fillStyle='#8a8a8a';gr.fillRect(0,0,Wd,Ht);gm.fillStyle='rgba(0,0,0,.25)';for(let x=0;x<Wd;x+=fw/2)gm.fillRect(x,0,2,Ht)}
-  for(let f=0;f<floors;f++){const y=Ht-(f+1)*fh;
-    for(let b=0;b<bays;b++){const x=b*fw,k=f*bays+b,on=R(k)<lit,warm=.75+.25*R(k+99);
-      let wx,wy,ww,wh;if(glassy){wx=x+2;wy=y+fh*.16;ww=fw-4;wh=fh*.84}else if(kind==='concept'){wx=x+fw*.2;wy=y+fh*.24;ww=fw*.6;wh=fh*.52}else{wx=x;wy=y+fh*.3;ww=fw;wh=fh*.4}
-      if(!glassy){gm.fillStyle='#1f282f';gm.fillRect(wx,wy,ww,wh);gr.fillStyle='#161616';gr.fillRect(wx,wy,ww,wh)}
-      if(on){const g=ge.createLinearGradient(0,wy,0,wy+wh);g.addColorStop(0,`rgba(255,${Math.round(214*warm)},${Math.round(150*warm)},1)`);g.addColorStop(.25,`rgba(255,${Math.round(196*warm)},${Math.round(128*warm)},.75)`);g.addColorStop(1,'rgba(120,80,40,.45)');
-        ge.fillStyle=g;ge.fillRect(wx+1,wy+1,ww-2,wh-2);ge.fillStyle='rgba(20,12,6,.55)';if(R(k+7)<.5)ge.fillRect(wx+ww*(.2+.5*R(k+3)),wy+wh*.45,ww*.18,wh*.55)} // a lit room, sometimes with furniture against the light
-      else if(R(k+5)<.25){ge.fillStyle='rgba(120,150,180,.12)';ge.fillRect(wx+1,wy+1,ww-2,wh-2)}}
-    if(glassy){gm.fillStyle='#c8ccd0';gm.fillRect(0,y,Wd,fh*.16);gr.fillStyle='#bbbbbb';gr.fillRect(0,y,Wd,fh*.16)}}
-  const t=c=>{const x=new T.CanvasTexture(c);x.anisotropy=8;return x},map=t(cm),em=t(ce),ro=t(cr);map.colorSpace=em.colorSpace=T.SRGBColorSpace;return{map,em,ro};
-}
-function buildArch(G,adj,old){
-  const K=KIT,g0=MG,tx=K.tex||{},small=innerWidth<700,FH=.3,PH=.42,Wt=1.15,Dt=1.0,GAP=.32,P=Wt+GAP,SZ=4.2,SX=3.0;
-  const std=(o)=>new T.MeshStandardMaterial({roughness:.6,metalness:0,envMapIntensity:1,transparent:true,...o});
-  const put=(geo,mat,sx,sy,sz,x,y,z,par)=>{const m=new T.Mesh(geo,mat);m.scale.set(sx,sy,sz);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;par.add(m);return m};
-  const rep=(t,x,y)=>{if(!t)return null;const c=t.clone();c.repeat.set(x,y);c.needsUpdate=true;return c};
-  // layout: one building per thread, small ones for single papers, rows front to back
-  const rows=[];let cur=[];const lim=stage.clientWidth/stage.clientHeight<.8?1:3;
-  for(const c of G.comps||[])rows.push({units:[c]});for(const n of G.single||[]){cur.push([n]);if(cur.length>=lim*2){rows.push({units:cur});cur=[]}}if(cur.length)rows.push({units:cur});
-  const lenOf=u=>(u.length-1)*P+Wt+.7;rows.forEach(r=>{r.w=r.units.reduce((s,u)=>s+lenOf(u),0)+(r.units.length-1)*(SX-Wt-.7)});
-  const half=Math.max(2.4,...rows.map(r=>r.w/2)),oz=-(rows.length-1)*SZ/2;
-  const IX=half+2.2,IZ0=oz-2.4,IZ1=oz+(rows.length-1)*SZ+2.4,cz=(IZ0+IZ1)/2,IZ=(IZ1-IZ0)/2;extent={hx:IX,hz:IZ};M.box=[-half-1.2,half+1.2,0,2.4,IZ0+.6,IZ1-.4];
-  // the sky and the ground it was photographed on, projected so the ground has perspective; our site sits on top of it
-  // the land: a fine lawn round the site on a wider meadow that fades into the haze; the HDR sky shows above the horizon
-  const mdM=std({map:rep(tx.meadow,14,14),roughness:1,envMapIntensity:.5,transparent:false});mdM.userData.tex=1;const md=own(new T.Mesh(g0.plane,mdM));md.scale.set(420,1,420);md.position.set(0,-.004,cz);md.receiveShadow=true;
-  const fade=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),r=g.createRadialGradient(128,128,40,128,128,128);r.addColorStop(0,'#fff');r.addColorStop(.6,'#fff');r.addColorStop(1,'#000');g.fillStyle=r;g.fillRect(0,0,256,256);return new T.CanvasTexture(c)})();
-  const lawnM=std({map:rep(tx.lawn,IX*.9,IX*.9),alphaMap:fade,roughness:.95,envMapIntensity:.6,depthWrite:false});lawnM.userData.tex=1;
-  const lawn=own(new T.Mesh(g0.plane,lawnM));lawn.scale.set(IX*3.2,1,IX*3.2);lawn.position.set(0,0,cz);lawn.receiveShadow=true;lawn.renderOrder=1;
-  const homes=[];let blk=0;
-  rows.forEach((r,j)=>{const z=oz+j*SZ;let x=-r.w/2;
-    r.units.forEach(unit=>{const len=lenOf(unit),cx=x+len/2,x0=x+.35+Wt/2;x+=len+(SX-Wt-.7);
-      const base=new T.Group();base.position.set(cx,0,z);world.add(base);
-      // plaza of stone paving round the building
-      const pv=std({map:rep(tx.paving,(len+3.2)/1.6,(Dt+3.4)/1.6),normalMap:rep(tx.pavingN,(len+3.2)/1.6,(Dt+3.4)/1.6),roughness:.82});pv.userData.tex=1;pv.normalScale=new T.Vector2(.6,.6);
-      const plaza=new T.Mesh(g0.box,pv);plaza.scale.set(len+3.2,.04,Dt+3.4);plaza.position.set(0,.02,.25);plaza.receiveShadow=true;base.add(plaza);
-      for(const s of [-1,1]){const kb=new T.Mesh(g0.box,std({color:'#b9b4ab',roughness:.7}));kb.scale.set(len+3.24,.07,.08);kb.position.set(0,.035,.25+s*(Dt+3.4)/2);kb.receiveShadow=kb.castShadow=true;base.add(kb)}
-      // the podium: one storey of light stone with a glazed ground floor, shared by every tower of the thread
-      const st=std({map:rep(tx.concrete,len/2.2,.25),roughnessMap:rep(tx.concreteR,len/2.2,.25),color:'#efe9df',roughness:.9});st.userData.tex=1;
-      put(g0.box,st,len,PH*.28,Dt+.8,0,PH*.86,0,base); // the slab over the shop fronts
-      put(g0.box,std({color:'#cfcac2',roughness:.8}),len+.04,.05,Dt+.84,0,PH+.025,0,base);
-      const shop=std({color:'#1d252c',roughness:.06,metalness:.2,emissive:'#ffd8a8',emissiveIntensity:.55});put(g0.box,shop,len-.12,PH*.72,Dt+.6,0,PH*.36,0,base);
-      for(let q=0;q<Math.round(len/.32);q++)put(g0.box,std({color:'#7d8186',metalness:.85,roughness:.35}),.02,PH*.72,.02,-len/2+.1+q*(len-.2)/Math.max(1,Math.round(len/.32)-1),PH*.36,(Dt+.6)/2+.01,base);
-      put(g0.box,std({color:'#e7e2da',roughness:.7}),.9,.03,.5,-len/2+.75,PH*.74,(Dt+.8)/2+.2,base); // entrance canopy
-      unit.forEach((n,k)=>{const home=new T.Vector3(x0+k*P,0,z);homes.push(home);buildTower(n,home,j*4+k)});
-      // glass joints between neighbouring towers, set back
-      for(let k=0;k<unit.length-1;k++){const a=floorsOf(unit[k]),b=floorsOf(unit[k+1]),hj=Math.min(a,b)*FH*.72;put(g0.box,std({color:'#1c252c',roughness:.05,metalness:.3,emissive:'#ffcf9a',emissiveIntensity:.18}),GAP+.04,hj,Dt*.62,x0+k*P+P/2-cx,PH+hj/2,-.06,base)}
-    })});
-  function floorsOf(n){const deg=adj.get(n.id)?.size||0,paper=n.type==='paper';return Math.max(3,Math.min(13,3+deg*1.5+Math.floor(Math.min(6,(n.formulas||[]).length)/2)+(paper&&n.status==='deep'?2:paper&&n.status==='read'?1:0)+(n.star?1:0)|0))}
-  function buildTower(n,home,ord){
-    const kind=n.type,paper=kind==='paper',lit=!paper||n.status!=='todo',deep=paper&&n.status==='deep',f=floorsOf(n),H=f*FH,acc=col('--c-'+kind);
-    const g=new T.Group(),body=new T.Group();g.position.copy(old.get(n.id)||home);g.add(body);const mats=[];
-    const fx=facadeTex(kind,f,!lit?.08:deep?.82:.5,ord+1),glassy=paper||kind==='method';
-    const fm=new T.MeshPhysicalMaterial({map:fx.map,emissiveMap:fx.em,emissive:'#ffffff',emissiveIntensity:.2,roughnessMap:fx.ro,roughness:1,metalness:glassy?.62:0,clearcoat:glassy?1:0,clearcoatRoughness:.03,envMapIntensity:glassy?1.9:1,transparent:true});
-    fm.userData.tex=1;fm.userData.em=1;mats.push(fm);
-    for(const t of [fx.em,fx.ro])fm.userData['t'+t.id]=t;
-    const core=put(g0.box,fm,Wt,H,Dt,0,PH+H/2,0,body);
-    const white=std({color:'#ecebe7',roughness:.55}),alu=std({color:'#8e9399',metalness:.9,roughness:.32});mats.push(white,alu);
-    if(glassy){const sl=new T.InstancedMesh(g0.box,white,f+1);sl.castShadow=sl.receiveShadow=true;for(let q=0;q<=f;q++){MAT.compose(V.set(0,PH+q*FH,0),Q0,V2.set(Wt+.05,.035,Dt+.05));sl.setMatrixAt(q,MAT)}body.add(sl)}
-    if(paper){const ml=[];for(let q=0;q<=6;q++){const u=-Wt/2+q*Wt/6;ml.push([u,Dt/2+.012,0],[u,-Dt/2-.012,0]);const v=-Dt/2+q*Dt/6;ml.push([Wt/2+.012,v,1],[-Wt/2-.012,v,1])}
-      const mm=new T.InstancedMesh(g0.box,alu,ml.length);mm.castShadow=true;ml.forEach(([a,b,s],i)=>{MAT.compose(s?V.set(a,PH+H/2,b):V.set(a,PH+H/2,b),Q0,s?V2.set(.03,H,.018):V2.set(.018,H,.03));mm.setMatrixAt(i,MAT)});body.add(mm)}
-    if(kind==='method'){const wm=std({map:tx.wood,color:'#e8d2b8',roughness:.7});mats.push(wm);const lv=[];for(let x=-Wt/2+.03;x<Wt/2;x+=.065)lv.push([x,Dt/2+.05,0],[x,-Dt/2-.05,0]);for(let z=-Dt/2+.03;z<Dt/2;z+=.065)lv.push([Wt/2+.05,z,1],[-Wt/2-.05,z,1]);
-      const lm=new T.InstancedMesh(g0.box,wm,lv.length);lm.castShadow=lm.receiveShadow=true;lv.forEach(([a,b,s],i)=>{MAT.compose(V.set(a,PH+H/2+.02,b),Q0,s?V2.set(.07,H-.04,.022):V2.set(.022,H-.04,.07));lm.setMatrixAt(i,MAT)});body.add(lm)}
-    if(kind==='question')for(let q=1;q<f;q++)put(g0.box,std({color:'#2c2e31',metalness:.7,roughness:.4}),Wt+.05,.025,Dt+.05,0,PH+q*FH+FH*.28,0,body); // drip edges over the ribbon windows
-    // roof: parapet, gravel, plant, and a light line in the type colour
-    const top=PH+H,par=kind==='concept'?std({map:tx.concrete,roughness:.9,color:'#e6e1d8'}):kind==='question'?std({color:'#34373b',metalness:.6,roughness:.45}):white;mats.push(par);
-    for(const [sx,sz,x,z] of [[Wt,.035,0,Dt/2-.0175],[Wt,.035,0,-Dt/2+.0175],[.035,Dt,Wt/2-.0175,0],[.035,Dt,-Wt/2+.0175,0]])put(g0.box,par,sx,.09,sz,x,top+.045,z,body);
-    const rf=std({map:deep?tx.lawn:tx.gravel,color:deep?'#d8e8c8':'#ffffff',roughness:.95});mats.push(rf);put(g0.box,rf,Wt-.07,.01,Dt-.07,0,top+.005,0,body);
-    if(deep){const sh=std({color:'#4f7a3a',roughness:.85});mats.push(sh);for(let q=0;q<6;q++)put(g0.ico,sh,.05+.03*hh(q+ord),.04,.05+.03*hh(q*3+ord),(hh(q*7+ord)-.5)*Wt*.7,top+.03,(hh(q*11+ord)-.5)*Dt*.7,body)}
-    else{const hv=std({color:'#b9bcbf',metalness:.5,roughness:.45});mats.push(hv);put(g0.box,hv,.28,.14,.2,Wt*.18,top+.07,-Dt*.18,body);put(g0.box,hv,.16,.1,.16,-Wt*.22,top+.05,-Dt*.2,body)}
-    const led=std({color:'#111111',emissive:acc,emissiveIntensity:2.2,roughness:.4});mats.push(led);
-    for(const [sx,sz,x,z] of [[Wt+.01,.012,0,Dt/2+.003],[Wt+.01,.012,0,-Dt/2-.003],[.012,Dt+.01,Wt/2+.003,0],[.012,Dt+.01,-Wt/2-.003,0]])put(g0.box,led,sx,.014,sz,x,top+.06,z,body);
-    if(n.star){const br=std({color:'#c9a15a',metalness:1,roughness:.28});mats.push(br);for(const [sx,sz,x,z] of [[Wt+.08,.03,0,Dt/2+.03],[Wt+.08,.03,0,-Dt/2-.03],[.03,Dt+.08,Wt/2+.03,0],[.03,Dt+.08,-Wt/2-.03,0]])put(g0.box,br,sx,FH*.9,sz,x,top-FH*.45+.02,z,body)
-      put(g0.box,new T.MeshPhysicalMaterial({color:'#dfe9ee',roughness:.03,transmission:0,transparent:true,opacity:.35,envMapIntensity:1.4}),.4,.18,.32,-Wt*.15,top+.1,.1,body)} // brass crown and a small glass pavilion
-    const it=addItem(n,g,home,core,{up:true,sc:1,delay:ord*120,old:old.get(n.id)});
-    for(const m of mats)it.dims.push([m,1,.18]);
-    it.h=top+.1;it.r=.7;it.cy=top/2;it.ly=top+(n.star?.42:.3);it.ayAbs=top;it.selY=.045;it.selS=1.15;
-    it.anim=t=>{const k=clamp(it.s,0,1);g.position.x=home.x;g.position.z=home.z;body.scale.set(1,Math.max(.001,1-Math.pow(1-k,3)),1);
-      fm.emissiveIntensity=it.hl?.8:.2;led.emissiveIntensity=(it.hl?3.2:2.2)*(it.dim?.3:1)};
-  }
-  // street lamps along each plaza, and a few clipped trees
-  const lamps=[],trees=[];rows.forEach((r,j)=>{const z=oz+j*SZ;let x=-r.w/2;r.units.forEach(u=>{const len=lenOf(u);for(let q=0;q<=Math.max(1,Math.round(len/1.4));q++)lamps.push([x-1.2+q*(len+2.4)/Math.max(1,Math.round(len/1.4)),z+(Dt+3.4)/2+.25+.04]);
-    for(const s of [-1,1])trees.push([x+len/2+s*(len/2+1.0),z-.6],[x+len/2+s*(len/2+1.05),z+1.1]);x+=len+(SX-Wt-.7)})});
-  for(let q=0;q<(small?8:16);q++){const x=(hh(q*3.1)*2-1)*(IX-1),z=cz+(hh(q*7.3)*2-1)*(IZ-1);if(homes.some(h=>Math.abs(x-h.x)<2.2&&Math.abs(z-h.z)<2.4))continue;trees.push([x,z])}
-  const pole=std({color:'#2b2d30',metalness:.7,roughness:.4,transparent:false}),lp=addW(new T.InstancedMesh(g0.cyl,pole,lamps.length)),lh=addW(new T.InstancedMesh(g0.box,std({color:'#fff3dc',emissive:'#ffd9a0',emissiveIntensity:2.5,transparent:false}),lamps.length));lp.castShadow=true;
-  lamps.forEach(([x,z],i)=>{MAT.compose(V.set(x,.24,z),Q0,V2.set(.012,.48,.012));lp.setMatrixAt(i,MAT);MAT.compose(V.set(x,.49,z),Q0,V2.set(.05,.02,.05));lh.setMatrixAt(i,MAT)});
-  const leaf=std({color:'#ffffff',roughness:.9,envMapIntensity:.6,transparent:false}),tk=addW(new T.InstancedMesh(g0.cyl,std({color:'#5b4a3c',roughness:.9,transparent:false}),trees.length)),cn=[0,1,2,3,4].map(()=>{const m=addW(new T.InstancedMesh(g0.leafy,leaf,trees.length));m.castShadow=m.receiveShadow=true;return m});tk.castShadow=true;
-  const greens=['#4d6a39','#58743f','#455f33','#5f7a45'],cc=new T.Color();
-  trees.forEach(([x,z],i)=>{const s=.85+.4*hh(i*5);MAT.compose(V.set(x,.3*s,z),Q0,V2.set(.025,.6*s,.025));tk.setMatrixAt(i,MAT);
-    [[0,.84,0,.26],[.13,.7,.05,.2],[-.12,.72,-.06,.21],[.02,.66,.14,.19],[-.03,.62,-.13,.18]].forEach(([a,b,c,r],q)=>{MAT.compose(V.set(x+a*s,b*s,z+c*s),Q0,V2.set(r*s,r*s*.92,r*s));cn[q].setMatrixAt(i,MAT);cn[q].setColorAt(i,cc.set(greens[(i+q)%4]).offsetHSL(0,0,q?-.03:.02))})});
-  tickFn=null;
-}
-const BUILD={galaxy:buildGalaxy,city:buildCity,atom:buildAtoms,arch:buildArch};
-function rebuild(){
-  if(!scene)return;if(app.ui.model==='arch'&&!KIT){kitP=kitP||loadKit();return}
-  const G=app.G,key=BUILD[app.ui.model]?app.ui.model:'galaxy',fresh=key!==model,old=fresh?new Map():new Map([...items].map(([id,it])=>[id,it.g.position.clone()]));
-  clearWorld();model=key;M=MODELS[key];seed=20261121;stage.classList.toggle('night',!!M.night);stage.classList.toggle('arch',!!M.arch);themeBackdrop();if(M.night&&!fx&&!fxFail)fxInit();
-  scene.fog=M.arch?new T.Fog('#c3ccd2',22,95):new T.FogExp2(col('--bg'),M.fog);scene.background=M.arch&&KIT&&KIT.hdr||null;  BUILD[key](G,app.adj(),old);
-  amb.intensity=M.night?.55:M.arch?0:1.1;sun.intensity=M.night?1.3:M.arch?3.4:2.2;sun.color.set(M.arch?'#ffe4c4':'#ffffff');sun.castShadow=!!M.shadow; // the bloom adds light at night; the day has a warm low sun with soft shadows
-  if(M.shadow){const S=Math.max(extent.hx,extent.hz)+.5,sc=sun.shadow.camera;if(M.arch){sun.position.set(14,8.5,10.5);const ms=innerWidth<700?2048:4096;if(sun.shadow.mapSize.x!==ms){sun.shadow.mapSize.set(ms,ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}}else sun.position.set(-7,12,9);sun.target.position.set(0,0,0);sun.target.updateMatrixWorld();sc.left=sc.bottom=-S;sc.right=sc.top=S;sc.near=2;sc.far=40;sc.updateProjectionMatrix()}else sun.position.set(4,9,6);
-  const tm=M.arch?T.AgXToneMapping:T.NoToneMapping;if(renderer.toneMapping!==tm){renderer.toneMapping=tm;selRing.material.needsUpdate=true;bgScene.traverse(o=>{if(o.material)o.material.needsUpdate=true})}renderer.toneMappingExposure=M.arch?1.0:1;
-  scene.environment=M.arch&&KIT&&KIT.env||null;if(M.arch&&!fx2&&!fx2Fail)fx2Init();
-  // relations: arcs of light; pulses travel from the citing paper to the cited one
-  const dark=(isDark()&&!M.day)||M.night,pcol=[];for(const e of G.visEdges){const A=items.get(e.source),B=items.get(e.target);if(!A||!B)continue;
-    const colr=new T.Color(col(REL[e.rel]||'--ink-3')),o={color:M.bunting?new T.Color('#8b7764'):M.duct?new T.Color('#2c3240'):colr,transparent:true,opacity:M.duct?1:e.rel==='related'?.38:.7,depthWrite:false,fog:!M.night};
-    const mesh=M.moving?new T.Line(new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(new Float32Array(93),3)),new T.LineBasicMaterial(o)):new T.Mesh(new T.BufferGeometry(),new T.MeshBasicMaterial(o));own(mesh);
-    const L={e,A,B,mesh,curve:new T.QuadraticBezierCurve3(new T.Vector3(),new T.Vector3(),new T.Vector3()),key:'',dir:e.rel!=='related',op:o.opacity*(M.night?1.25:1)};links.push(L);
-    if(M.bunting){const fl=new T.InstancedMesh(GEO.flagTri,new T.MeshStandardMaterial({color:'#ffffff',side:T.DoubleSide,transparent:true,roughness:.8}),64),cr=new T.Color('#fffaf0'),pc=['#ffd6e2','#fff0a8','#cdeaff','#dccfff'].map(h=>new T.Color(h));
-      fl.count=0;for(let q=0;q<64;q++)fl.setColorAt(q,q%2?(q%4===1?cr:pc[(q>>2)%4]):colr);L.fl=addW(fl)} // little pennants on the line, in the colour of the relation
-    if(M.bridge){const ax=A.home.x,bx=B.home.x,z=A.home.z+1.0/2+.24,lo=Math.min(ax,bx),hi=Math.max(ax,bx),mid=[...items.values()].filter(i=>i!==A&&i!==B&&Math.abs(i.home.z-A.home.z)<.1&&i.home.x>lo&&i.home.x<hi);
-      const y=mid.length?Math.max(...mid.map(i=>i.ayAbs))+.22:.42+(Math.min(A.ayAbs,B.ayAbs)-.42)*.86,len=hi-lo,gr=new T.Group();gr.position.set((lo+hi)/2,y,z);
-      const gl=new T.MeshPhysicalMaterial({color:'#d6e3ea',roughness:.04,metalness:0,transparent:true,opacity:.42,envMapIntensity:1.4,emissive:'#ffd7a6',emissiveIntensity:.12}),fr=new T.MeshStandardMaterial({color:'#8e9399',metalness:.9,roughness:.3,transparent:true});
-      const bx_=(m,sx,sy,sz,px,py,pz)=>{const q=new T.Mesh(MG.box,m);q.scale.set(sx,sy,sz);q.position.set(px,py,pz);q.castShadow=q.receiveShadow=true;gr.add(q);return q};
-      bx_(gl,len,.2,.34,0,0,0);bx_(fr,len,.03,.38,0,.115,0);bx_(fr,len,.04,.38,0,-.12,0);const fl=flowMat(colr,L.dir,false,.55);bx_(fl,len,.02,.014,0,-.1,.197).castShadow=false;bx_(fr,.06,.2,.24,-len/2,0,-.22);bx_(fr,.06,.2,.24,len/2,0,-.22);
-      for(let q=0;q<=Math.round(len/.3);q++)bx_(fr,.015,.2,.36,-len/2+q*len/Math.max(1,Math.round(len/.3)),0,0);
-      L.br=gr;L.brM=[[gl,.42],[fr,1],[fl,1]];world.add(gr)} // a glazed skybridge; its light strip runs from the citing paper to the cited one
-    if(M.duct){L.sh=own(new T.Mesh(new T.BufferGeometry(),flowMat(colr,L.dir,false,.42)))}
-    if(M.corr){if(A.home.distanceTo(B.home)<3.4)L.lv=Math.max(.5,Math.min(A.h,B.h)-.32);L.sh=own(new T.Mesh(new T.BufferGeometry(),flowMat(colr,L.dir)))} // neighbours get a level corridor between their walls, the others an arch over the roofs
-    if(L.dir&&!M.duct&&!M.bridge)for(let q=0;q<2;q++)pcol.push(colr.r,colr.g,colr.b)}
-  if(pcol.length){const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(new Float32Array(pcol.length),3));pg.setAttribute('color',new T.BufferAttribute(new Float32Array(pcol.map(v=>Math.min(1,v*.6+.4))),3));
-    pulses=own(new T.Points(pg,new T.PointsMaterial({size:M.night?.26:M.day?.11:.2,map:tex,vertexColors:true,transparent:true,opacity:dark?1:.9,blending:dark?T.AdditiveBlending:T.NormalBlending,depthWrite:false,fog:false})))}
-  selRing.material.color.set(col('--accent'));if(M.flat)selRing.rotation.set(Math.PI/2,0,0);
-  const asp=stage.clientWidth/Math.max(1,stage.clientHeight);fitDist=Math.max(7,extent.hx/(TAN*asp),(extent.hz*Math.cos(M.pol)+M.hy)/TAN)*1.04;
-  let tz0=0;if(M.box){const b=M.box;tz0=(b[4]+b[5])/2;const pts=[];for(const x of [b[0],b[1]])for(const y of [b[2],b[3]])for(const z of [b[4],b[5]])pts.push(new T.Vector3(x,y,z)); // the whole box in view, with a margin
-    const C=cam.clone(),ok=d=>{C.position.set(d*Math.sin(M.pol)*Math.sin(M.az),M.ty+d*Math.cos(M.pol),tz0+d*Math.sin(M.pol)*Math.cos(M.az));C.lookAt(0,M.ty,tz0);C.updateMatrixWorld();C.aspect=asp;C.updateProjectionMatrix();return pts.every(p=>{V.copy(p).project(C);return Math.abs(V.x)<.9&&Math.abs(V.y)<.86})};
-    let d=4;while(d<80&&!ok(d))d*=1.06;fitDist=d}
-  M.tz0=tz0;
-  if(ver<0||fresh){orb.az=M.az;orb.pol=M.pol;orb.dist=fitDist;orb.tx=0;orb.tz=tz0;orb.ty=M.ty;cur.az=M.az-1.35;cur.pol=.4;cur.dist=fitDist*1.9;cur.tx=0;cur.tz=tz0;cur.ty=M.ty;introAt=performance.now()}else if(orb.dist<fitDist*.5||orb.dist>fitDist*2.2)orb.dist=fitDist;
-  if(bloom){bloom.strength=M.bloom?M.bloom[0]:0;if(M.bloom){bloom.radius=M.bloom[1];bloom.threshold=M.bloom[2]}}
-  ver=G.ver;
-}
-function updateWorld(t,now){
-  const G=app.G,ui=app.ui,sel=ui.sel,qm=G.qm,idle=!sel&&now-touched>3500&&!down,f=RM?1:(now-introAt<2200?.045:.14);
-  cur.az+=(orb.az+(RM||!idle?0:.07*Math.sin(t*.17))-cur.az)*f;cur.pol+=(orb.pol-cur.pol)*f;cur.dist+=(orb.dist-cur.dist)*f;cur.tx+=(orb.tx-cur.tx)*f;cur.ty+=(orb.ty-cur.ty)*f;cur.tz+=(orb.tz-cur.tz)*f;
-  cam.position.set(cur.tx+cur.dist*Math.sin(cur.pol)*Math.sin(cur.az),cur.ty+cur.dist*Math.cos(cur.pol),cur.tz+cur.dist*Math.sin(cur.pol)*Math.cos(cur.az));cam.lookAt(cur.tx,cur.ty,cur.tz);cam.updateMatrixWorld();
-  if(!sel&&!RM)orbT+=Math.min(.1,Math.max(0,t-lastT));lastT=t; // the planets stop while a card is open, so it stays next to its paper
-  const nbr=sel&&M.hl&&items.has(sel)?app.adj().get(sel)||new Set():null;
-  for(const it of items.values()){
-    const grow=RM||now-introAt>it.delay?1:0,target=grow*it.sc*(it.n.id===hoverId?M.hov:1);it.s+=(target-it.s)*(RM?1:.12);
-    const me=it.n.id,dim=(qm&&!qm.has(me))||(nbr&&me!==sel&&!nbr.has(me)),hl=nbr&&!dim;it.dim=dim;it.hl=hl;for(const d of it.dims){const v=Math.min(1,d[1]*(dim?d[2]:hl&&d[3]||1));if(d[0].uniforms)d[0].uniforms.uOp.value=v;else d[0].opacity=v}
-    it.anim(t);
-  }
-  tickFn&&tickFn(t);
-  let pi=0;const pa=pulses&&pulses.geometry.attributes.position,end=(it,o)=>{o.copy(it.g.position);if(it.ayAbs!=null)o.y=it.ayAbs;else o.y+=it.ay};
-  for(const L of links){
-    if(L.br){const on=sel&&(L.e.source===sel||L.e.target===sel),lo=(sel&&!on?.35:1)*((L.A.dim||L.B.dim)?.2:1);L.br.visible=Math.min(L.A.s,L.B.s)>.97;L.mesh.visible=false;for(const [m,o] of L.brM){if(m.uniforms)m.uniforms.uOp.value=lo*(on?1.4:1);else m.opacity=o*lo}continue}
-    const c=L.curve,a=c.v0,b=c.v2;end(L.A,a);end(L.B,b);c.v1.addVectors(a,b).multiplyScalar(.5);if(L.lv!=null)a.y=b.y=c.v1.y=L.lv*Math.min(1,L.A.s,L.B.s);else{const dd=a.distanceTo(b);c.v1.y=Math.max(a.y,b.y)+(M.sag&&dd<3.4?-M.sag:M.arc0+M.arcK*dd)} // neighbours' bunting sags, longer lines arch over
-    if(M.moving){const pp=L.mesh.geometry.attributes.position;for(let i=0;i<=30;i++){c.getPoint(i/30,V);pp.setXYZ(i,V.x,V.y,V.z)}pp.needsUpdate=true}
-    else{const key=a.x.toFixed(2)+a.y.toFixed(2)+a.z.toFixed(2)+b.x.toFixed(2)+b.y.toFixed(2)+b.z.toFixed(2);if(key!==L.key){L.key=key;L.len=0;L.mesh.geometry.dispose();L.mesh.geometry=new T.TubeGeometry(c,40,L.sh?(M.duct?.05:.034):M.bunting?.007:(L.e.rel==='related'?.011:.016)*(M.night?1.9:1),6,false);
-      if(L.sh){L.sh.geometry.dispose();L.sh.geometry=new T.TubeGeometry(c,40,M.duct?.066:.12,12,false);L.sh.material.uniforms.uLen.value=a.distanceTo(b)}}}
-    const on=sel&&(L.e.source===sel||L.e.target===sel);if(L.fl){const len=L.len||(L.len=c.getLength()),nf=Math.min(64,Math.max(3,Math.round(len*3.4)));L.fl.count=nf;
-      for(let q=0;q<nf;q++){const u=(q+.5)/nf;c.getPoint(u,V);c.getTangent(u,V2);E1.set(RM?0:.3*Math.sin(t*3+q*.9),Math.atan2(-V2.z,V2.x),0,'YXZ');Q1.setFromEuler(E1);MAT.compose(V,Q1,ONE);L.fl.setMatrixAt(q,MAT)}L.fl.instanceMatrix.needsUpdate=true} // they flutter
-    const lo=(sel&&!on?.35:1)*((L.A.dim||L.B.dim)?.2:1);if(L.fl)L.fl.material.opacity=lo;L.mesh.material.opacity=Math.min(1,L.op*lo);if(L.sh)L.sh.material.uniforms.uOp.value=lo*(on?1.5:1);
-    if(L.dir&&pa)for(let q2=0;q2<2;q2++){c.getPoint(RM?(.33+.34*q2):((t*.22+q2*.5+L.A.home.x*.13+9)%1),V);pa.setXYZ(pi++,V.x,V.y,V.z)}
-  }
-  if(pa)pa.needsUpdate=true;
-  const S=items.get(sel);selRing.visible=!!S;if(S){selRing.position.copy(S.g.position);selRing.position.y+=S.selY;if(!M.flat)selRing.quaternion.copy(cam.quaternion);selRing.scale.setScalar(S.selS*S.sc*(RM?1:1+.07*Math.sin(t*3.2)))}
-  // labels: titles next to the bodies (above the roofs in the city), nearest first; a label that would cover another one is hidden
-  const w=stage.clientWidth,h=stage.clientHeight,p=V,list=[];scrMap=new Map();
-  for(const it of items.values()){p.copy(it.g.position);const dist=cam.position.distanceTo(p),pxu=h/(2*TAN*dist);p.y+=it.cy;p.project(cam);
-    const sx=(p.x*.5+.5)*w,sy=(-p.y*.5+.5)*h,front=p.z<1;scrMap.set(it.n.id,[sx,sy,it.r*it.sc*pxu]);
-    if(it.up){p.copy(it.g.position);p.y+=it.ly*Math.min(1,it.s);p.project(cam);list.push([dist,it,(p.x*.5+.5)*w,(-p.y*.5+.5)*h,front])}else list.push([dist,it,sx,sy+it.lpx*it.sc*pxu,front])}
-  list.sort((a,b)=>a[0]-b[0]);const boxes=[];
-  for(const [dist,it,sx,ly,front] of list){
-    const s=clamp(fitDist/dist,.72,1.12),bw=(M.arch?78:89)*s,bh=(M.arch?38:34)*s,isSel=it.n.id===sel,y0=it.up?ly-bh:ly;let show=ui.labels&&front&&sx>-90&&sx<w+90&&ly>-20&&ly<h+10&&it.s>.5;
-    if(show&&!isSel&&boxes.some(b=>sx-bw<b[1]&&sx+bw>b[0]&&y0<b[3]&&y0+bh>b[2]))show=false;
-    if(show)boxes.push([sx-bw,sx+bw,y0,y0+bh]);
-    it.el.style.display=show?'':'none';if(show){it.el.style.transform=`translate(${sx.toFixed(1)}px,${ly.toFixed(1)}px) ${it.up?'translateY(-100%) ':''}scale(${s.toFixed(3)})`;it.el.style.opacity=it.dim?.25:clamp(1.25-dist/(fitDist*2.2),.45,1);it.el.classList.toggle('sel',isSel)}
-  }
-  if(sel)app.placeCard();
-}
-/* pointer: drag orbits, wheel or pinch zooms, a tap picks */
-const ptrs=new Map();let down=null,pinch=null,lastTap={id:null,t:0};
-const ray=()=>new T.Raycaster();
-function pick(x,y){if(!scene)return null;const r=ray(),rc=lab.getBoundingClientRect();r.setFromCamera(new T.Vector2((x-rc.left)/rc.width*2-1,-((y-rc.top)/rc.height*2-1)),cam);
-  const hit=r.intersectObjects([...items.values()].map(i=>i.core),true)[0];if(hit){let o=hit.object;while(o&&!o.userData.id)o=o.parent;if(o)return o.userData.id}
-  let best=null,bd=26;for(const [id,[sx,sy,rp]] of scrMap){const d=Math.hypot(sx-(x-rc.left),sy-(y-rc.top))-rp;if(d<bd){bd=d;best=id}}return best} // forgiving for fingers
-const zc=d=>clamp(d,M.min,fitDist*3);
-lab.addEventListener('pointerdown',e=>{if(e.button>0||!api.live3d)return;try{lab.setPointerCapture(e.pointerId)}catch(_){}
-  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});touched=performance.now();
-  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,dist:orb.dist};down=null;return}
-  down={x:e.clientX,y:e.clientY,az:orb.az,pol:orb.pol,moved:false,label:e.target.closest?.('.l3')?.dataset.id||null,touch:e.pointerType!=='mouse'};lab.classList.add('grabbing')});
-lab.addEventListener('pointermove',e=>{if(!api.live3d)return;if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(pinch&&ptrs.size>=2){const [a,b]=[...ptrs.values()];orb.dist=zc(pinch.dist*pinch.d/(Math.hypot(a.x-b.x,a.y-b.y)||1));touched=performance.now();return}
-  if(down){const dx=e.clientX-down.x,dy=e.clientY-down.y;if(!down.moved&&Math.hypot(dx,dy)>(down.touch?9:5))down.moved=true;
-    if(down.moved){orb.az=down.az-dx*.0062;orb.pol=clamp(down.pol-dy*.005,.22,1.47);touched=performance.now()}return}
-  if(e.pointerType==='mouse'){const id=e.target.closest?.('.l3')?.dataset.id||pick(e.clientX,e.clientY);if(id!==hoverId){hoverId=id;lab.style.cursor=id?'pointer':''}}});
-function up(e){ptrs.delete(e.pointerId);lab.classList.remove('grabbing');if(pinch){if(ptrs.size<2)pinch=null;down=null;return}
-  const d=down;down=null;if(!d||d.moved||!api.live3d)return;const id=d.label||pick(e.clientX,e.clientY),now=performance.now(),dbl=lastTap.id===id&&now-lastTap.t<380;lastTap={id,t:now};
-  if(id){dbl?app.openEditor(id):app.select(id)}else if(dbl){lastTap.t=0;app.openEditor()}else app.select(null)}
-lab.addEventListener('pointerup',up);lab.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);pinch=null;down=null;lab.classList.remove('grabbing')});
-lab.addEventListener('pointerleave',()=>{hoverId=null});
-lab.addEventListener('wheel',e=>{if(!api.live3d)return;e.preventDefault();orb.dist=zc(orb.dist*Math.exp(e.deltaY*(e.ctrlKey?.01:.0013)));touched=performance.now()},{passive:false});
-
-/* ---------- shared ---------- */
-// glow for the night models: bloom over the whole picture. If the add-ons cannot load, the scene is drawn without it.
-let composer=null,bloom=null,fx=false,fxFail=false,composer2=null,fx2=false,fx2Fail=false;
-async function fx2Init(){
-  fx2Fail=true;
-  try{const A='./vendor/three/addons/postprocessing/',[a,b,c,d,e]=await Promise.all([import(A+'EffectComposer.js'),import(A+'RenderPass.js'),import(A+'GTAOPass.js'),import(A+'UnrealBloomPass.js'),import(A+'OutputPass.js')]);
-    const c2=new a.EffectComposer(renderer,new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:innerWidth<700?0:4}));
-    c2.addPass(new b.RenderPass(scene,cam));const ao=new c.GTAOPass(scene,cam,256,256);ao.updateGtaoMaterial({radius:.35,distanceExponent:1.6,thickness:1,scale:1.15,samples:12});ao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:5,rings:2,samples:12});ao.blendIntensity=.9;
-    c2.addPass(ao);c2.addPass(new d.UnrealBloomPass(new T.Vector2(256,256),.22,.35,.92));c2.addPass(new e.OutputPass());composer2=c2;fx2=true;resize()}
-  catch(e){console.warn('建筑 post',e);composer2=null;fx2=false}
-}
-// if the frame rate stays low the picture is simplified in two steps: first a lower pixel density, then no bloom (add #hq to the address to keep full quality)
-const HQ=location.hash.includes('hq');let q=0,qN=0,qT=0,qPrev=0;
-async function fxInit(){
-  fxFail=true; // one attempt
-  try{const A='./vendor/three/addons/postprocessing/',[a,b,c,d]=await Promise.all([import(A+'EffectComposer.js'),import(A+'RenderPass.js'),import(A+'UnrealBloomPass.js'),import(A+'OutputPass.js')]);
-    composer=new a.EffectComposer(renderer,new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:innerWidth<700?0:4}));
-    // RenderPass sets its clear colour before it binds the linear render target, so three encodes it for the screen; decoding it once more here cancels that
-    const p1=new b.RenderPass(bgScene,bgCam,null,new T.Color(NIGHT['--bg']).convertSRGBToLinear(),1),p2=new b.RenderPass(scene,cam);p2.clear=false;p2.clearDepth=true;
-    bloom=new c.UnrealBloomPass(new T.Vector2(256,256),M.bloom?M.bloom[0]:0,M.bloom?M.bloom[1]:.5,M.bloom?M.bloom[2]:.2);
-    composer.addPass(p1);composer.addPass(p2);composer.addPass(bloom);composer.addPass(new d.OutputPass());fx=true;resize()}
-  catch(e){composer=null;fx=false}
-}
-function resize(){
-  if(!renderer)return;const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
-  const pr=Math.min(devicePixelRatio||1,q?1:2);renderer.setPixelRatio(pr);renderer.setSize(w,h,false);bgCam.aspect=cam.aspect=w/h;bgCam.updateProjectionMatrix();cam.updateProjectionMatrix();PX.value=h*pr/(2*TAN);
-  if(composer){composer.setPixelRatio(w<700?Math.min(pr,1.5):pr);composer.setSize(w,h)}
-  if(composer2){composer2.setPixelRatio(w<700?Math.min(pr,1.5):pr);composer2.setSize(w,h)}
-  const tall=w/h<.8; // keep the cavity off the band where the titles sit: low on wide screens, to the right on phones
-  rig.rotation.z=tall?1.22:-.2;rig.scale.setScalar(tall?.8:Math.min(.9,w/h/1.55));rig.position.set(tall?.8:0,tall?0:-1.35,0);ver=Math.min(ver,0);
-}
-function frame(){
-  raf=0;if(!(api.active||api.live3d)||document.hidden)return;
-  if(!document.getElementById('viewGraph').hidden){
-    const now=performance.now(),t=(now-t0)/1000;TU.value=t;
-    if(api.live3d&&(app.G.ver!==ver||app.ui.model!==model))rebuild();
-    const night=api.live3d&&M.night,bgOn=(api.active&&!(api.live3d&&M.sky))||night;bgScene.visible=bgOn;if(bgOn)updateBackdrop(t);if(api.live3d)updateWorld(t,now);
-    const photo=api.live3d&&M.arch;
-    if(night&&fx&&q<2)composer.render();
-    else if(photo&&fx2&&q<2){renderer.setRenderTarget(null);composer2.render()}
-    else{renderer.setRenderTarget(null);renderer.setClearColor(night?NIGHT['--bg']:0x000000,night?1:0);renderer.clear();if(bgOn)renderer.render(bgScene,bgCam);if(api.live3d){renderer.clearDepth();renderer.render(scene,cam)}}
-    if((night||photo)&&!HQ&&q<2){const dt=now-qPrev;if(dt<3000&&now-introAt>2500){qT+=dt;if(++qN>=50||qT>3000){if(qT/qN>42){q++;resize()}qT=qN=0}}}qPrev=now;
-  }
-  raf=requestAnimationFrame(frame);
-}
-const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
-let initP=null;
-function init(){return initP||(initP=(async()=>{
-  try{T=await import('./vendor/three/three.module.min.js');renderer=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'});renderer.autoClear=false;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
-    tex=disc();buildBackdrop();buildWorld();ready=true;resize();themeBackdrop()}
-  catch(e){failed=true}
-  return ready})())}
-const api=window.__bg={active:false,live3d:false,
-  async sync(){
-    const want3=app.ui.layout==='3d'&&app.ui.view==='graph',wantBg=app.ui.bg3d;
-    if((want3||wantBg)&&!ready&&!failed)await init();
-    if(failed){api.active=api.live3d=false;cv.classList.remove('on');stage.classList.remove('is3d','night','arch');
-      if(app.ui.layout==='3d'){app.toast('这个浏览器不支持 WebGL，已切回整齐布局');app.setLayout('tidy')}return}
-    if(!ready)return;
-    const was=api.live3d;api.live3d=app.ui.layout==='3d'&&app.ui.view==='graph';api.active=app.ui.bg3d;
-    stage.classList.toggle('is3d',api.live3d);stage.classList.toggle('night',api.live3d&&!!(MODELS[app.ui.model]||MODELS.galaxy).night);stage.classList.toggle('arch',api.live3d&&!!(MODELS[app.ui.model]||{}).arch);cv.classList.toggle('on',api.active||api.live3d);
-    if(api.live3d!==was){themeBackdrop();if(api.live3d){ver=-1;touched=performance.now()}else{for(const it of items.values())it.el.style.display='none'}app.G.dirty=true;if(app.ui.sel)app.placeCard(true)}
-    kick()},
-  theme(){if(!ready)return;themeBackdrop();if(api.live3d)ver=Math.min(ver,0),rebuildSoon()},
-  view(x,y,k,w,h){if(!w||!h)return;want.x=-(x-w/2)/w*1.6;want.y=(y-h/2)/h*1.1;want.z=9/Math.min(1.6,Math.max(.6,Math.pow(k,.3)))},
-  screen:id=>scrMap.get(id)||null,
-  zoom(f){orb.dist=zc(orb.dist*f);touched=performance.now()},
-  reset(){orb.az=M.az;orb.pol=M.pol;orb.dist=fitDist;orb.tx=0;orb.ty=M.ty;orb.tz=M.tz0||0;touched=performance.now()},
-  focus(id,lift){const it=items.get(id);if(!it)return;orb.tx=it.home.x;orb.tz=it.home.z;orb.dist=Math.min(orb.dist,Math.max(7,fitDist*.7));orb.ty=M.ty+(lift?.25-orb.dist*.21:0);touched=performance.now()}};
-function rebuildSoon(){if(app.G.ver===ver)app.G.ver++}
-new ResizeObserver(resize).observe(stage);
-addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth*2-1;mouse.y=e.clientY/innerHeight*2-1},{passive:true});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
-(window.requestIdleCallback||setTimeout)(()=>api.sync());
 </script>
 </body>
 </html>
