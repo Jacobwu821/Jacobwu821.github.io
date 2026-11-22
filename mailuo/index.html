@@ -298,6 +298,66 @@ table.list{width:100%;border-collapse:separate;border-spacing:0;background:var(-
   .rel-row{flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- 分支 layout ---------- */
+:root{--br-bg:radial-gradient(55% 70% at 14% 50%,rgba(120,170,165,.2),transparent 70%),linear-gradient(180deg,#f7f8f6,#eef1ef);--br-line:rgba(40,62,62,.22);--br-gold:#b4832a;--br-glow:rgba(180,131,42,.28);
+  --br-card:rgba(255,255,255,.78);--br-card-b:rgba(30,52,52,.12);--br-card-on:#fffaf0;--br-text:#1d2a2b;--br-muted:#6b7b7b;--br-leaf:rgba(255,255,255,.82);--br-leaf-b:rgba(30,52,52,.09);--br-chip:rgba(30,52,52,.06);--br-ring:rgba(60,80,90,.45)}
+:root[data-theme="dark"]{--br-bg:radial-gradient(55% 70% at 14% 50%,rgba(40,96,92,.38),transparent 70%),linear-gradient(180deg,#0a1214,#05080a);--br-line:rgba(190,215,210,.2);--br-gold:#e3c077;--br-glow:rgba(227,192,119,.35);
+  --br-card:rgba(255,255,255,.035);--br-card-b:rgba(255,255,255,.1);--br-card-on:rgba(227,192,119,.08);--br-text:#e6eeed;--br-muted:#8ea2a1;--br-leaf:rgba(255,255,255,.03);--br-leaf-b:rgba(255,255,255,.075);--br-chip:rgba(255,255,255,.06);--br-ring:rgba(200,215,230,.5)}
+.stage.br{background:var(--br-bg)}
+.stage.br #cv,.stage.br .tool.cv-only{display:none}
+.stage:not(.br) .branch,.stage:not(.br) #groupTool{display:none}
+.stage.br .hint{color:var(--br-muted)}
+.branch{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none;z-index:1;user-select:none;-webkit-user-select:none}
+.branch.grab{cursor:grabbing}
+.br-in{position:absolute;left:0;top:0;transform-origin:0 0}
+.br-svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.br-p{fill:none;stroke:var(--br-line);stroke-width:1.2;transition:opacity .2s}
+.br-p.on{stroke:var(--br-gold);stroke-width:1.6;filter:drop-shadow(0 0 4px var(--br-glow))}
+.br-leafp{stroke:var(--br-gold);stroke-opacity:.55;stroke-width:1.1}
+.br-leafp.sel{stroke-opacity:1;stroke-width:1.9;filter:drop-shadow(0 0 5px var(--br-glow))}
+.br-p.dim{opacity:.22}
+.br-rel{fill:none;stroke:var(--rc);stroke-width:1.4;opacity:.75;stroke-dasharray:5 5;animation:brflow 1.4s linear infinite}
+.br-rel.und{animation:none;stroke-dasharray:1.5 4.5}
+.br-rel.on{opacity:1;stroke-width:2}.br-rel.dim{opacity:.18}
+@keyframes brflow{to{stroke-dashoffset:-20}}
+.br-root{position:absolute;width:220px;text-align:center;color:var(--br-text);pointer-events:none}
+.br-rt{font:500 21px/1.2 var(--font-display);letter-spacing:.01em}
+.br-rs{font:400 11px/1.6 var(--font-mono);color:var(--br-muted)}
+.br-orb{position:relative;width:132px;height:132px;margin:12px auto 0}
+.br-ring{position:absolute;inset:0;width:100%;height:100%;animation:brspin 60s linear infinite}
+.br-ring circle{fill:none;stroke:var(--br-ring);stroke-width:1.2;stroke-dasharray:1 5}
+.br-ring circle.r2{stroke-dasharray:14 6 2 6;stroke-opacity:.5}
+.br-orb i{position:absolute;inset:32px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#f1e8ff 0%,#b39bff 20%,#6544e0 52%,#1f1656 100%);box-shadow:0 0 36px rgba(140,110,255,.5),inset -8px -10px 18px rgba(0,0,0,.35)}
+@keyframes brspin{to{transform:rotate(360deg)}}
+.br-card{position:absolute;display:flex;align-items:center;gap:10px;padding:0 12px 0 10px;border-radius:12px;background:var(--br-card);border:1px solid var(--br-card-b);color:var(--br-text);text-align:left;cursor:pointer;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .2s,box-shadow .2s,background .2s,opacity .2s}
+.br-card:hover{border-color:var(--br-gold)}
+.br-card.on{border-color:var(--br-gold);background:var(--br-card-on);box-shadow:inset 0 0 0 1px var(--br-gold),0 0 24px var(--br-glow)}
+.br-card.dim{opacity:.4}
+.br-ci{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;background:var(--br-chip);color:var(--br-muted)}
+.br-card.on .br-ci{color:var(--br-gold)}
+.br-cn{font:600 22px/1 var(--font-display);min-width:26px}
+.br-ct{min-width:0;flex:1}
+.br-ct b{display:block;font-size:12.5px;font-weight:600}
+.br-ct small{display:block;font-size:10.5px;color:var(--br-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br-card em{font-style:normal;font:600 10px/1 var(--font-mono);background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:3px 6px}
+.br-leaf{position:absolute;height:42px;display:flex;align-items:center;gap:9px;padding:0;background:none;border:0;color:var(--br-text);text-align:left;cursor:pointer;animation:brin .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d);transition:opacity .2s}
+.br-leaf.t-paper{--c:var(--c-paper)}.br-leaf.t-concept{--c:var(--c-concept)}.br-leaf.t-method{--c:var(--c-method)}.br-leaf.t-question{--c:var(--c-question)}
+.br-dot{width:12px;height:12px;flex:none;border-radius:50%;border:2px solid var(--c);background:transparent;box-shadow:0 0 8px color-mix(in srgb,var(--c) 55%,transparent)}
+.br-dot.s-read,.br-dot.s-deep,.br-dot.s-{background:var(--c)}
+.br-dot.s-deep{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent),0 0 10px var(--c)}
+.br-lt{flex:1;min-width:0;padding:5px 11px;border-radius:9px;background:var(--br-leaf);border:1px solid var(--br-leaf-b);transition:border-color .2s,box-shadow .2s}
+.br-lt b{display:block;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br-lt small{display:block;font-size:10.5px;color:var(--br-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br-leaf:hover .br-lt{border-color:var(--br-gold)}
+.br-leaf.sel .br-lt{border-color:var(--br-gold);box-shadow:inset 0 0 0 1px var(--br-gold),0 0 20px var(--br-glow)}
+.br-leaf.nb .br-lt{border-color:color-mix(in srgb,var(--br-gold) 55%,transparent)}
+.br-leaf.dim{opacity:.3}
+.br-star{position:absolute;right:8px;top:3px;color:var(--br-gold);font-size:11px}
+.br-none{position:absolute;color:var(--br-muted);font-size:13px}
+@keyframes brin{from{opacity:0;transform:translateX(-16px)}}
+@media (prefers-reduced-motion:reduce){.br-ring,.br-rel{animation:none}.br-leaf{animation:none}}
 </style>
 </head>
 <body>
@@ -346,13 +406,21 @@ table.list{width:100%;border-collapse:separate;border-spacing:0;background:var(-
   <section class="stage" id="stage">
     <div class="view" id="viewGraph">
       <canvas id="cv" aria-label="文献关系图"></canvas>
+      <div class="branch" id="branch" aria-label="分支图"><div class="br-in" id="brIn"></div></div>
       <div class="float tl">
         <div class="tool"><div class="seg" id="layoutSeg" role="group" aria-label="布局">
-          <button data-layout="tidy" aria-pressed="true">整齐</button>
+          <button data-layout="branch" aria-pressed="true">分支</button>
+          <button data-layout="tidy" aria-pressed="false">整齐</button>
           <button data-layout="force" aria-pressed="false">力导向</button>
           <button data-layout="time" aria-pressed="false">时间轴</button>
         </div></div>
-        <div class="tool">
+        <div class="tool" id="groupTool"><div class="seg" id="groupSeg" role="group" aria-label="分组">
+          <button data-group="thread" aria-pressed="true">按脉络</button>
+          <button data-group="type" aria-pressed="false">类型</button>
+          <button data-group="decade" aria-pressed="false">年代</button>
+          <button data-group="status" aria-pressed="false">阅读</button>
+        </div></div>
+        <div class="tool cv-only">
           <button class="tool-btn" id="btnLink" aria-pressed="false" title="连线模式 (L)"><i data-ic="link" data-s="16"></i>连线</button>
           <button class="tool-btn" id="btnLabels" aria-pressed="true" title="显示或隐藏标签" aria-label="标签"><i data-ic="label" data-s="16"></i><span class="lbl-d">标签</span></button>
           <button class="tool-btn" id="btnRelay" title="解除所有固定位置并重新排布" aria-label="重排"><i data-ic="relay" data-s="16"></i><span class="lbl-d">重排</span></button>
@@ -422,7 +490,7 @@ const today=()=>new Date().toISOString().slice(0,10);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const clip=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n-1)+'…':s};
 const TAU=Math.PI*2, RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const LS_DB='mailuo_db', LS_UI='mailuo_ui';
+const LS_DB='mailuo_db', LS_UI='mailuo_ui', GROUPS_OK=['thread','type','decade','status'];
 
 /* ---------- icons ---------- */
 const I={
@@ -478,7 +546,7 @@ function defaultLink(a,b){
 /* ---------- data ---------- */
 let db={version:1,nodes:[],edges:[],demo:false,gone:[],libEdges:[]},libReady=false;
 let byId=new Map(), adj=new Map();
-const ui={view:'graph',layout:'tidy',theme:null,labels:true,q:'',sel:null,linkMode:false,sort:{key:'year',dir:-1},
+const ui={view:'graph',layout:'branch',group:'thread',theme:null,labels:true,q:'',sel:null,linkMode:false,sort:{key:'year',dir:-1},
   f:{types:new Set(Object.keys(TYPES)),status:new Set(Object.keys(STATUS)),tags:new Set(),y0:null,y1:null}};
 const undoStack=[];
 
@@ -526,7 +594,7 @@ async function syncLibrary(){
 }
 let saveT=0;
 function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(LS_DB,JSON.stringify(db))}catch(e){toast('保存失败：浏览器存储不可用，请先导出备份',{bad:true})}},200)}
-function saveUi(){try{localStorage.setItem(LS_UI,JSON.stringify({view:ui.view,layout2:ui.layout,theme:ui.theme,labels:ui.labels}))}catch(e){}}
+function saveUi(){try{localStorage.setItem(LS_UI,JSON.stringify({view:ui.view,layout2:ui.layout,group:ui.group,theme:ui.theme,labels:ui.labels}))}catch(e){}}
 function checkpoint(){undoStack.push(JSON.stringify(db));if(undoStack.length>40)undoStack.shift()}
 function undo(){const s=undoStack.pop();if(!s)return toast('没有可以撤销的操作');db=JSON.parse(s);if(!db.nodes.some(n=>n.id===ui.sel))ui.sel=null;changed();toast('已撤销')}
 function reindex(){
@@ -684,7 +752,7 @@ function refreshGraph(heat=0){
   for(const [y,v] of G.yx)G.yx.set(y,v-x/2);
   if(G.hover&&!G.visSet.has(G.hover.id))G.hover=null;
   if(heat)G.alpha=Math.max(G.alpha,heat);
-  G.dirty=true;renderEmpty();
+  G.dirty=true;renderEmpty();renderBranch();
 }
 function tick(){
   const ns=G.vis,n=ns.length,a=G.alpha,tl=ui.layout==='time'; if(!n)return;
@@ -809,7 +877,7 @@ function draw(){
     ctx.strokeStyle=c.accent;ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();ctx.setLineDash([])}
 }
 function frame(){
-  if(ui.view==='graph'&&G.w){
+  if(ui.view==='graph'&&G.w&&ui.layout!=='branch'){
     let moving=false;
     if(G.alpha>.004){const reps=RM?400:1;for(let i=0;i<reps&&G.alpha>.004;i++)tick();moving=true}
     if(G.anim){stepAnim();moving=true}
@@ -936,6 +1004,7 @@ $('#empty').addEventListener('click',e=>{const a=e.target.closest('button')?.dat
 function select(id,focus=false){
   ui.sel=id&&byId.has(id)?id:null;renderDetail();G.dirty=true;
   $$('#viewList tr.sel').forEach(r=>r.classList.remove('sel'));if(ui.sel)$(`#viewList tr[data-id="${CSS.escape(ui.sel)}"]`)?.classList.add('sel');
+  if(ui.view==='graph'&&ui.layout==='branch'){renderBranch();if(ui.sel)brEnsure(ui.sel);return}
   if(ui.sel&&ui.view==='graph'){const n=byId.get(ui.sel);
     if(focus){if(!G.visSet.has(n.id)){resetFilters();renderRail();refreshGraph(.3);renderList()}focusNode(n)}
     else if(G.visSet.has(n.id)&&!wide()&&n.y*G.k+G.y>G.h*.36)focusNode(n)}
@@ -973,6 +1042,8 @@ function cardRect(side,n,w,h,sw,sh){
 function placeCard(pick){
   const p=$('#panel'),n=byId.get(ui.sel);if(!n||!wide())return;
   const st=$('#stage'),sw=st.clientWidth,sh=st.clientHeight,w=p.offsetWidth,h=p.offsetHeight;let x=sw-w-16,y=16;
+  if(ui.view==='graph'&&ui.layout==='branch'){const el=brIn.querySelector(`.br-leaf[data-id="${CSS.escape(n.id)}"] .br-lt`);if(el){const r=el.getBoundingClientRect(),sr=st.getBoundingClientRect();x=r.right-sr.left+16;if(x+w>sw-10)x=r.left-sr.left-w-16;x=clamp(x,10,Math.max(10,sw-w-10));y=clamp(r.top-sr.top-40,62,Math.max(62,sh-h-10))}
+    p.style.left=Math.round(x)+'px';p.style.top=Math.round(y)+'px';return}
   if(ui.view==='graph'&&G.visSet.has(n.id)){
     if(pick||!G.cardSide){ // choose the side that hides the fewest other nodes, once per selection
       let best=null;
@@ -1162,22 +1233,106 @@ async function autofill(){
 /* ---------- chrome: views, search, theme, menu ---------- */
 function renderChrome(){
   $$('#viewTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===ui.view));
-  $$('#layoutSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.layout===ui.layout));
+  $$('#layoutSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.layout===ui.layout));$$('#groupSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===ui.group));$('#stage').classList.toggle('br',ui.layout==='branch');
   $('#viewGraph').hidden=ui.view!=='graph';$('#viewList').hidden=ui.view!=='list';
   $('#btnLink').setAttribute('aria-pressed',ui.linkMode);$('#btnLabels').setAttribute('aria-pressed',ui.labels);
   $('#btnTheme').innerHTML=ic(document.documentElement.dataset.theme==='dark'?'sun':'moon');
   paintHint();
-  $('#hint').textContent=ui.linkMode?'连线模式：从一个节点拖到另一个节点':ui.layout==='force'?'拖动节点可固定它的位置 · Shift+拖动连线 · 双击空白处新建':'点标题看详情 · Shift+拖动连线 · 双击空白处新建';
+  $('#hint').textContent=ui.layout==='branch'?'点左侧分组展开 · 点文献看详情 · 拖动平移 · 滚轮缩放 · 双击空白处新建':ui.linkMode?'连线模式：从一个节点拖到另一个节点':ui.layout==='force'?'拖动节点可固定它的位置 · Shift+拖动连线 · 双击空白处新建':'点标题看详情 · Shift+拖动连线 · 双击空白处新建';
 }
-function setView(v){ui.view=v;saveUi();renderChrome();if(v==='list')renderList();else{resize();G.dirty=true}}
-function setLayout(l){if(ui.layout===l)return;ui.layout=l;saveUi();renderChrome();refreshGraph(1);G.alpha=1;G.dirty=true;setTimeout(()=>fit(),RM||l==='tidy'?30:900)}
-function setTheme(t){ui.theme=t;document.documentElement.dataset.theme=t;$('meta[name=theme-color]').content=t==='dark'?'#090e1a':'#f8fafd';readCols();renderChrome();saveUi()}
+function setView(v){ui.view=v;saveUi();renderChrome();if(v==='list')renderList();else{resize();G.dirty=true;if(ui.layout==='branch'){BR.fitted=false;renderBranch()}}}
+function setLayout(l){if(ui.layout===l)return;const was=ui.layout;ui.layout=l;saveUi();renderChrome();if(l==='branch'){BR.fitted=false;refreshGraph(0);return}if(was==='branch'){resize();if(ui.sel)renderDetail()}refreshGraph(1);G.alpha=1;G.dirty=true;setTimeout(()=>fit(),RM||l==='tidy'?30:900)}
+function setTheme(t){ui.theme=t;document.documentElement.dataset.theme=t;$('meta[name=theme-color]').content=t==='dark'?'#090e1a':'#f8fafd';readCols();renderChrome();saveUi();renderBranch()}
 $('#viewTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.view)});
 $('#layoutSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLayout(b.dataset.layout)});
+
+/* ---------- 分支 layout: a branching map. Root on the left, one card per group, the papers of the open group fanned out on an arc ---------- */
+const BR={open:null,x:0,y:0,k:1,ver:0,fitted:false},brEl=$('#branch'),brIn=$('#brIn');
+const GROUPS={thread:'脉络',type:'类型',decade:'年代',status:'阅读'};
+function brGroups(){
+  const vis=G.vis,by=ui.group,yr=n=>n.year||9999,ord=(a,b)=>yr(a)-yr(b)||a.title.localeCompare(b.title),out=[];
+  if(by==='type'){for(const t of Object.keys(TYPES)){const m=vis.filter(n=>n.type===t).sort(ord);if(m.length)out.push({key:'t-'+t,title:TYPES[t].label,sub:'',items:m,ic:shapeSvg(t,15)})}}
+  else if(by==='decade'){const d=new Map();for(const n of vis){const k=n.year?Math.floor(n.year/10)*10:0;if(!d.has(k))d.set(k,[]);d.get(k).push(n)}
+    for(const k of [...d.keys()].sort((a,b)=>(a||9999)-(b||9999)))out.push({key:'d-'+k,title:k?k+' 年代':'无年份',sub:'',items:d.get(k).sort(ord),ic:ic('spark',15)})}
+  else if(by==='status'){for(const [s,l] of [['todo','未读'],['read','已读'],['deep','精读']]){const m=vis.filter(n=>(n.status||'todo')===s).sort(ord);if(m.length)out.push({key:'s-'+s,title:l,sub:'',items:m,ic:ic('label',15)})}}
+  else{ // threads: entries joined by relations, oldest first; the rest are 独立文献
+    const seen=new Set(),nb=new Map(vis.map(n=>[n.id,[]])),comps=[],single=[];for(const e of G.visEdges){nb.get(e.source).push(e.target);nb.get(e.target).push(e.source)}
+    for(const n of vis){if(seen.has(n.id))continue;const q=[n.id],c=[];seen.add(n.id);while(q.length){const id=q.pop();c.push(byId.get(id));for(const o of nb.get(id))if(!seen.has(o)){seen.add(o);q.push(o)}}c.length>1?comps.push(c.sort(ord)):single.push(c[0])}
+    comps.sort((a,b)=>yr(a[0])-yr(b[0])||b.length-a.length);
+    const who=n=>((n.authors||'').split(/,| and |;/)[0].trim().split(/\s+/).pop()||shortLabel(n));
+    comps.forEach((c,i)=>{const ys=c.map(n=>n.year).filter(Boolean);out.push({key:'c-'+c[0].id,title:'脉络 '+String.fromCharCode(65+i%26),sub:(ys.length?Math.min(...ys)+(Math.max(...ys)>Math.min(...ys)?'–'+Math.max(...ys):''):'')+' · '+who(c[0])+' 起',items:c,ic:ic('link',15)})});
+    if(single.length)out.push({key:'single',title:'独立文献',sub:'还没有关系',items:single.sort(ord),ic:ic('label',15)})}
+  return out;
+}
+function renderBranch(){
+  if(ui.layout!=='branch'||ui.view!=='graph')return;
+  const gs=brGroups(),q=G.qm,total=G.vis.length;
+  if(q&&q.size){const hit=gs.find(g=>g.items.some(n=>q.has(n.id)));if(hit&&!gs.find(g=>g.key===BR.open&&g.items.some(n=>q.has(n.id))))BR.open=hit.key}
+  if(ui.sel){const g=gs.find(g=>g.items.some(n=>n.id===ui.sel));if(g)BR.open=g.key}
+  if(!gs.find(g=>g.key===BR.open))BR.open=gs[0]?.key||null;
+  // geometry, in map pixels: root at the origin, cards in a column, leaves on an arc that bulges to the right
+  const nar=!wide(),CX=250,CW=nar?190:214,CH=64,CG=16,colH=gs.length*CH+(gs.length-1)*CG,LH=54,LW=nar?210:268;
+  gs.forEach((g,i)=>{g.y=-colH/2+i*(CH+CG)+CH/2});
+  const og=gs.find(g=>g.key===BR.open),leaves=[];
+  if(og){const m=og.items.length,h=(m-1)*LH/2,d=Math.min(110,34+m*7),ax=CX+CW+64;
+    if(m===1)leaves.push({n:og.items[0],x:ax+d,y:og.y});
+    else{const R=(h*h+d*d)/(2*d),cx=ax+d-R;og.items.forEach((n,i)=>{const yy=-h+i*LH,a=Math.asin(clamp(yy/R,-1,1));leaves.push({n,x:cx+R*Math.cos(a),y:og.y+yy})})}}
+  const sel=ui.sel,nbr=sel?adj.get(sel)||new Set():null,col=r=>G.cols[{ink3:'ink3',good:'good',bad:'bad',method:'method',concept:'concept',question:'question'}[RELS[r].col]]||G.cols.ink3;
+  const P=(x1,y1,x2,y2,k=.5)=>{const dx=(x2-x1)*k;return`M${x1} ${y1}C${x1+dx} ${y1},${x2-dx} ${y2},${x2} ${y2}`};
+  let svg='';
+  for(const g of gs){const on=g.key===BR.open;svg+=`<path class="br-p${on?' on':''}" d="${P(64,0,CX,g.y)}"/>`}
+  const L=new Map(leaves.map(l=>[l.n.id,l]));
+  for(const l of leaves){const on=l.n.id===sel,dim=(q&&!q.has(l.n.id))||(sel&&!on&&!nbr.has(l.n.id));svg+=`<path class="br-p br-leafp${on?' sel':''}${dim?' dim':''}" d="${P(CX+CW,og.y,l.x-7,l.y,.45)}"/>`}
+  // relations between papers of the open group: thin arcs on the outer side, from the citing paper to the cited one
+  for(const e of G.visEdges){const a=L.get(e.source),b=L.get(e.target);if(!a||!b)continue;const top=a.y<b.y?a:b,bot=a===top?b:a,bx=Math.max(a.x,b.x)+LW+28+Math.abs(a.y-b.y)*.18,on=sel&&(e.source===sel||e.target===sel);
+    svg+=`<path class="br-rel${on?' on':''}${sel&&!on?' dim':''}${RELS[e.rel].directed?'':' und'}" style="--rc:${col(e.rel)}" d="M${a.x+LW} ${a.y}C${bx} ${a.y},${bx} ${b.y},${b.x+LW} ${b.y}"/>`}
+  const rootSub=`${total} 条 · ${G.visEdges.length} 条关系`;
+  let html=`<svg class="br-svg" width="1" height="1">${svg}</svg>
+    <div class="br-root" style="left:-110px;top:-120px"><div class="br-rt">我的文献</div><div class="br-rs">${rootSub}</div>
+      <div class="br-orb"><svg viewBox="0 0 200 200" class="br-ring"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="80" class="r2"/></svg><i></i></div></div>`;
+  gs.forEach((g,i)=>{const hits=q?g.items.filter(n=>q.has(n.id)).length:0;
+    html+=`<button class="br-card${g.key===BR.open?' on':''}${q&&!hits?' dim':''}" data-g="${esc(g.key)}" style="left:${CX}px;top:${g.y-CH/2}px;width:${CW}px;height:${CH}px">
+      <span class="br-ci">${g.ic}</span><span class="br-cn">${g.items.length}</span><span class="br-ct"><b>${esc(g.title)}</b>${g.sub?`<small>${esc(g.sub)}</small>`:''}</span>${hits?`<em>${hits}</em>`:''}</button>`});
+  leaves.forEach((l,i)=>{const n=l.n,on=n.id===sel,dim=(q&&!q.has(n.id))||(sel&&!on&&!nbr.has(n.id)),st=n.type==='paper'?(n.status||'todo'):'',who=(n.authors||'').split(/,| and |;/)[0].trim();
+    html+=`<button class="br-leaf t-${n.type}${on?' sel':''}${dim?' dim':''}${nbr&&nbr.has(n.id)?' nb':''}" data-id="${esc(n.id)}" style="left:${l.x-7}px;top:${l.y-21}px;width:${LW}px;--d:${i*35}ms">
+      <span class="br-dot s-${st}"></span><span class="br-lt"><b>${esc(n.title)}</b><small>${n.year?`<span class="mono">${n.year}</span>`:''}${who?` · ${esc(who)}`:''}${st?` · ${{todo:'未读',read:'已读',deep:'精读'}[st]}`:''}</small></span>${n.star?'<span class="br-star">★</span>':''}</button>`});
+  if(!gs.length)html+=`<div class="br-none" style="left:${CX}px;top:-12px">没有符合筛选的条目</div>`;
+  brIn.innerHTML=html;
+  // bounds for fitting
+  const xs=[nar?CX-12:-120,CX+CW,...leaves.map(l=>l.x+LW+(G.visEdges.length?60:10))],ys=[-130,90,-colH/2,colH/2,...leaves.map(l=>l.y-24),...leaves.map(l=>l.y+24)];
+  const nb=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)],moved=!BR.box||nb.some((v,i)=>Math.abs(v-BR.box[i])>1);BR.box=nb;
+  if(!BR.fitted||(moved&&!BR.user))brFit(BR.fitted); // follow the content until the reader pans or zooms
+  if(ui.sel)placeCard(true);
+}
+function brApply(anim=true){brIn.style.transition=anim&&!RM?'transform .45s cubic-bezier(.2,.8,.2,1)':'none';brIn.style.transform=`translate(${BR.x}px,${BR.y}px) scale(${BR.k})`;if(ui.sel)setTimeout(()=>placeCard(),anim&&!RM?460:0)}
+function brFit(anim=true,user=false){
+  if(user)BR.user=false;const b=BR.box,w=brEl.clientWidth,h=brEl.clientHeight;if(!b||!w)return;BR.fitted=true;
+  const pl=wide()?40:12,pt=70,pr=ui.sel&&wide()?430:40,pb=40,k=clamp(Math.min((w-pl-pr)/(b[2]-b[0]),(h-pt-pb)/(b[3]-b[1])),wide()?.35:.6,1.1);
+  BR.k=k;BR.x=pl+Math.max(0,((w-pl-pr)-(b[2]-b[0])*k)/2)-b[0]*k;BR.y=pt+((h-pt-pb)-(b[3]-b[1])*k)/2-b[1]*k;brApply(anim);
+}
+function brZoom(f,cx=brEl.clientWidth/2,cy=brEl.clientHeight/2){BR.user=true;const k=clamp(BR.k*f,.3,2.5);BR.x=cx-(cx-BR.x)*k/BR.k;BR.y=cy-(cy-BR.y)*k/BR.k;BR.k=k;brApply(false)}
+brEl.addEventListener('click',e=>{
+  if(brEl.dataset.dragged){delete brEl.dataset.dragged;return}
+  const c=e.target.closest('.br-card'),l=e.target.closest('.br-leaf');
+  if(l)return select(l.dataset.id===ui.sel?null:l.dataset.id);
+  if(c){if(BR.open!==c.dataset.g){BR.open=c.dataset.g;if(ui.sel)select(null);renderBranch();brFit()}return}
+  if(ui.sel)select(null)});
+brEl.addEventListener('dblclick',e=>{const l=e.target.closest('.br-leaf');if(l)openEditor(l.dataset.id);else if(!e.target.closest('.br-card'))openEditor()});
+let brDrag=null;
+brEl.addEventListener('pointerdown',e=>{if(e.button>0)return;brDrag={x:e.clientX,y:e.clientY,bx:BR.x,by:BR.y,m:false,id:e.pointerId}});
+brEl.addEventListener('pointermove',e=>{if(!brDrag||e.pointerId!==brDrag.id)return;const dx=e.clientX-brDrag.x,dy=e.clientY-brDrag.y;if(!brDrag.m&&Math.hypot(dx,dy)>6){brDrag.m=true;try{brEl.setPointerCapture(e.pointerId)}catch(_){}brEl.classList.add('grab')}
+  if(brDrag.m){BR.user=true;BR.x=brDrag.bx+dx;BR.y=brDrag.by+dy;brApply(false)}});
+const brUp=()=>{if(brDrag&&brDrag.m)brEl.dataset.dragged=1;brDrag=null;brEl.classList.remove('grab')};
+brEl.addEventListener('pointerup',brUp);brEl.addEventListener('pointercancel',brUp);
+brEl.addEventListener('wheel',e=>{e.preventDefault();const r=brEl.getBoundingClientRect();brZoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+$('#groupSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||ui.group===b.dataset.group)return;ui.group=b.dataset.group;BR.open=null;saveUi();renderChrome();renderBranch();brFit()});
+function brEnsure(id){ // keep the selected paper and its card in view
+  if(!wide())return;const el=brIn.querySelector(`.br-leaf[data-id="${CSS.escape(id)}"] .br-lt`);if(!el)return;const r=el.getBoundingClientRect(),sr=brEl.getBoundingClientRect(),need=r.right-sr.left+16+440-sr.width,left=r.left-sr.left-430;
+  if(need>0){const sh=Math.min(need,r.left-sr.left-160);if(sh>0){BR.x-=sh;BR.user=true;brApply()}}}
 $('#btnLink').onclick=()=>{ui.linkMode=!ui.linkMode;renderChrome()};
 $('#btnRelay').onclick=()=>{for(const n of db.nodes)n.pin=false;save();renderDetail();G.alpha=1;setTimeout(()=>fit(),RM?30:900);toast('已重新排布')};
 $('#btnLabels').onclick=()=>{ui.labels=!ui.labels;saveUi();renderChrome();G.dirty=true};
-$('#zIn').onclick=()=>zoomAt(G.w/2,G.h/2,G.k*1.3);$('#zOut').onclick=()=>zoomAt(G.w/2,G.h/2,G.k/1.3);$('#zFit').onclick=()=>fit();
+const isBr=()=>ui.layout==='branch'&&ui.view==='graph';$('#zIn').onclick=()=>isBr()?brZoom(1.25):zoomAt(G.w/2,G.h/2,G.k*1.3);$('#zOut').onclick=()=>isBr()?brZoom(1/1.25):zoomAt(G.w/2,G.h/2,G.k/1.3);$('#zFit').onclick=()=>isBr()?brFit(true,true):fit();
 $('#btnTheme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 $('#btnNew').onclick=()=>openEditor();
 $('#btnRail').onclick=()=>toggleRail(true);$('#railScrim').onclick=()=>toggleRail(false);
@@ -1371,23 +1526,23 @@ document.addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();
   if(k==='/'){e.preventDefault();qIn.focus();qIn.select()}
   else if(k==='n'){e.preventDefault();openEditor()}
-  else if(k==='f')fit();
+  else if(k==='f')isBr()?brFit(true,true):fit();
   else if(k==='l'){ui.linkMode=!ui.linkMode;renderChrome()}
-  else if(k==='t')setLayout({tidy:'force',force:'time',time:'tidy'}[ui.layout]);
+  else if(k==='t')setLayout({branch:'tidy',tidy:'force',force:'time',time:'branch'}[ui.layout]);
   else if(k==='1')setView('graph'); else if(k==='2')setView('list');
   else if(k==='e'&&ui.sel)openEditor(ui.sel);
   else if((k==='delete'||k==='backspace')&&ui.sel)removeNode(ui.sel);
 });
 
 /* ---------- boot ---------- */
-try{const s=JSON.parse(localStorage.getItem(LS_UI)||'{}');if(s.view==='list'||s.view==='graph')ui.view=s.view;if(['tidy','force','time'].includes(s.layout2))ui.layout=s.layout2;if(s.theme==='dark'||s.theme==='light')ui.theme=s.theme;if(s.labels===false)ui.labels=false}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(LS_UI)||'{}');if(s.view==='list'||s.view==='graph')ui.view=s.view;if(['branch','tidy','force','time'].includes(s.layout2))ui.layout=s.layout2;if(GROUPS_OK.includes(s.group))ui.group=s.group;if(s.theme==='dark'||s.theme==='light')ui.theme=s.theme;if(s.labels===false)ui.labels=false}catch(e){}
 document.documentElement.dataset.theme=ui.theme||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
 $('meta[name=theme-color]').content=document.documentElement.dataset.theme==='dark'?'#090e1a':'#f8fafd';
 load();reindex();readCols();renderRail();renderChrome();resize();
 const unplaced=db.nodes.some(n=>n.x===undefined);refreshGraph(unplaced?1:0);
 if(unplaced)for(let i=0;i<260;i++)tick();
 fit(false);G.alpha=unplaced?.05:ui.layout==='tidy'?1:0;renderList();renderDetail();
-new ResizeObserver(()=>{const had=G.w;resize();if(!had&&G.w)fit(false)}).observe($('#stage'));
+new ResizeObserver(()=>{const had=G.w;resize();if(!had&&G.w)fit(false);if(isBr())brFit(false)}).observe($('#stage'));
 if(document.fonts?.ready)document.fonts.ready.then(()=>{G.dirty=true});
 syncLibrary();
 window.addEventListener('beforeunload',()=>{try{clearTimeout(saveT);if(byId.size||localStorage.getItem(LS_DB))localStorage.setItem(LS_DB,JSON.stringify(db))}catch(e){}});
