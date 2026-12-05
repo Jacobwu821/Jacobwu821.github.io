@@ -1,0 +1,365 @@
+/* ==========================================================================
+   经纬 · 天枢 (Jingwei · Tianshu 3.0) — Design Tokens & Oriental Mineral Palettes
+   Four Signature Curated Themes:
+     1. ivory    — 宣纸晨光 (Warm Editorial Archival Paper & Cinnabar Ink)
+     2. obsidian — 星夜天文台 (Midnight Celestial Observatory & Luminous Gems)
+     3. celadon  — 青瓷书斋 (Misty Song-Dynasty Celadon & Antique Bronze)
+     4. dunhuang — 敦煌鎏金 (Imperial Star-Chart Silk, Burnished Gold & Lapis)
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-serif: 'Newsreader', 'Noto Serif SC', 'Songti SC', 'STSong', 'Georgia', serif;
+  --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Geometry & Chrome Dimensions */
+  --header-h: 58px;
+  --sidebar-w: 280px;
+  --inspector-w: 432px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-2xl: 28px;
+  --radius-pill: 999px;
+
+  /* Silky Motion Curves */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.18, 0.89, 0.32, 1.12);
+  --dur-fast: 150ms;
+  --dur-med: 260ms;
+  --dur-slow: 440ms;
+}
+
+/* --------------------------------------------------------------------------
+   Theme 1: 宣纸晨光 · Editorial Ivory (Default Light)
+   -------------------------------------------------------------------------- */
+[data-theme='ivory'] {
+  --is-dark: 0;
+  --bg-canvas: #faf7f2;
+  --bg-canvas-dot: rgba(138, 121, 98, 0.21);
+  --bg-canvas-glow-1: rgba(200, 90, 50, 0.06);
+  --bg-canvas-glow-2: rgba(43, 91, 132, 0.06);
+  --bg-surface: rgba(255, 253, 249, 0.90);
+  --bg-surface-solid: #fffdf9;
+  --bg-surface-muted: #f3eee5;
+  --bg-surface-hover: #eae2d5;
+  --bg-elevated: rgba(255, 254, 251, 0.94);
+  --bg-header: rgba(252, 249, 244, 0.88);
+  --bg-sidebar: rgba(251, 248, 242, 0.93);
+  --bg-input: rgba(243, 238, 229, 0.76);
+  --bg-input-focus: #fffdf9;
+
+  --border-subtle: rgba(112, 95, 74, 0.12);
+  --border-default: rgba(112, 95, 74, 0.21);
+  --border-strong: rgba(112, 95, 74, 0.35);
+
+  --text-primary: #1e1a16;
+  --text-secondary: #585046;
+  --text-muted: #8a8074;
+  --text-inverse: #fffdf9;
+
+  /* 朱砂赭 Burnished Terracotta */
+  --accent: #c85a32;
+  --accent-hover: #b24a24;
+  --accent-soft: rgba(200, 90, 50, 0.11);
+  --accent-border: rgba(200, 90, 50, 0.34);
+  --accent-gradient: linear-gradient(135deg, #d1663c 0%, #b84c26 100%);
+  --accent-shadow: 0 6px 20px -4px rgba(196, 86, 46, 0.36);
+
+  /* 鎏金 Keystone Gold */
+  --gold: #c68b2c;
+  --gold-soft: rgba(198, 139, 44, 0.14);
+  --gold-border: rgba(198, 139, 44, 0.40);
+
+  /* Mineral Node Palette */
+  --type-paper: #2b5b84;
+  --type-paper-soft: rgba(43, 91, 132, 0.11);
+  --type-paper-ring: rgba(43, 91, 132, 0.32);
+
+  --type-concept: #1e7a62;
+  --type-concept-soft: rgba(30, 122, 98, 0.11);
+  --type-concept-ring: rgba(30, 122, 98, 0.32);
+
+  --type-method: #6d4c9e;
+  --type-method-soft: rgba(109, 76, 158, 0.11);
+  --type-method-ring: rgba(109, 76, 158, 0.32);
+
+  --type-question: #b83b5e;
+  --type-question-soft: rgba(184, 59, 94, 0.11);
+  --type-question-ring: rgba(184, 59, 94, 0.32);
+
+  /* Relation Palette */
+  --rel-builds_on: #4a627d;
+  --rel-improves: #1e7a62;
+  --rel-contradicts: #c04352;
+  --rel-uses_method: #6d4c9e;
+  --rel-explores_concept: #1b7e8a;
+  --rel-answers_question: #c85a32;
+  --rel-related: #8d8274;
+
+  --callout-bg: linear-gradient(135deg, rgba(200, 90, 50, 0.08) 0%, rgba(198, 139, 44, 0.065) 100%);
+  --callout-border: rgba(200, 90, 50, 0.24);
+  --equation-bg: #f5f0e7;
+
+  --shadow-xs: 0 1px 2px rgba(45, 34, 20, 0.05);
+  --shadow-sm: 0 4px 12px -2px rgba(45, 34, 20, 0.07), 0 1px 3px rgba(45, 34, 20, 0.04);
+  --shadow-md: 0 12px 28px -6px rgba(45, 34, 20, 0.11), 0 4px 10px -2px rgba(45, 34, 20, 0.05);
+  --shadow-lg: 0 24px 56px -12px rgba(36, 26, 14, 0.17), 0 6px 18px -4px rgba(36, 26, 14, 0.07);
+
+  --orb-core: radial-gradient(circle at 34% 30%, #e78a5d 0%, #c85a32 48%, #7a311e 100%);
+  --orb-ring: rgba(200, 90, 50, 0.28);
+  --orb-glow: rgba(200, 90, 50, 0.22);
+  --era-band: rgba(138, 121, 98, 0.045);
+  --era-band-alt: rgba(138, 121, 98, 0.016);
+  --ambient-ring: rgba(145, 118, 86, 0.09);
+  --ambient-mote: rgba(180, 102, 58, 0.26);
+}
+
+/* --------------------------------------------------------------------------
+   Theme 2: 星夜天文台 · Midnight Observatory (Deep Celestial Dark)
+   -------------------------------------------------------------------------- */
+[data-theme='obsidian'] {
+  --is-dark: 1;
+  --bg-canvas: #0a0f18;
+  --bg-canvas-dot: rgba(154, 178, 214, 0.14);
+  --bg-canvas-glow-1: rgba(77, 140, 201, 0.12);
+  --bg-canvas-glow-2: rgba(232, 125, 85, 0.08);
+  --bg-surface: rgba(18, 25, 38, 0.89);
+  --bg-surface-solid: #131b2a;
+  --bg-surface-muted: #1b2538;
+  --bg-surface-hover: #243149;
+  --bg-elevated: rgba(22, 31, 47, 0.95);
+  --bg-header: rgba(12, 18, 29, 0.88);
+  --bg-sidebar: rgba(14, 20, 32, 0.92);
+  --bg-input: rgba(26, 36, 54, 0.85);
+  --bg-input-focus: #1e2a40;
+
+  --border-subtle: rgba(164, 186, 219, 0.11);
+  --border-default: rgba(164, 186, 219, 0.19);
+  --border-strong: rgba(164, 186, 219, 0.33);
+
+  --text-primary: #f1ece3;
+  --text-secondary: #aab6ca;
+  --text-muted: #728099;
+  --text-inverse: #0d131e;
+
+  --accent: #e8845a;
+  --accent-hover: #f3976f;
+  --accent-soft: rgba(232, 132, 90, 0.16);
+  --accent-border: rgba(232, 132, 90, 0.44);
+  --accent-gradient: linear-gradient(135deg, #f08f65 0%, #d4683f 100%);
+  --accent-shadow: 0 8px 24px -4px rgba(232, 132, 90, 0.36);
+
+  --gold: #edb958;
+  --gold-soft: rgba(237, 185, 88, 0.16);
+  --gold-border: rgba(237, 185, 88, 0.44);
+
+  --type-paper: #68ace6;
+  --type-paper-soft: rgba(104, 172, 230, 0.16);
+  --type-paper-ring: rgba(104, 172, 230, 0.44);
+
+  --type-concept: #48cca4;
+  --type-concept-soft: rgba(72, 204, 164, 0.16);
+  --type-concept-ring: rgba(72, 204, 164, 0.42);
+
+  --type-method: #b392f0;
+  --type-method-soft: rgba(179, 146, 240, 0.16);
+  --type-method-ring: rgba(179, 146, 240, 0.44);
+
+  --type-question: #f07597;
+  --type-question-soft: rgba(240, 117, 151, 0.16);
+  --type-question-ring: rgba(240, 117, 151, 0.44);
+
+  --rel-builds_on: #7ea3cc;
+  --rel-improves: #48cca4;
+  --rel-contradicts: #f27483;
+  --rel-uses_method: #b392f0;
+  --rel-explores_concept: #4ec8d6;
+  --rel-answers_question: #e8845a;
+  --rel-related: #7d8ba3;
+
+  --callout-bg: linear-gradient(135deg, rgba(232, 132, 90, 0.14) 0%, rgba(237, 185, 88, 0.09) 100%);
+  --callout-border: rgba(232, 132, 90, 0.32);
+  --equation-bg: rgba(9, 14, 23, 0.78);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 4px 14px -2px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 14px 32px -6px rgba(0, 0, 0, 0.50);
+  --shadow-lg: 0 28px 62px -12px rgba(0, 0, 0, 0.68);
+
+  --orb-core: radial-gradient(circle at 32% 28%, #f5c978 0%, #e07d54 46%, #45294a 100%);
+  --orb-ring: rgba(232, 132, 90, 0.38);
+  --orb-glow: rgba(104, 172, 230, 0.26);
+  --era-band: rgba(148, 174, 214, 0.048);
+  --era-band-alt: rgba(148, 174, 214, 0.016);
+  --ambient-ring: rgba(124, 166, 224, 0.10);
+  --ambient-mote: rgba(160, 202, 255, 0.42);
+}
+
+/* --------------------------------------------------------------------------
+   Theme 3: 青瓷书斋 · Celadon Studio (Botanical Jade & Ink)
+   -------------------------------------------------------------------------- */
+[data-theme='celadon'] {
+  --is-dark: 0;
+  --bg-canvas: #f0f5f1;
+  --bg-canvas-dot: rgba(48, 86, 70, 0.18);
+  --bg-canvas-glow-1: rgba(27, 119, 92, 0.065);
+  --bg-canvas-glow-2: rgba(166, 108, 53, 0.055);
+  --bg-surface: rgba(250, 253, 250, 0.90);
+  --bg-surface-solid: #fafdfa;
+  --bg-surface-muted: #e4eee7;
+  --bg-surface-hover: #dae7de;
+  --bg-elevated: rgba(252, 254, 252, 0.95);
+  --bg-header: rgba(244, 248, 245, 0.88);
+  --bg-sidebar: rgba(244, 248, 245, 0.93);
+  --bg-input: rgba(229, 238, 232, 0.78);
+  --bg-input-focus: #fafdfa;
+
+  --border-subtle: rgba(36, 68, 56, 0.11);
+  --border-default: rgba(36, 68, 56, 0.19);
+  --border-strong: rgba(36, 68, 56, 0.31);
+
+  --text-primary: #172721;
+  --text-secondary: #466055;
+  --text-muted: #748c81;
+  --text-inverse: #fafdfa;
+
+  --accent: #a66c35;
+  --accent-hover: #8f5a29;
+  --accent-soft: rgba(166, 108, 53, 0.12);
+  --accent-border: rgba(166, 108, 53, 0.36);
+  --accent-gradient: linear-gradient(135deg, #b57a42 0%, #925b28 100%);
+  --accent-shadow: 0 6px 18px -4px rgba(166, 108, 53, 0.32);
+
+  --gold: #b8842a;
+  --gold-soft: rgba(184, 132, 42, 0.14);
+  --gold-border: rgba(184, 132, 42, 0.38);
+
+  --type-paper: #275d7a;
+  --type-paper-soft: rgba(39, 93, 122, 0.11);
+  --type-paper-ring: rgba(39, 93, 122, 0.32);
+
+  --type-concept: #1b775c;
+  --type-concept-soft: rgba(27, 119, 92, 0.12);
+  --type-concept-ring: rgba(27, 119, 92, 0.32);
+
+  --type-method: #674f94;
+  --type-method-soft: rgba(103, 79, 148, 0.11);
+  --type-method-ring: rgba(103, 79, 148, 0.32);
+
+  --type-question: #b0435e;
+  --type-question-soft: rgba(176, 67, 94, 0.11);
+  --type-question-ring: rgba(176, 67, 94, 0.32);
+
+  --rel-builds_on: #3f6475;
+  --rel-improves: #1b775c;
+  --rel-contradicts: #b54552;
+  --rel-uses_method: #674f94;
+  --rel-explores_concept: #1d7e85;
+  --rel-answers_question: #a66c35;
+  --rel-related: #788f84;
+
+  --callout-bg: linear-gradient(135deg, rgba(27, 119, 92, 0.085) 0%, rgba(166, 108, 53, 0.07) 100%);
+  --callout-border: rgba(27, 119, 92, 0.24);
+  --equation-bg: #e9f1eb;
+
+  --shadow-xs: 0 1px 2px rgba(20, 42, 33, 0.05);
+  --shadow-sm: 0 4px 12px -2px rgba(20, 42, 33, 0.07), 0 1px 3px rgba(20, 42, 33, 0.04);
+  --shadow-md: 0 12px 28px -6px rgba(20, 42, 33, 0.10), 0 4px 10px -2px rgba(20, 42, 33, 0.05);
+  --shadow-lg: 0 24px 54px -12px rgba(15, 36, 28, 0.16);
+
+  --orb-core: radial-gradient(circle at 34% 30%, #44a688 0%, #1d775c 50%, #134436 100%);
+  --orb-ring: rgba(27, 119, 92, 0.30);
+  --orb-glow: rgba(27, 119, 92, 0.22);
+  --era-band: rgba(48, 86, 70, 0.045);
+  --era-band-alt: rgba(48, 86, 70, 0.015);
+  --ambient-ring: rgba(39, 102, 80, 0.09);
+  --ambient-mote: rgba(39, 119, 92, 0.24);
+}
+
+/* --------------------------------------------------------------------------
+   Theme 4: 敦煌鎏金 · Dunhuang Star-Scroll (Imperial Ochre, Gold Leaf & Lapis)
+   Inspired by the Tang-Dynasty Dunhuang Star Atlas (敦煌星图) & Mural Minerals
+   -------------------------------------------------------------------------- */
+[data-theme='dunhuang'] {
+  --is-dark: 1;
+  --bg-canvas: #16110e;
+  --bg-canvas-dot: rgba(226, 184, 120, 0.15);
+  --bg-canvas-glow-1: rgba(224, 159, 62, 0.10);
+  --bg-canvas-glow-2: rgba(91, 155, 213, 0.08);
+  --bg-surface: rgba(31, 24, 19, 0.90);
+  --bg-surface-solid: #211914;
+  --bg-surface-muted: #2c211b;
+  --bg-surface-hover: #382a22;
+  --bg-elevated: rgba(35, 27, 21, 0.95);
+  --bg-header: rgba(22, 17, 14, 0.89);
+  --bg-sidebar: rgba(25, 19, 15, 0.93);
+  --bg-input: rgba(42, 32, 26, 0.86);
+  --bg-input-focus: #31251e;
+
+  --border-subtle: rgba(230, 192, 134, 0.12);
+  --border-default: rgba(230, 192, 134, 0.21);
+  --border-strong: rgba(230, 192, 134, 0.36);
+
+  --text-primary: #f6ede0;
+  --text-secondary: #cbb9a1;
+  --text-muted: #937f69;
+  --text-inverse: #18120e;
+
+  /* 泥金朱砂 Burnished Gold-Cinnabar */
+  --accent: #e49b43;
+  --accent-hover: #f0ab56;
+  --accent-soft: rgba(228, 155, 67, 0.16);
+  --accent-border: rgba(228, 155, 67, 0.44);
+  --accent-gradient: linear-gradient(135deg, #ebb055 0%, #cf6d39 100%);
+  --accent-shadow: 0 8px 24px -4px rgba(228, 155, 67, 0.35);
+
+  --gold: #f2c464;
+  --gold-soft: rgba(242, 196, 100, 0.17);
+  --gold-border: rgba(242, 196, 100, 0.46);
+
+  /* 青金石 Lapis / 石绿 Malachite / 紫檀 Sandalwood / 胭脂 Carmine */
+  --type-paper: #6ba8e5;
+  --type-paper-soft: rgba(107, 168, 229, 0.16);
+  --type-paper-ring: rgba(107, 168, 229, 0.44);
+
+  --type-concept: #52c79d;
+  --type-concept-soft: rgba(82, 199, 157, 0.16);
+  --type-concept-ring: rgba(82, 199, 157, 0.42);
+
+  --type-method: #c59bf2;
+  --type-method-soft: rgba(197, 155, 242, 0.16);
+  --type-method-ring: rgba(197, 155, 242, 0.44);
+
+  --type-question: #ef7668;
+  --type-question-soft: rgba(239, 118, 104, 0.17);
+  --type-question-ring: rgba(239, 118, 104, 0.44);
+
+  --rel-builds_on: #8ab4dc;
+  --rel-improves: #52c79d;
+  --rel-contradicts: #ef7668;
+  --rel-uses_method: #c59bf2;
+  --rel-explores_concept: #5ec4cb;
+  --rel-answers_question: #e49b43;
+  --rel-related: #9f8d79;
+
+  --callout-bg: linear-gradient(135deg, rgba(228, 155, 67, 0.15) 0%, rgba(239, 118, 104, 0.08) 100%);
+  --callout-border: rgba(228, 155, 67, 0.34);
+  --equation-bg: rgba(17, 13, 10, 0.78);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-sm: 0 4px 14px -2px rgba(0, 0, 0, 0.42);
+  --shadow-md: 0 14px 32px -6px rgba(0, 0, 0, 0.56);
+  --shadow-lg: 0 28px 64px -12px rgba(0, 0, 0, 0.72);
+
+  --orb-core: radial-gradient(circle at 32% 28%, #f8d889 0%, #df8244 48%, #5e281d 100%);
+  --orb-ring: rgba(242, 196, 100, 0.38);
+  --orb-glow: rgba(228, 155, 67, 0.28);
+  --era-band: rgba(226, 184, 120, 0.045);
+  --era-band-alt: rgba(226, 184, 120, 0.015);
+  --ambient-ring: rgba(228, 178, 104, 0.11);
+  --ambient-mote: rgba(242, 196, 100, 0.40);
+}

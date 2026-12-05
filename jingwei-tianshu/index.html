@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="ivory">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>经纬 · 天枢 Jingwei Tianshu — 学术脉络、3D 知识天球与深度研读工作台</title>
+  <meta name="description" content="经纬 · 天枢 (Jingwei 3.0)：零构建次世代视觉文献脉络、3D 浑天星盘、演化时光机、空白雷达与双链精读工作台" />
+
+  <!-- Editorial, Sans & Monospace Web Fonts (with graceful local Chinese & serif fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for crisp scholarly equation rendering (paired with full Unicode offline fallback) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/layout.css" />
+  <link rel="stylesheet" href="./styles/components.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Application Bar -->
+    <header id="app-header" class="app-header"></header>
+
+    <!-- Main Three-Zone + Multi-Stage Workspace -->
+    <div class="workspace-body">
+      <!-- Left Collapsible Analytics & Faceted Filter Rail -->
+      <aside id="app-sidebar" class="app-sidebar" aria-label="多维筛选与统计"></aside>
+      <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+      <!-- Primary Viewport Stage -->
+      <main id="app-main" class="app-main">
+        <!-- Subtle Ambient Celestial Astrolabe & Dust Canvas -->
+        <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+        <!-- Workspace 1: Interactive 2D/3D Knowledge Graph & Time-Lapse Stage -->
+        <section id="graph-stage" class="stage-panel graph-stage" aria-label="知识星图画布"></section>
+
+        <!-- Workspace 2: Literature Table, Gallery & Side-by-Side Comparison Matrix -->
+        <section id="table-stage" class="stage-panel table-stage hidden" aria-label="文献清单与对比矩阵"></section>
+
+        <!-- Workspace 3: Insights, PageRank Pillars & Structural Hole Frontier Radar -->
+        <section id="insights-stage" class="stage-panel insights-stage hidden" aria-label="学术洞察与研究空白雷达"></section>
+
+        <!-- Workspace 4: Deep Bi-directional [[WikiLink]] Studio & 3D Equation Flashcards -->
+        <section id="studio-stage" class="stage-panel studio-stage hidden" aria-label="沉浸双链精读与公式闪卡舱"></section>
+      </main>
+
+      <!-- Docked Right Editorial Detail Inspector (Never occludes canvas controls) -->
+      <aside id="app-inspector" class="app-inspector closed" aria-label="条目详情与溯源"></aside>
+    </div>
+
+    <!-- Global Overlays: Modals, Command Palette, Popovers, Lightbox, Toasts -->
+    <div id="modal-root" class="modal-root"></div>
+    <div id="popover-root" class="popover-root"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
