@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
-  <title>腔光脉搏 · CavityQED Pulse — 腔-原子相互作用与量子计算文献风向标</title>
+  <title>腔光脉搏 · 我的文献库</title>
   <meta name="description" content="面向腔量子电动力学（Cavity QED）与量子计算研究者的专业文献收录、物理示意图解、哈密顿量速览与实时 arXiv 情报周刊" />
 
   <!-- Academic Serif, UI Sans & Monospace Fonts -->
@@ -42,7 +42,7 @@
           </div>
           <div class="brand-title-wrap">
             <span class="brand-title">腔光脉搏 · CavityQED Pulse</span>
-            <span class="brand-subtitle">CAVITY-ATOM INTERACTION &amp; QUANTUM COMPUTING DIGEST</span>
+            <span class="brand-subtitle">MY THESIS REFERENCES &amp; READING LIST</span>
           </div>
         </div>
       </div>
@@ -74,22 +74,22 @@
         <div>
           <div class="issue-kicker">
             <span class="pulse-dot"></span>
-            <span>ARXIV 编号 · 标题 · 作者已核对（2026-12-07）· 中文摘要为 AI 导读</span>
+            <span>题录取自论文 ref.bib · 每条标注加入时间</span>
           </div>
-          <h1 class="masthead-headline">腔-原子相互作用与量子计算风向标</h1>
+          <h1 class="masthead-headline">我的文献库</h1>
           <p class="masthead-desc">
-            光镊原子阵列耦合腔、量子网络节点、超导腔玻色纠错、纳米光子腔、腔介导多体物理五个方向的精选文献。每条的 arXiv 链接真实可点；中文摘要、公式和「锐评」是 AI 写的导读，可能有错（已发现并改正两篇），写进论文前请以原文为准。
+            目前只放硕士论文里引用过的 6 篇文献：题录来自论文的 ref.bib，内容概述按各篇摘要写成。以后新增的文献（手动添加或从检索结果收入）都会自动记下加入时间，显示在卡片左下角。
           </p>
         </div>
 
         <div class="stats-row">
           <div class="stat-chip">
-            <span class="stat-num" id="stat-total">20</span>
+            <span class="stat-num" id="stat-total">—</span>
             <span class="stat-label">收录文献</span>
           </div>
           <div class="stat-chip">
             <span class="stat-num" id="stat-cats">5</span>
-            <span class="stat-label">核心板块</span>
+            <span class="stat-label">分类</span>
           </div>
           <div class="stat-chip">
             <span class="stat-num" id="stat-starred">0</span>
@@ -109,7 +109,7 @@
       <div class="toolbar-row">
         <div class="search-box">
           <span class="search-icon">⌕</span>
-          <input type="search" id="search-input" placeholder="检索标题、作者（如 Rempe / Vuletić / Thompson）、体系、arXiv 号或批注..." />
+          <input type="search" id="search-input" placeholder="检索标题、作者（如 van Exter / Koks）、体系、arXiv 号或批注..." />
           <span class="search-kbd">/</span>
         </div>
 
@@ -160,8 +160,8 @@
         <button class="btn" data-arxiv-preset='cavity QED'>腔 QED 最新</button>
         <button class="btn" data-arxiv-preset='optical cavity Rydberg atom array'>里德堡 / 原子阵列 + 腔</button>
         <button class="btn" data-arxiv-preset='optical cavity quantum network node'>光学腔量子网络</button>
-        <button class="btn" data-arxiv-preset='circuit QED bosonic cat qubit'>Circuit QED 玻色猫态</button>
-        <button class="btn" data-arxiv-preset='cavity spin squeezing superradiance'>腔自旋压缩与超辐射</button>
+        <button class="btn" data-arxiv-preset='Fabry-Perot microcavity transverse modes'>F-P 微腔横模</button>
+        <button class="btn" data-arxiv-preset='near-concentric cavity'>近共心腔</button>
       </div>
       <div class="arxiv-query-row">
         <input type="text" id="arxiv-query-input" value='cavity QED' placeholder="输入英文关键词，如 near-concentric cavity transverse modes" />
@@ -199,17 +199,17 @@
           <div class="form-field">
             <label>所属腔 QED 板块 *</label>
             <select class="form-input" id="add-category" required>
-              <option value="atom-array">01 原子阵列与腔耦合</option>
-              <option value="quantum-network">02 量子网络与光子互连</option>
-              <option value="circuit-qed">03 超导腔与玻色量子纠错</option>
-              <option value="nanophotonic">04 纳米光子腔与极强耦合</option>
-              <option value="many-body">05 腔介导多体与自旋压缩</option>
+              <option value="theory">01 精细结构理论</option>
+              <option value="experiment">02 实验观测与表征</option>
+              <option value="mirror">03 镜面与 DBR</option>
+              <option value="other" selected>04 其他 / 新增</option>
             </select>
           </div>
 
           <div class="form-field">
             <label>专属物理矢量图解模板 *</label>
             <select class="form-input" id="add-schematic">
+              <option value="fp-cavity">双镜 Fabry-Pérot 腔（通用）</option>
               <option value="rydberg-cavity">F-P 光学腔 + 里德堡原子阵列</option>
               <option value="cavity-microscope">腔内透镜并行多模腔显微镜</option>
               <option value="fiber-cavity">光纤端面微腔 + 原子阵列</option>
@@ -265,7 +265,7 @@
 
           <div class="form-field full">
             <label>物理锐评 &amp; 看点</label>
-            <input class="form-input" type="text" id="add-insight" placeholder="一句话点透对腔原子相互作用或量子计算架构的启发..." />
+            <input class="form-input" type="text" id="add-insight" placeholder="可选：一句话备注（为什么收这篇）" />
           </div>
         </div>
 

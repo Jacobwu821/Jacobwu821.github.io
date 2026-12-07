@@ -89,16 +89,15 @@
   function renderLedger() {
     const l = state.ledger;
     const goBtn = document.getElementById('ledger-open-link');
-    if (l.url) {
-      goBtn.href = l.url;
-      goBtn.textContent = '打开我的记账本 ↗';
-      goBtn.onclick = null;
-    } else {
-      goBtn.href = '#';
-      goBtn.textContent = '✎ 先绑定记账本地址';
-      goBtn.onclick = (e) => { e.preventDefault(); document.getElementById('edit-ledger-btn').click(); };
-    }
-    document.getElementById('ledger-url-hint').textContent = l.url || '未绑定（地址只保存在本机浏览器）';
+    // 没有在这台设备上绑定过地址时，用默认的本机地址（ledger 的 start.bat 启动后就是它）
+    const defUrl = (window.NEXUS_MASTER_CONFIG && window.NEXUS_MASTER_CONFIG.ledger && window.NEXUS_MASTER_CONFIG.ledger.url) || '';
+    const ledgerUrl = l.url || defUrl;
+    goBtn.href = ledgerUrl || '#';
+    goBtn.textContent = '打开我的记账本 ↗';
+    const isLocal = /^https?:\/\/(127\.0\.0\.1|localhost)/.test(ledgerUrl);
+    document.getElementById('ledger-url-hint').textContent = isLocal
+      ? `${ledgerUrl}（本机地址：只在运行记账本的那台电脑上能打开；手机上点「绑定记账本」换成 ts.net 地址）`
+      : (ledgerUrl || '未绑定');
 
     const cur = l.currency || '€';
     const budget = Number(l.monthlyBudget) || 0;
@@ -415,7 +414,7 @@
       { name: '🕸 02 知识图谱 · 经纬·天枢', desc: '学术脉络星图（已部署的独立站点）', url: '../jingwei-tianshu/', tag: '科研板块' },
       { name: '🎓 03 我的个人学术主页 (Academic Profile)', desc: '研究方向图解、发表论文、报告与个人履历', url: './research/academic/index.html', tag: '科研板块' },
       { name: '🧪 04 实验工具页 · 多代码库工作舱 (Lab Codebase Studio)', desc: 'F-P 腔模式匹配设计、光谱拟合与本地上传 Python/Web 代码库直接运行', url: './research/lab-tools/index.html', tag: '科研板块' },
-      ...(state.ledger.url ? [{ name: '💰 我的记账本', desc: state.ledger.url, url: state.ledger.url, tag: '财务管理' }] : []),
+      { name: '💰 我的记账本', desc: document.getElementById('ledger-open-link').href, url: document.getElementById('ledger-open-link').href, tag: '财务管理' },
       { name: '🤖 万象风向标 · AI 发展近况与每日早报', desc: '大模型进展、Coding Agent、Hacker News 全球实时科技榜', url: './daily-pulse/index.html', tag: '日常资讯' }
     ];
 

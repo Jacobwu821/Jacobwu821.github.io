@@ -5,6 +5,27 @@
  */
 (function () {
   const SCHEMATICS = {
+    // 0. Plain two-mirror Fabry-Perot cavity: fundamental mode envelope + one higher-order transverse mode
+    'fp-cavity': (uid) => `
+      <svg viewBox="0 0 240 160" class="phys-svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="fpm-${uid}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--accent-cyan)" stop-opacity="0.75"/>
+            <stop offset="100%" stop-color="var(--accent-primary)" stop-opacity="0.35"/>
+          </linearGradient>
+        </defs>
+        <line x1="14" y1="80" x2="226" y2="80" stroke="var(--text-muted)" stroke-width="0.8" stroke-dasharray="4 3" opacity="0.5"/>
+        <!-- higher-order mode: wider envelope -->
+        <path d="M 38 34 Q 120 70 202 34 L 202 126 Q 120 90 38 126 Z" fill="var(--accent-amber)" fill-opacity="0.08" stroke="var(--accent-amber)" stroke-width="1" stroke-dasharray="3 2" opacity="0.8"/>
+        <!-- fundamental mode envelope -->
+        <path d="M 38 52 Q 120 76 202 52 L 202 108 Q 120 84 38 108 Z" fill="var(--accent-cyan)" fill-opacity="0.2" stroke="var(--accent-cyan)" stroke-width="1.5" class="svg-pulse-slow"/>
+        <!-- mirrors -->
+        <path d="M 22 24 L 36 28 Q 48 80 36 132 L 22 136 Z" fill="url(#fpm-${uid})" stroke="var(--accent-cyan)" stroke-width="1.4"/>
+        <path d="M 218 24 L 204 28 Q 192 80 204 132 L 218 136 Z" fill="url(#fpm-${uid})" stroke="var(--accent-cyan)" stroke-width="1.4"/>
+        <line x1="120" y1="70" x2="120" y2="90" stroke="var(--accent-amber)" stroke-width="1"/>
+        <text x="120" y="152" text-anchor="middle" fill="var(--text-muted)" font-size="8.5" font-family="var(--font-mono)">Fabry-Pérot cavity · transverse modes</text>
+      </svg>`,
+
     // 1. Fabry-Perot Optical Cavity + 2D Rydberg Atom Array with Blockade Shells
     'rydberg-cavity': (uid) => `
       <svg viewBox="0 0 240 160" class="phys-svg" aria-hidden="true">
@@ -262,7 +283,7 @@
   let counter = 0;
   window.renderPhysicsSchematic = function (type) {
     counter += 1;
-    const fn = SCHEMATICS[type] || SCHEMATICS['rydberg-cavity'];
+    const fn = SCHEMATICS[type] || SCHEMATICS['fp-cavity'];
     return fn('s' + counter);
   };
   window.PHYSICS_SCHEMATIC_KEYS = Object.keys(SCHEMATICS);

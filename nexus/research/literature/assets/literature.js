@@ -51,13 +51,25 @@
     const custom = userState.customPapers || [];
     const seen = new Set();
     const merged = [];
+    const validCats = new Set((window.CAVITY_QED_CATEGORIES || []).map((c) => c.id));
     custom.concat(base).forEach((p) => {
       if (!seen.has(p.id)) {
         seen.add(p.id);
-        merged.push(p);
+        // 分类 id 不在当前分类表里的（例如旧版本收入的条目）一律归到「其他 / 新增」，否则不会显示
+        merged.push(validCats.has(p.category) ? p : Object.assign({}, p, { category: 'other' }));
       }
     });
     return merged;
+  }
+
+  // 本地日期 YYYY-MM-DD，用作新增文献的「加入时间」
+  function todayIso() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function addedLabel(p) {
+    return p.addedAt ? `加入 ${p.addedAt}` : '加入时间未记录';
   }
 
   // View State
@@ -96,18 +108,28 @@
     const firstAuthor = (paper.authors || 'Author').split(',')[0].trim().split(/\s+/).pop().replace(/[^a-zA-Z]/g, '') || 'CavityQED';
     const year = (paper.date || '2025').slice(0, 4);
     const idClean = (paper.arxivId || paper.id || '0000').replace(/[^0-9.]/g, '');
-    const citeKey = `${firstAuthor}${year}_${idClean.replace('.', '_')}`;
+    const citeKey = paper.arxivId ? `${firstAuthor}${year}_${idClean.replace('.', '_')}` : `${firstAuthor}${year}`;
     const authorBib = (paper.authors || '').split(',').map((s) => s.trim()).filter(Boolean)
       .map((n) => (/^et al\.?$/i.test(n) ? 'others' : n)).join(' and ');
-    return `@article{${citeKey},
-  title         = {${paper.enTitle || paper.zhTitle}},
-  author        = {${authorBib}},
-  year          = {${year}},
-  eprint        = {${paper.arxivId || ''}},
-  archivePrefix = {arXiv},
-  primaryClass  = {quant-ph},
-  url           = {${paper.url}}
-}`;
+    const fields = [
+      ['title', paper.enTitle || paper.zhTitle],
+      ['author', authorBib]
+    ];
+    if (paper.journal) {
+      fields.push(['journal', paper.journal]);
+      if (paper.volume) fields.push(['volume', paper.volume]);
+      if (paper.number) fields.push(['number', paper.number]);
+      if (paper.pages) fields.push(['pages', paper.pages]);
+    }
+    fields.push(['year', year]);
+    if (paper.doi) fields.push(['doi', paper.doi]);
+    if (paper.arxivId) {
+      fields.push(['eprint', paper.arxivId]);
+      fields.push(['archivePrefix', 'arXiv']);
+    }
+    if (!paper.doi && paper.url) fields.push(['url', paper.url]);
+    const type = paper.journal ? 'article' : 'misc';
+    return `@${type}{${citeKey},\n` + fields.map(([k, v]) => `  ${k.padEnd(13)} = {${v}}`).join(',\n') + '\n}';
   }
 
   function showToast(msg) {
@@ -242,8 +264,8 @@
     if (filtered.length === 0) {
       container.innerHTML = `
         <div class="empty-state">
-          <p style="font-size:16px;font-weight:600;color:var(--text-primary);margin:0 0 8px">未找到匹配的腔 QED 文献</p>
-          <p style="font-size:13px;margin:0 0 16px">可以尝试清空筛选条件，或点击右上角「🌐 arXiv 实时雷达」联网检索最新预印本。</p>
+          <p style="font-size:16px;font-weight:600;color:var(--text-primary);margin:0 0 8px">没有匹配的文献</p>
+          <p style="font-size:13px;margin:0 0 16px">清空筛选条件，或点右上角「🌐 最新预印本检索」找新文献。</p>
           <button class="btn btn-primary" id="reset-filters-btn">重置所有筛选</button>
         </div>
       `;
@@ -338,7 +360,7 @@
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
             <span class="platform-badge">⚛ ${escapeHtml(p.platform || 'Cavity QED')}</span>
             ${p.featured ? '<span class="featured-badge">★ 重点推荐</span>' : ''}
-            ${p.isCustom ? '<span class="featured-badge" style="color:var(--accent-emerald)">新增收录</span>' : ''}
+            ${p.isCustom ? '<span class="featured-badge" style="color:var(--accent-emerald)">自己添加</span>' : ''}
           </div>
           <div class="card-quick-toggles">
             <button class="status-pill-btn" data-status="${st}" data-cycle-status="${escapeHtml(p.id)}" title="点击切换阅读进度">
@@ -373,9 +395,11 @@
           </div>
         ` : ''}
 
+        ${p.insight ? `
         <div class="insight-box">
-          <span class="insight-label">⚡ 物理锐评 & 看点</span>${escapeHtml(p.insight)}
+          <span class="insight-label">备注</span>${escapeHtml(p.insight)}
         </div>
+        ` : ''}
 
         ${note ? `
           <div class="personal-note-preview">
@@ -384,7 +408,7 @@
         ` : ''}
 
         <div class="card-footer">
-          <span class="source-meta">${escapeHtml(p.date)} · ${escapeHtml(p.source)}</span>
+          <span class="source-meta">${escapeHtml(p.source)}<br><span style="color:var(--accent-emerald)">${escapeHtml(addedLabel(p))}</span></span>
           <div class="card-actions">
             <button class="card-link-btn" data-open-drawer="${escapeHtml(p.id)}">研读 & 笔记</button>
             <button class="card-link-btn" data-copy-bib="${escapeHtml(p.id)}">BibTeX</button>
@@ -412,7 +436,7 @@
     body.innerHTML = `
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
         <span class="platform-badge">⚛ ${escapeHtml(paper.platform || 'Cavity QED')}</span>
-        <span class="source-meta">${escapeHtml(paper.date)} · ${escapeHtml(paper.source)}</span>
+        <span class="source-meta">${escapeHtml(paper.source)} · <span style="color:var(--accent-emerald)">${escapeHtml(addedLabel(paper))}</span></span>
       </div>
 
       <div>
@@ -459,9 +483,11 @@
         <p style="margin:0;font-size:14px;line-height:1.72;color:var(--text-secondary)">${escapeHtml(paper.summary)}</p>
       </div>
 
+      ${paper.insight ? `
       <div class="insight-box">
-        <span class="insight-label">⚡ 物理锐评 & 实验启示</span>${escapeHtml(paper.insight)}
+        <span class="insight-label">备注</span>${escapeHtml(paper.insight)}
       </div>
+      ` : ''}
 
       ${(paper.tags && paper.tags.length) ? `
         <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -523,7 +549,7 @@
     });
 
     document.getElementById('drawer-copy-md').addEventListener('click', () => {
-      const md = `### ${paper.zhTitle}\n- **Title**: ${paper.enTitle}\n- **Authors**: ${paper.authors}\n- **Source**: [${paper.source}](${paper.url})\n- **Summary**: ${paper.summary}\n- **Insight**: ${paper.insight}\n${userState.notes[paperId] ? `- **My Notes**: ${userState.notes[paperId]}\n` : ''}`;
+      const md = `### ${paper.zhTitle}\n- **Title**: ${paper.enTitle}\n- **Authors**: ${paper.authors}\n- **Source**: [${paper.source}](${paper.url})\n- **Added**: ${paper.addedAt || '未记录'}\n- **Summary**: ${paper.summary}\n${paper.insight ? `- **Note**: ${paper.insight}\n` : ''}${userState.notes[paperId] ? `- **My Notes**: ${userState.notes[paperId]}\n` : ''}`;
       copyText(md, ' Markdown 文献卡片');
     });
 
@@ -569,20 +595,22 @@
 
   // ================= Live arXiv API Radar =================
   function autoClassifyArxivPaper(title, summary) {
+    // 按关键词粗分到当前的四个分类；猜不准的进「其他 / 新增」，之后可在卡片里看着改
     const text = (title + ' ' + summary).toLowerCase();
-    if (text.includes('cat') || text.includes('bosonic') || text.includes('transmon') || text.includes('superconducting') || text.includes('circuit qed')) {
-      return { category: 'circuit-qed', schematic: 'bosonic-cat', platform: 'Circuit QED / Microwave Cavity' };
+    const has = (...ks) => ks.some((k) => text.includes(k));
+    let schematic = 'fp-cavity';
+    if (has('fiber cavity', 'fiber-integrated', 'fiber fabry')) schematic = 'fiber-cavity';
+    else if (has('rydberg', 'tweezer', 'atom array')) schematic = 'rydberg-cavity';
+    if (has('bragg', 'penetration depth', 'coating', 'dbr')) {
+      return { category: 'mirror', schematic, platform: 'Mirror / DBR' };
     }
-    if (text.includes('photonic crystal') || text.includes('nanophoton') || text.includes('ultrastrong') || text.includes('plasmon') || text.includes('nanocavity')) {
-      return { category: 'nanophotonic', schematic: 'photonic-crystal', platform: 'Nanophotonic Cavity QED' };
+    if (has('nonparaxial', 'non-paraxial', 'fine structure', 'spin-orbit', 'perturbation theory', 'paraxial')) {
+      return { category: 'theory', schematic, platform: 'Cavity Mode Theory' };
     }
-    if (text.includes('network') || text.includes('interconnect') || text.includes('telecom') || text.includes('ion') || text.includes('repeater')) {
-      return { category: 'quantum-network', schematic: text.includes('ion') ? 'ion-cavity' : 'quantum-network', platform: 'Cavity Quantum Network' };
+    if (has('we measure', 'we observe', 'experimentally', 'characteriz', 'we demonstrate', 'we report')) {
+      return { category: 'experiment', schematic, platform: 'Cavity Experiment' };
     }
-    if (text.includes('squeez') || text.includes('superradian') || text.includes('dicke') || text.includes('spin liquid') || text.includes('many-body')) {
-      return { category: 'many-body', schematic: text.includes('superradian') ? 'superradiant-laser' : 'spin-squeezing', platform: 'Cavity Many-Body / Spin Ensemble' };
-    }
-    return { category: 'atom-array', schematic: 'rydberg-cavity', platform: 'Atom-Cavity QED Platform' };
+    return { category: 'other', schematic, platform: 'Optical Cavity' };
   }
 
   // OpenAlex 的摘要是倒排索引 {词: [位置...]}，还原成正文
@@ -617,12 +645,13 @@
       url: `https://arxiv.org/abs/${arxivId}`,
       pdfUrl: `https://arxiv.org/pdf/${arxivId}`,
       summary: summary.length > 340 ? summary.slice(0, 340) + '...' : (summary || '（OpenAlex 未提供摘要，点「原文」查看）'),
-      insight: '通过实时检索收入的预印本；分类和示意图是按关键词自动猜的，点「研读 & 笔记」补充自己的理解。',
+      insight: '',
+      addedAt: todayIso(),
       category: meta.category,
       schematic: meta.schematic,
       platform: meta.platform,
-      regime: 'Preprint',
-      tags: ['Live', arxivId],
+      regime: '',
+      tags: ['Preprint', arxivId],
       isCustom: true
     };
   }
@@ -690,6 +719,7 @@
         btn.addEventListener('click', () => {
           const item = parsedItems[Number(btn.dataset.importIdx)];
           if (!item) return;
+          item.addedAt = todayIso();
           userState.customPapers.unshift(item);
           userState.status[item.id] = 'todo';
           saveUserState();
@@ -844,14 +874,15 @@
         enTitle,
         authors: document.getElementById('add-authors').value.trim() || 'Unknown Authors',
         date: document.getElementById('add-date').value.trim() || new Date().toISOString().slice(0, 7),
-        source: arxivId ? `arXiv:${arxivId}` : 'Verified Link',
+        source: arxivId ? `arXiv:${arxivId}` : '手动添加',
         arxivId,
         url: urlVal,
         pdfUrl: arxivId ? `https://arxiv.org/pdf/${arxivId}` : '',
         platform: document.getElementById('add-platform').value.trim() || 'Cavity QED',
         formula: document.getElementById('add-formula').value.trim(),
         summary: document.getElementById('add-summary').value.trim(),
-        insight: document.getElementById('add-insight').value.trim() || '自定义收录重点文献。',
+        insight: document.getElementById('add-insight').value.trim(),
+        addedAt: todayIso(),
         isCustom: true
       };
       userState.customPapers.unshift(newPaper);
@@ -860,7 +891,7 @@
       e.target.reset();
       closeAllModals();
       renderAll();
-      showToast('✓ 新文献已收录并同步至工作台');
+      showToast(`✓ 已收录（加入时间 ${todayIso()}）`);
     });
 
     // Export BibTeX All & Export JSON

@@ -9,7 +9,9 @@
   window.NEXUS_MASTER_CONFIG = {
     ledger: {
       name: '我的记账本',
-      url: '',            // 首页点「✎ 绑定记账本」填入你的记账网页地址（只存在本机浏览器）
+      // 自建记账本（Windows 上的 ledger 文件夹，start.bat 启动）在电脑本机的地址。
+      // 手机 / 其他电脑要用 phone_access.bat 给出的 https://…ts.net 地址：在首页点「✎ 绑定记账本」填，只存在那台设备的浏览器里。
+      url: 'http://127.0.0.1:8765',
       monthlyBudget: 0,   // 0 = 不设预算，不显示进度条
       currency: '€'
     },
