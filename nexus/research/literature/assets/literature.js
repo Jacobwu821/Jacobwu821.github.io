@@ -630,18 +630,27 @@
   async function fetchArxivLive(searchExpr) {
     const statusEl = document.getElementById('arxiv-live-status');
     const listEl = document.getElementById('arxiv-live-results');
-    statusEl.textContent = '正在检索（OpenAlex 索引的 arXiv 预印本，按日期从新到旧）…';
+    statusEl.textContent = '正在检索最近 12 个月的 arXiv 预印本…';
     listEl.innerHTML = '';
 
     // 说明：arXiv 官方接口 export.arxiv.org 不带跨域（CORS）响应头，浏览器网页无法直接读取；
     // 这里改用 OpenAlex 开放接口，并限定为 arXiv 收录的条目。OpenAlex 的收录比 arXiv 晚几天。
-    const url = 'https://api.openalex.org/works?search=' + encodeURIComponent(searchExpr) +
-      '&filter=locations.source.id:S4306400194&sort=publication_date:desc&per-page=10' +
-      '&select=id,title,publication_date,authorships,locations,doi,abstract_inverted_index';
+    // 关键词须全部出现在标题或摘要里；只看最近 12 个月；按日期从新到旧
+    const since = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);
+    const q = String(searchExpr).replace(/[,:|]/g, ' ').trim();
+    const common = `locations.source.id:S4306400194,from_publication_date:${since}`;
+    const sel = '&per-page=10&select=id,title,publication_date,authorships,locations,doi,abstract_inverted_index';
+    const strictUrl = `https://api.openalex.org/works?filter=title_and_abstract.search:${encodeURIComponent(q)},${common}&sort=publication_date:desc${sel}`;
+    const looseUrl = `https://api.openalex.org/works?search=${encodeURIComponent(q)}&filter=${common}&sort=relevance_score:desc${sel}`;
     try {
-      const resp = await fetch(url);
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      const data = await resp.json();
+      const getJson = async (u) => {
+        const resp = await fetch(u);
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.json();
+      };
+      let data = await getJson(strictUrl);
+      // 严格匹配不足 3 篇时，退回按相关度排序的宽松检索
+      if ((data.results || []).length < 3) data = await getJson(looseUrl);
       const entries = (data.results || []).map(openAlexToItem).filter(Boolean);
 
       if (entries.length === 0) {
