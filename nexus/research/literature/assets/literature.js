@@ -651,7 +651,9 @@
       let data = await getJson(strictUrl);
       // 严格匹配不足 3 篇时，退回按相关度排序的宽松检索
       if ((data.results || []).length < 3) data = await getJson(looseUrl);
-      const entries = (data.results || []).map(openAlexToItem).filter(Boolean);
+      // 按 arXiv 编号从新到旧排（编号前四位是提交年月）
+      const entries = (data.results || []).map(openAlexToItem).filter(Boolean)
+        .sort((x, y) => y.arxivId.localeCompare(x.arxivId));
 
       if (entries.length === 0) {
         statusEl.textContent = '没有检索到结果，换个英文关键词试试（例如 cavity QED atom array）。';
@@ -904,7 +906,10 @@
       setTimeout(() => openDrawer(pid), 120);
     }
     if (params.get('action') === 'arxiv') {
-      setTimeout(() => openModal('arxiv-modal'), 120);
+      setTimeout(() => {
+        openModal('arxiv-modal');
+        fetchArxivLive(document.getElementById('arxiv-query-input').value.trim() || 'cavity QED');
+      }, 120);
     }
   }
 
