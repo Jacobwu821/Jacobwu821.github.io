@@ -55,7 +55,7 @@
       authors: 'Jacopo De Santis, Balázs Dura-Kovács, Mehmet Öncü, Adrien Bouscal, Dimitrios Vasileiadis, Johannes Zeiher',
       affiliation: 'MPQ / LMU Munich (Johannes Zeiher 团队)',
       date: '2026-02',
-      source: 'arXiv:2602.12152',
+      source: 'Phys. Rev. X (2026) / arXiv:2602.12152',
       arxivId: '2602.12152',
       url: 'https://arxiv.org/abs/2602.12152',
       pdfUrl: 'https://arxiv.org/pdf/2602.12152',

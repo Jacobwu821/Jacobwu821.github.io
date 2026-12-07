@@ -585,56 +585,73 @@
     return { category: 'atom-array', schematic: 'rydberg-cavity', platform: 'Atom-Cavity QED Platform' };
   }
 
+  // OpenAlex 的摘要是倒排索引 {词: [位置...]}，还原成正文
+  function rebuildAbstract(inv) {
+    if (!inv) return '';
+    const words = [];
+    Object.keys(inv).forEach((w) => inv[w].forEach((pos) => { words[pos] = w; }));
+    return words.join(' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function openAlexToItem(w) {
+    const urls = (w.locations || []).map((l) => l.landing_page_url || '').concat([w.doi || '']);
+    let arxivId = '';
+    urls.forEach((u) => {
+      const m = String(u).match(/arxiv\.org\/abs\/(\d{4}\.\d{4,5})/i) || String(u).match(/10\.48550\/arxiv\.(\d{4}\.\d{4,5})/i);
+      if (m && !arxivId) arxivId = m[1];
+    });
+    if (!arxivId || !w.title) return null;
+    const names = (w.authorships || []).map((a) => a.author && a.author.display_name).filter(Boolean);
+    const authors = names.length > 8 ? names.slice(0, 8).join(', ') + ', et al.' : names.join(', ');
+    const title = String(w.title).replace(/\s+/g, ' ').trim();
+    const summary = rebuildAbstract(w.abstract_inverted_index);
+    const meta = autoClassifyArxivPaper(title, summary);
+    return {
+      id: 'arxiv-' + arxivId.replace('.', '-'),
+      arxivId,
+      enTitle: title,
+      zhTitle: title,
+      authors,
+      date: `20${arxivId.slice(0, 2)}-${arxivId.slice(2, 4)}`,
+      source: 'arXiv:' + arxivId,
+      url: `https://arxiv.org/abs/${arxivId}`,
+      pdfUrl: `https://arxiv.org/pdf/${arxivId}`,
+      summary: summary.length > 340 ? summary.slice(0, 340) + '...' : (summary || '（OpenAlex 未提供摘要，点「原文」查看）'),
+      insight: '通过实时检索收入的预印本；分类和示意图是按关键词自动猜的，点「研读 & 笔记」补充自己的理解。',
+      category: meta.category,
+      schematic: meta.schematic,
+      platform: meta.platform,
+      regime: 'Preprint',
+      tags: ['Live', arxivId],
+      isCustom: true
+    };
+  }
+
   async function fetchArxivLive(searchExpr) {
     const statusEl = document.getElementById('arxiv-live-status');
     const listEl = document.getElementById('arxiv-live-results');
-    statusEl.textContent = '正在直连 arXiv 官方开放接口 (export.arxiv.org) 检索最新预印本...';
+    statusEl.textContent = '正在检索（OpenAlex 索引的 arXiv 预印本，按日期从新到旧）…';
     listEl.innerHTML = '';
 
-    const url = `https://export.arxiv.org/api/query?search_query=${encodeURIComponent(searchExpr)}&sortBy=submittedDate&sortOrder=descending&max_results=8`;
+    // 说明：arXiv 官方接口 export.arxiv.org 不带跨域（CORS）响应头，浏览器网页无法直接读取；
+    // 这里改用 OpenAlex 开放接口，并限定为 arXiv 收录的条目。OpenAlex 的收录比 arXiv 晚几天。
+    const url = 'https://api.openalex.org/works?search=' + encodeURIComponent(searchExpr) +
+      '&filter=locations.source.id:S4306400194&sort=publication_date:desc&per-page=10' +
+      '&select=id,title,publication_date,authorships,locations,doi,abstract_inverted_index';
     try {
       const resp = await fetch(url);
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      const xmlText = await resp.text();
-      const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
-      const entries = Array.from(doc.querySelectorAll('entry'));
+      const data = await resp.json();
+      const entries = (data.results || []).map(openAlexToItem).filter(Boolean);
 
       if (entries.length === 0) {
-        statusEl.textContent = '未检索到对应预印本，请尝试更换关键词。';
+        statusEl.textContent = '没有检索到结果，换个英文关键词试试（例如 cavity QED atom array）。';
         return;
       }
 
-      statusEl.textContent = `✓ 成功实时拉取 ${entries.length} 篇 arXiv 最新预印本（均附真实核验链接，可一键收入本地馆藏）：`;
+      statusEl.textContent = `检索到 ${entries.length} 篇（数据来自 OpenAlex，链接指向 arXiv 原文；摘要为英文原文节选）：`;
       const existingIds = new Set(getAllPapers().map((p) => p.arxivId));
-
-      const parsedItems = entries.map((entry) => {
-        const rawId = (entry.querySelector('id')?.textContent || '').trim();
-        const arxivId = rawId.split('/abs/').pop().replace(/v\d+$/, '');
-        const title = (entry.querySelector('title')?.textContent || '').replace(/\s+/g, ' ').trim();
-        const summary = (entry.querySelector('summary')?.textContent || '').replace(/\s+/g, ' ').trim();
-        const published = (entry.querySelector('published')?.textContent || '').slice(0, 7);
-        const authors = Array.from(entry.querySelectorAll('author > name')).map((n) => n.textContent.trim()).slice(0, 6).join(', ');
-        const meta = autoClassifyArxivPaper(title, summary);
-        return {
-          id: 'arxiv-' + arxivId.replace('.', '-'),
-          arxivId,
-          enTitle: title,
-          zhTitle: title,
-          authors,
-          date: published,
-          source: 'arXiv:' + arxivId,
-          url: `https://arxiv.org/abs/${arxivId}`,
-          pdfUrl: `https://arxiv.org/pdf/${arxivId}`,
-          summary: summary.length > 340 ? summary.slice(0, 340) + '...' : summary,
-          insight: '通过 arXiv 实时雷达拉取的最新预印本；点击「研读 & 笔记」可补充中文物理锐评与哈密顿量笔记。',
-          category: meta.category,
-          schematic: meta.schematic,
-          platform: meta.platform,
-          regime: 'Live arXiv Preprint',
-          tags: ['arXiv Live', arxivId],
-          isCustom: true
-        };
-      });
+      const parsedItems = entries;
 
       listEl.innerHTML = parsedItems.map((item, idx) => {
         const already = existingIds.has(item.arxivId);
@@ -673,7 +690,7 @@
         });
       });
     } catch (err) {
-      statusEl.textContent = '⚠ 当前网络环境无法连接 export.arxiv.org（如处于离线沙盒环境），部署至 GitHub Pages 后即可在浏览器端直接实时拉取。';
+      statusEl.textContent = '检索失败（离线，或 OpenAlex 接口暂时不可达）。可以直接去 arxiv.org/list/quant-ph/new 看当天新文，再用「手动添加」录入。';
     }
   }
 
@@ -686,17 +703,16 @@
       return;
     }
     const arxivId = match[1];
-    showToast('正在向 arXiv 查询元数据...');
+    showToast('正在查询元数据…');
     try {
-      const resp = await fetch(`https://export.arxiv.org/api/query?id_list=${encodeURIComponent(arxivId)}`);
-      const xml = await resp.text();
-      const doc = new DOMParser().parseFromString(xml, 'application/xml');
-      const entry = doc.querySelector('entry');
-      if (!entry || !entry.querySelector('title')) throw new Error('Not found');
-      const title = entry.querySelector('title').textContent.replace(/\s+/g, ' ').trim();
-      const summary = entry.querySelector('summary').textContent.replace(/\s+/g, ' ').trim();
-      const authors = Array.from(entry.querySelectorAll('author > name')).map((n) => n.textContent.trim()).join(', ');
-      const date = (entry.querySelector('published')?.textContent || '').slice(0, 7);
+      const resp = await fetch(`https://api.openalex.org/works/https://doi.org/10.48550/arXiv.${encodeURIComponent(arxivId)}?select=id,title,publication_date,authorships,locations,doi,abstract_inverted_index`);
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const w = await resp.json();
+      if (!w || !w.title) throw new Error('Not found');
+      const title = String(w.title).replace(/\s+/g, ' ').trim();
+      const summary = rebuildAbstract(w.abstract_inverted_index);
+      const authors = (w.authorships || []).map((a) => a.author && a.author.display_name).filter(Boolean).join(', ');
+      const date = `20${arxivId.slice(0, 2)}-${arxivId.slice(2, 4)}`;
       const meta = autoClassifyArxivPaper(title, summary);
 
       document.getElementById('add-en-title').value = title;
@@ -710,10 +726,10 @@
       document.getElementById('add-category').value = meta.category;
       document.getElementById('add-schematic').value = meta.schematic;
       document.getElementById('add-platform').value = meta.platform;
-      showToast(`✓ 已自动填充 arXiv:${arxivId}`);
+      showToast(`✓ 已自动填充 arXiv:${arxivId}（来自 OpenAlex，保存前核对一下作者）`);
     } catch (e) {
       document.getElementById('add-url').value = `https://arxiv.org/abs/${arxivId}`;
-      showToast('离线环境已自动生成标准链接，其余字段可手动填写');
+      showToast('没查到元数据（太新的论文 OpenAlex 可能还没收录）。链接已填好，其余请手动填写');
     }
   }
 

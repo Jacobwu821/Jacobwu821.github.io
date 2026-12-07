@@ -11,7 +11,7 @@
 | `nexus/` | 首页：搜索、待办、倒数日、常用链接、随手记、科研入口、实时 AI / 科技头条 |
 | `nexus/daily-pulse/` | AI 与科技资讯：右栏实时（Hacker News），左栏静态专题 |
 | `nexus/research/` | 科研入口：论文、图谱链接、学术主页、小工具、公式便签 |
-| `nexus/research/literature/` | 20 篇腔 QED 文献 + arXiv 实时检索入库 |
+| `nexus/research/literature/` | 20 篇腔 QED 文献 + 最新预印本检索入库（数据源 OpenAlex） |
 | `nexus/research/academic/` | 学术主页模板（空白草稿） |
 | `nexus/research/lab-tools/` | F-P 腔估算、拉比谱、粗拟合、浏览器 Python 沙盒 |
 

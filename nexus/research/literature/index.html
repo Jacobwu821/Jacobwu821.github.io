@@ -52,7 +52,7 @@
           ⚡ 原版锐评 &amp; 升级
         </button>
         <button class="btn btn-primary" id="open-arxiv-btn">
-          🌐 arXiv 实时雷达
+          🌐 最新预印本检索
         </button>
         <button class="btn" id="open-add-btn">
           + 收录 / 导出
@@ -149,26 +149,26 @@
   <!-- Modal 1: Live arXiv API Radar -->
   <section class="modal-dialog" id="arxiv-modal" role="dialog" aria-modal="true" aria-labelledby="arxiv-modal-title">
     <div class="modal-header">
-      <h3 id="arxiv-modal-title">🌐 arXiv 实时预印本雷达（直连官方 API · 一键入库）</h3>
+      <h3 id="arxiv-modal-title">🌐 最新预印本检索（一键入库）</h3>
       <button class="btn" data-close-modal>✕ 关闭</button>
     </div>
     <div class="modal-body">
       <p style="margin:0 0 10px;font-size:13px;color:var(--text-muted)">
-        告别视频原版“静态写死、过一周就作废”的致命痛点！点击下方专业检索预设或输入自定义语法，即可从 <code>export.arxiv.org</code> 实时拉取最新 <code>quant-ph / physics.atom-ph</code> 论文并一键收入你的文献库：
+        点下面的预设或输入英文关键词，检索 arXiv 上的最新相关预印本并一键收入文献库。arXiv 官方接口不允许网页直接访问，所以数据取自 OpenAlex（开放学术索引），通常比 arXiv 晚几天；要看当天新文请直接打开 <a href="https://arxiv.org/list/quant-ph/new" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan)">arxiv.org/list/quant-ph/new ↗</a>。
       </p>
       <div class="arxiv-preset-bar">
-        <button class="btn" data-arxiv-preset='all:"cavity QED" AND cat:quant-ph'>腔 QED 最新 (cavity QED)</button>
-        <button class="btn" data-arxiv-preset='ti:cavity AND (abs:Rydberg OR abs:"atom array")'>里德堡/原子阵列 + 腔</button>
-        <button class="btn" data-arxiv-preset='abs:"optical cavity" AND abs:"quantum network"'>光学腔量子网络</button>
-        <button class="btn" data-arxiv-preset='abs:"circuit QED" AND (abs:bosonic OR abs:cat)'>Circuit QED 玻色猫态</button>
-        <button class="btn" data-arxiv-preset='abs:cavity AND (abs:"spin squeezing" OR abs:superradiant)'>腔自旋压缩与超辐射</button>
+        <button class="btn" data-arxiv-preset='cavity QED'>腔 QED 最新</button>
+        <button class="btn" data-arxiv-preset='optical cavity Rydberg atom array'>里德堡 / 原子阵列 + 腔</button>
+        <button class="btn" data-arxiv-preset='optical cavity quantum network node'>光学腔量子网络</button>
+        <button class="btn" data-arxiv-preset='circuit QED bosonic cat qubit'>Circuit QED 玻色猫态</button>
+        <button class="btn" data-arxiv-preset='cavity spin squeezing superradiance'>腔自旋压缩与超辐射</button>
       </div>
       <div class="arxiv-query-row">
-        <input type="text" id="arxiv-query-input" value='all:"cavity QED" AND cat:quant-ph' placeholder="输入 arXiv API 查询表达式..." />
+        <input type="text" id="arxiv-query-input" value='cavity QED' placeholder="输入英文关键词，如 near-concentric cavity transverse modes" />
         <button class="btn btn-primary" id="arxiv-fetch-btn">立即实时检索</button>
       </div>
       <div id="arxiv-live-status" style="font-size:12.5px;color:var(--accent-cyan);margin-bottom:12px">
-        提示：点击上方任一腔 QED 专题预设即可发起实时联网抓取。
+        点上方任一预设开始检索。
       </div>
       <div class="arxiv-live-list" id="arxiv-live-results"></div>
     </div>
