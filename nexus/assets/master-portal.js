@@ -85,70 +85,119 @@
     document.getElementById('res-stat-badge').textContent = `馆藏 ${totalPapers} 篇 · 待精读 ${queueCount} 篇`;
   }
 
-  // Personal Ledger Card & Quick Expense / Reimbursement Tracker
+  // 记账卡片：直接读写「星轨账本」(nexus/ledger/) 的数据，不再另存一份随手记
+  const LEDGER_KEY = 'aether_ledger_cosmos_v1';
+  const LEDGER_CUR = '¥';
+  const REIMB_TAG = '待报销';
+
+  // 每次读写前都从 localStorage 重新读一遍，避免用旧数据覆盖记账本页面里刚记的账
+  function ledgerStore() {
+    const S = window.Aether && window.Aether.Store;
+    if (!S) return null;
+    S.state = S.loadState();
+    return S;
+  }
+
+  // 把旧版首页「随手记」里的条目搬进记账本（只做一次）
+  function migrateOldQuickExpenses(S) {
+    if (!Array.isArray(state.expenses) || state.expenses.length === 0) return;
+    state.expenses.slice().reverse().forEach((x) => {
+      const amt = Number(x.amount) || 0;
+      if (amt <= 0) return;
+      const guess = window.Aether.NLP.parseNaturalInput(`${x.item} ${amt}`);
+      S.addTransaction({
+        type: 'expense',
+        amount: amt,
+        category: guess.category,
+        account: guess.account,
+        mood: guess.mood,
+        date: normDate(x.date),
+        title: String(x.item || '随手记'),
+        tags: x.reimbursable ? [REIMB_TAG] : []
+      });
+    });
+    state.expenses = [];
+    saveState();
+  }
+
   function renderLedger() {
-    const l = state.ledger;
-    const goBtn = document.getElementById('ledger-open-link');
-    // 没有在这台设备上绑定过地址时，用默认的本机地址（ledger 的 start.bat 启动后就是它）
-    const defUrl = (window.NEXUS_MASTER_CONFIG && window.NEXUS_MASTER_CONFIG.ledger && window.NEXUS_MASTER_CONFIG.ledger.url) || '';
-    const ledgerUrl = l.url || defUrl;
-    goBtn.href = ledgerUrl || '#';
-    goBtn.textContent = '打开我的记账本 ↗';
-    const isLocal = /^https?:\/\/(127\.0\.0\.1|localhost)/.test(ledgerUrl);
-    document.getElementById('ledger-url-hint').textContent = isLocal
-      ? `${ledgerUrl}（本机地址：只在运行记账本的那台电脑上能打开；手机上点「绑定记账本」换成 ts.net 地址）`
-      : (ledgerUrl || '未绑定');
+    const listEl = document.getElementById('expense-list');
+    const hintEl = document.getElementById('ledger-url-hint');
+    const S = ledgerStore();
+    if (!S) {
+      hintEl.textContent = '记账本脚本没有加载出来，刷新页面再试。';
+      listEl.innerHTML = '';
+      return;
+    }
+    migrateOldQuickExpenses(S);
 
-    const cur = l.currency || '€';
-    const budget = Number(l.monthlyBudget) || 0;
-    // 只统计当月：date 为 YYYY-MM-DD（旧数据 MM-DD 视为今年）
+    const st = S.state;
+    const txs = st.transactions || [];
     const ym = isoToday().slice(0, 7);
-    const monthExpenses = state.expenses.filter((x) => normDate(x.date).startsWith(ym));
-    const totalSpent = monthExpenses.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
-    // 待报销跨月累计：垫付的钱没报下来之前一直算
-    const reimbTotal = state.expenses.filter((x) => x.reimbursable).reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+    const sum = (arr) => arr.reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
+    const isReimb = (t) => t.type === 'expense' && (t.tags || []).includes(REIMB_TAG);
+    const monthTx = txs.filter((t) => String(t.date).startsWith(ym));
+    const spent = sum(monthTx.filter((t) => t.type === 'expense'));
+    const income = sum(monthTx.filter((t) => t.type === 'income'));
+    const reimbTotal = sum(txs.filter(isReimb)); // 跨月累计：没报下来之前一直算
+    const budget = Number(st.settings && st.settings.monthlyBudget) || 0;
+    const money = (v) => `${LEDGER_CUR}${Number(v).toFixed(2)}`;
 
-    document.getElementById('ledger-month-label').textContent = `${Number(ym.slice(5))} 月随手记累计`;
-    document.getElementById('ledger-spent').textContent = `${cur}${totalSpent.toFixed(2)}`;
-    document.getElementById('ledger-budget').textContent = budget > 0 ? `/ 预算 ${cur}${budget}` : '';
-    document.getElementById('ledger-reimb').textContent = `待报销 ${cur}${reimbTotal.toFixed(2)}`;
-    const pct = budget > 0 ? Math.min(100, (totalSpent / budget) * 100) : 0;
+    document.getElementById('ledger-month-label').textContent = `${Number(ym.slice(5))} 月支出`;
+    document.getElementById('ledger-spent').textContent = money(spent);
+    document.getElementById('ledger-income').textContent = `收入 ${money(income)}`;
+    document.getElementById('ledger-reimb').textContent = `待报销 ${money(reimbTotal)}`;
+    document.getElementById('ledger-budget').textContent = budget > 0 ? `/ 月预算 ${LEDGER_CUR}${budget}` : '';
+    const pct = budget > 0 ? Math.min(100, (spent / budget) * 100) : 0;
     document.getElementById('ledger-bar-track').style.display = budget > 0 ? '' : 'none';
     document.getElementById('ledger-bar-fill').style.width = `${pct.toFixed(1)}%`;
-    document.getElementById('ledger-bar-fill').style.background = budget > 0 && totalSpent > budget ? 'var(--accent-rose)' : '';
+    document.getElementById('ledger-bar-fill').style.background = budget > 0 && spent > budget ? 'var(--accent-rose)' : '';
+    hintEl.textContent = `共 ${txs.length} 笔 · 数据只存在这台设备的这个浏览器里 · 预算、图表和明细在记账本里看`;
 
-    const listEl = document.getElementById('expense-list');
-    // 列表显示：当月全部 + 更早但仍待报销的条目
-    const shown = state.expenses.filter((x) => normDate(x.date).startsWith(ym) || x.reimbursable);
-    listEl.innerHTML = shown.map((ex) => `
+    const hasDemo = txs.some((t) => String(t.id).startsWith('tx_demo_'));
+    document.getElementById('ledger-demo-notice').style.display = hasDemo ? '' : 'none';
+
+    // 列表：本月最近 6 笔 + 更早但仍待报销的
+    const recent = monthTx.slice(0, 6);
+    const recentIds = new Set(recent.map((t) => t.id));
+    const shown = recent.concat(txs.filter((t) => isReimb(t) && !recentIds.has(t.id)));
+    const cats = window.Aether.NLP.CATEGORIES;
+    listEl.innerHTML = shown.map((t) => {
+      const cat = cats[t.category] || { icon: '✨', name: '' };
+      const isIn = t.type === 'income';
+      return `
       <div class="expense-row">
-        <div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
-          <strong>${escapeHtml(ex.item)}</strong>
-          ${ex.reimbursable ? `<button type="button" data-settle-exp="${escapeHtml(ex.id)}" title="点一下标记为已报销" style="cursor:pointer;background:none;font-size:10.5px;color:var(--accent-cyan);margin-left:5px;border:1px solid var(--border-accent);padding:1px 5px;border-radius:999px">待报销 ✓?</button>` : ''}
-          <span style="font-size:11px;color:var(--text-muted);margin-left:4px">${escapeHtml(normDate(ex.date).slice(5))}</span>
+        <div style="min-width:0">
+          <span title="${escapeHtml(cat.name || '')}">${cat.icon}</span>
+          <strong style="font-size:13px">${escapeHtml(t.title)}</strong>
+          ${isReimb(t) ? `<button type="button" data-settle-exp="${escapeHtml(t.id)}" title="点一下标记为已报销" style="cursor:pointer;background:none;font-size:10.5px;color:var(--accent-cyan);margin-left:5px;border:1px solid var(--border-accent);padding:1px 5px;border-radius:999px">待报销 ✓?</button>` : ''}
+          <span style="font-size:11px;color:var(--text-muted);margin-left:4px">${escapeHtml(String(t.date).slice(5))}</span>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
-          <span style="font-family:var(--font-mono);font-weight:700;color:var(--accent-amber)">${cur}${Number(ex.amount).toFixed(2)}</span>
-          <button class="btn" style="padding:2px 6px;font-size:11px" data-del-exp="${escapeHtml(ex.id)}" title="删除">✕</button>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-family:var(--font-mono);font-weight:700;color:${isIn ? 'var(--accent-emerald)' : 'var(--accent-amber)'}">${isIn ? '+' : ''}${money(t.amount)}</span>
+          <button class="btn" style="padding:2px 6px;font-size:11px" data-del-exp="${escapeHtml(t.id)}" title="删除这笔">✕</button>
         </div>
-      </div>
-    `).join('') || '<div style="font-size:12px;color:var(--text-muted);padding:6px">本月还没有随手记。在上面输入「项目 + 金额」回车即可。</div>';
+      </div>`;
+    }).join('') || '<div style="font-size:12px;color:var(--text-muted);padding:6px">本月还没有记账。在上面输入一句话回车即可，例如「午饭 8.5」。</div>';
 
     listEl.querySelectorAll('[data-settle-exp]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const item = state.expenses.find((e) => e.id === btn.dataset.settleExp);
-        if (item) item.reimbursable = false;
-        saveState();
+        const S2 = ledgerStore();
+        const tx = S2 && S2.state.transactions.find((t) => t.id === btn.dataset.settleExp);
+        if (tx) {
+          tx.tags = (tx.tags || []).filter((g) => g !== REIMB_TAG);
+          S2.emit({ type: 'update' });
+        }
         renderLedger();
         showToast('✓ 已标记为报销完成');
       });
     });
-
     listEl.querySelectorAll('[data-del-exp]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.expenses = state.expenses.filter((e) => e.id !== btn.dataset.delExp);
-        saveState();
+        const S2 = ledgerStore();
+        if (S2) S2.deleteTransaction(btn.dataset.delExp);
         renderLedger();
+        showToast('已删除这笔');
       });
     });
   }
@@ -414,7 +463,7 @@
       { name: '🕸 02 知识图谱 · 经纬·天枢', desc: '学术脉络星图（已部署的独立站点）', url: '../jingwei-tianshu/', tag: '科研板块' },
       { name: '🎓 03 我的个人学术主页 (Academic Profile)', desc: '研究方向图解、发表论文、报告与个人履历', url: './research/academic/index.html', tag: '科研板块' },
       { name: '🧪 04 实验工具页 · 多代码库工作舱 (Lab Codebase Studio)', desc: 'F-P 腔模式匹配设计、光谱拟合与本地上传 Python/Web 代码库直接运行', url: './research/lab-tools/index.html', tag: '科研板块' },
-      { name: '💰 我的记账本', desc: document.getElementById('ledger-open-link').href, url: document.getElementById('ledger-open-link').href, tag: '财务管理' },
+      { name: '💰 我的记账本 · 星轨账本', desc: '预算、图表、明细与月度小票', url: './ledger/', tag: '记账' },
       { name: '🤖 万象风向标 · AI 发展近况与每日早报', desc: '大模型进展、Coding Agent、Hacker News 全球实时科技榜', url: './daily-pulse/index.html', tag: '日常资讯' }
     ];
 
@@ -465,7 +514,8 @@
     'resonance_research_hub_v2',
     'cqed_workbench_scratchpad_v1',
     'nexus_academic_profile_v1',
-    'nexus_lab_repos_v1'
+    'nexus_lab_repos_v1',
+    'aether_ledger_cosmos_v1'
   ];
 
   function exportBackup() {
@@ -483,7 +533,7 @@
     a.click();
     a.remove();
     try { localStorage.setItem('nexus_last_backup_at', isoToday()); } catch (e) {}
-    showToast('✓ 已下载备份文件（含记账、待办、链接、文献标记与便签）');
+    showToast('✓ 已下载备份文件（含记账本、待办、链接、文献标记与便签）');
   }
 
   function importBackup(file) {
@@ -534,56 +584,44 @@
       runOmni(document.getElementById('omni-input').value);
     });
 
-    // Quick Expense Submit & CSV Export & Ledger URL Edit
+    // 一句话记账：用记账本自己的解析器，直接写进记账本
     document.getElementById('quick-expense-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const item = document.getElementById('exp-item').value.trim();
-      const amt = parseFloat(document.getElementById('exp-amount').value);
-      const reimb = document.getElementById('exp-reimb').checked;
-      if (!item || isNaN(amt)) return;
-      state.expenses.unshift({
-        id: 'ex-' + Date.now(),
-        item,
-        amount: amt,
-        reimbursable: reimb,
-        date: isoToday()
+      const S = ledgerStore();
+      if (!S) { showToast('记账本没有加载出来，刷新页面再试'); return; }
+      const raw = document.getElementById('exp-item').value.trim();
+      const parsed = window.Aether.NLP.parseNaturalInput(raw);
+      if (!parsed.valid) { showToast('没认出金额：在后面加上数字，例如「午饭 8.5」'); return; }
+      const tags = (parsed.tags || []).slice();
+      if (document.getElementById('exp-reimb').checked && !tags.includes(REIMB_TAG)) tags.push(REIMB_TAG);
+      S.addTransaction({
+        type: parsed.type,
+        amount: parsed.amount,
+        category: parsed.category,
+        account: parsed.account,
+        mood: parsed.mood,
+        date: parsed.date,
+        title: parsed.title,
+        tags
       });
-      saveState();
-      e.target.reset();
+      const cat = window.Aether.NLP.CATEGORIES[parsed.category] || { name: '' };
+      document.getElementById('exp-item').value = '';
+      document.getElementById('exp-reimb').checked = false;
       renderLedger();
-      showToast('✓ 已记一笔');
+      showToast(`✓ 已记入记账本：${parsed.type === 'income' ? '收入' : '支出'} · ${cat.name} · ${LEDGER_CUR}${parsed.amount.toFixed(2)}`);
     });
 
-    document.getElementById('export-ledger-csv').addEventListener('click', () => {
-      const rows = ['日期,项目,金额,是否待报销'].concat(
-        state.expenses.map((x) => `${normDate(x.date)},"${String(x.item).replace(/"/g, '""')}",${x.amount},${x.reimbursable ? '是' : '否'}`)
-      );
-      const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'nexus-quick-ledger.csv';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      showToast('✓ 已导出记账 CSV 表格');
-    });
-
-    document.getElementById('edit-ledger-btn').addEventListener('click', () => {
-      document.getElementById('ledger-url-input').value = state.ledger.url || '';
-      document.getElementById('ledger-budget-input').value = state.ledger.monthlyBudget || 0;
-      document.getElementById('ledger-currency-input').value = state.ledger.currency || '€';
-      openModal('ledger-modal');
-    });
-
-    document.getElementById('ledger-config-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      state.ledger.url = document.getElementById('ledger-url-input').value.trim();
-      state.ledger.monthlyBudget = Math.max(0, Number(document.getElementById('ledger-budget-input').value) || 0);
-      state.ledger.currency = document.getElementById('ledger-currency-input').value || '€';
-      saveState();
+    document.getElementById('ledger-clear-demo-btn').addEventListener('click', () => {
+      if (!window.confirm('清空记账本里的全部演示数据，变成空白账本？')) return;
+      const S = ledgerStore();
+      if (S) S.clearToEmpty();
       renderLedger();
-      closeModals();
-      showToast('✓ 已保存记账本设置');
+      showToast('✓ 已清空，可以开始记真实的账了');
+    });
+
+    // 记账本页面（另一个标签页）里记了账，这里的卡片跟着刷新
+    window.addEventListener('storage', (e) => {
+      if (e.key === LEDGER_KEY) renderLedger();
     });
 
     // Add Todo

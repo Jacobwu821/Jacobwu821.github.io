@@ -166,40 +166,35 @@
         </div>
       </div>
 
-      <!-- Gateway 2: Personal Ledger & Reimbursement Quick-Pad -->
+      <!-- Gateway 2: 记账本（星轨账本 nexus/ledger/ 的入口 + 一句话记账，直接写进同一份账本数据） -->
       <div class="gateway-card ledger-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <span class="kicker-pill" style="color:var(--accent-amber);border-color:color-mix(in srgb,var(--accent-amber) 40%,transparent);background:color-mix(in srgb,var(--accent-amber) 14%,transparent)">💰 我的记账本</span>
-          <div style="display:flex;gap:6px">
-            <button class="btn" id="edit-ledger-btn" type="button" style="padding:4px 9px;font-size:11.5px">✎ 绑定记账本</button>
-            <button class="btn" id="export-ledger-csv" type="button" style="padding:4px 9px;font-size:11.5px">导出 CSV</button>
-          </div>
+          <span class="kicker-pill" style="color:var(--accent-amber);border-color:color-mix(in srgb,var(--accent-amber) 40%,transparent);background:color-mix(in srgb,var(--accent-amber) 14%,transparent)">💰 我的记账本 · 星轨账本</span>
+          <a id="ledger-open-link" href="./ledger/" class="btn btn-amber" style="padding:7px 13px">打开记账本 →</a>
         </div>
 
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-          <div>
-            <div style="font-size:12px;color:var(--text-muted)"><span id="ledger-month-label">本月随手记累计</span> <span id="ledger-budget" style="font-family:var(--font-mono)"></span></div>
-            <div style="display:flex;align-items:baseline;gap:10px">
-              <strong style="font-family:var(--font-mono);font-size:24px;color:var(--accent-amber)" id="ledger-spent">€0.00</strong>
-              <span style="font-family:var(--font-mono);font-size:12px;color:var(--accent-cyan)" id="ledger-reimb">待报销 €0.00</span>
-            </div>
+        <div>
+          <div style="font-size:12px;color:var(--text-muted)"><span id="ledger-month-label">本月支出</span> <span id="ledger-budget" style="font-family:var(--font-mono)"></span></div>
+          <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+            <strong style="font-family:var(--font-mono);font-size:24px;color:var(--accent-amber)" id="ledger-spent">¥0.00</strong>
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--accent-emerald)" id="ledger-income">收入 ¥0.00</span>
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--accent-cyan)" id="ledger-reimb">待报销 ¥0.00</span>
           </div>
-          <a id="ledger-open-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-amber" style="padding:9px 15px">
-            打开我的记账本 ↗
-          </a>
         </div>
 
         <div>
           <div class="budget-bar-track" id="ledger-bar-track"><div class="budget-bar-fill" id="ledger-bar-fill" style="width:0%"></div></div>
-          <div style="font-size:11px;color:var(--text-muted);margin-top:4px;line-height:1.5;overflow-wrap:anywhere">
-            记账本地址：<span id="ledger-url-hint"></span>
-          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:4px;line-height:1.5" id="ledger-url-hint"></div>
         </div>
 
-        <form class="quick-expense-form" id="quick-expense-form">
-          <input class="mini-input" type="text" id="exp-item" placeholder="临时记一笔（如：午饭 / 光纤跳线）" required />
-          <input class="mini-input" type="number" step="0.01" id="exp-amount" placeholder="金额" required />
-          <label style="font-size:11.5px;display:flex;align-items:center;gap:4px;white-space:nowrap;cursor:pointer;color:var(--text-secondary)" title="替实验室垫付、之后要报销的，勾上">
+        <div id="ledger-demo-notice" style="display:none;font-size:12px;line-height:1.5;padding:8px 10px;border:1px dashed var(--accent-amber);border-radius:10px;color:var(--text-secondary)">
+          记账本里现在是演示数据（虚构的收支）。开始真实记账前先清空：
+          <button class="btn" id="ledger-clear-demo-btn" type="button" style="padding:2px 8px;font-size:11.5px;margin-left:4px">清空演示数据</button>
+        </div>
+
+        <form id="quick-expense-form" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <input class="mini-input" type="text" id="exp-item" style="flex:1;min-width:180px" autocomplete="off" placeholder="一句话记一笔：午饭 8.5 ／ 工资 +2500 ／ 昨天 超市 23.4 #囤货" required />
+          <label style="font-size:11.5px;display:flex;align-items:center;gap:4px;white-space:nowrap;cursor:pointer;color:var(--text-secondary)" title="替实验室垫付、之后要报销的，勾上；会给这笔账加上「待报销」标签">
             <input type="checkbox" id="exp-reimb" /> 待报销
           </label>
           <button class="btn btn-primary" type="submit" style="padding:7px 11px">记账</button>
@@ -242,37 +237,6 @@
   <!-- Modal Backdrop -->
   <div class="modal-backdrop" id="modal-backdrop"></div>
 
-  <!-- Modal 1: Bind Personal Ledger URL -->
-  <section class="modal-dialog" id="ledger-modal" role="dialog" aria-modal="true">
-    <div class="modal-header">
-      <h3 style="margin:0;font-family:var(--font-serif)">💰 记账本设置</h3>
-      <button class="btn" type="button" data-close-modal>✕</button>
-    </div>
-    <div class="modal-body">
-      <form id="ledger-config-form" style="display:flex;flex-direction:column;gap:12px">
-        <div>
-          <label style="font-size:12px;font-weight:600;display:block;margin-bottom:5px">记账本网页地址（只保存在这台设备的浏览器里，不会上传）。留空 = 用默认的本机地址 http://127.0.0.1:8765；手机或其他电脑上填 phone_access.bat 给出的 https://…ts.net 地址</label>
-          <input class="omni-input" style="width:100%;padding:9px 12px" type="text" id="ledger-url-input" placeholder="https://… 或局域网 / 内网地址" />
-        </div>
-        <div>
-          <label style="font-size:12px;font-weight:600;display:block;margin-bottom:5px">每月预算（填 0 表示不设）</label>
-          <input class="omni-input" style="width:100%;padding:9px 12px" type="number" min="0" id="ledger-budget-input" />
-        </div>
-        <div>
-          <label style="font-size:12px;font-weight:600;display:block;margin-bottom:5px">货币符号</label>
-          <select class="omni-input" style="width:100%;padding:9px 12px" id="ledger-currency-input">
-            <option value="€">€ 欧元</option>
-            <option value="¥">¥ 人民币</option>
-            <option value="$">$ 美元</option>
-          </select>
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px">
-          <button class="btn" type="button" data-close-modal>取消</button>
-          <button class="btn btn-primary" type="submit">✓ 保存</button>
-        </div>
-      </form>
-    </div>
-  </section>
 
   <!-- Modal 2: Add / Edit Daily Web Link -->
   <section class="modal-dialog" id="daily-site-modal" role="dialog" aria-modal="true">
@@ -327,6 +291,9 @@
   <script src="./research/literature/assets/papers-data.js"></script>
   <script src="./daily-pulse/assets/daily-data.js"></script>
   <script src="./assets/portal-data.js"></script>
+  <!-- 记账本的解析器和数据层：首页的记账卡片用它们直接读写账本 -->
+  <script src="./ledger/js/nlp.js"></script>
+  <script src="./ledger/js/store.js"></script>
   <script src="./assets/master-portal.js"></script>
 </body>
 </html>

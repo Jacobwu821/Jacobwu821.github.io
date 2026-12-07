@@ -7,13 +7,11 @@
  */
 (function () {
   window.NEXUS_MASTER_CONFIG = {
+    // 记账本 = 同一站点下的「星轨账本」（nexus/ledger/）。
+    // 它的数据存在浏览器 localStorage 的 aether_ledger_cosmos_v1 里，首页的记账卡片直接读写这份数据。
     ledger: {
-      name: '我的记账本',
-      // 自建记账本（Windows 上的 ledger 文件夹，start.bat 启动）在电脑本机的地址。
-      // 手机 / 其他电脑要用 phone_access.bat 给出的 https://…ts.net 地址：在首页点「✎ 绑定记账本」填，只存在那台设备的浏览器里。
-      url: 'http://127.0.0.1:8765',
-      monthlyBudget: 0,   // 0 = 不设预算，不显示进度条
-      currency: '€'
+      name: '星轨账本',
+      url: './ledger/'
     },
     dailySites: [
       {

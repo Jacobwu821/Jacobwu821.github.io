@@ -9,6 +9,7 @@
 | 路径 | 内容 |
 |---|---|
 | `nexus/` | 首页：搜索、待办、倒数日、常用链接、随手记、科研入口、实时 AI / 科技头条 |
+| `nexus/ledger/` | 星轨账本：记账、预算、图表、月度小票 |
 | `nexus/daily-pulse/` | AI 与科技资讯：右栏实时（Hacker News），左栏静态专题 |
 | `nexus/research/` | 科研入口：论文、图谱链接、学术主页、小工具、公式便签 |
 | `nexus/research/literature/` | 论文引用过的 6 篇文献 + 最新预印本检索入库（数据源 OpenAlex）；每条有 `addedAt` 加入时间 |
@@ -37,5 +38,5 @@
 
 - 根目录的 `sw.js`（器材库的 service worker）已把 `nexus/` 排除在缓存之外；以后再加新的子站目录，也要在 `sw.js` 里加一行排除。
 - 文献库条目的题录取自论文的 ref.bib；往 `papers-data.js` 里新增条目时必须写 `addedAt: 'YYYY-MM-DD'`（网页里添加的会自动填）。
-- 记账本是另一个独立程序（Windows 上的 `ledger` 文件夹，`start.bat` 启动，地址 `http://127.0.0.1:8765`），不在这个仓库里；首页只放它的入口。
+- 记账本是 `nexus/ledger/`（星轨账本，纯前端）。数据在浏览器 localStorage 的 `aether_ledger_cosmos_v1` 里；首页的「一句话记账」加载 `ledger/js/nlp.js` 和 `ledger/js/store.js`，直接读写同一份数据。
 - 小工具页只做估算，正式结果用自己的代码。

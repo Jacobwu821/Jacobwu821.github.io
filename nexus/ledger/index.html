@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="aurora">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>星轨账本 · AETHER LEDGER — 引力星核全息财务天文台</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== TOP OBSERVATORY BAR ==================== -->
+    <header class="top-nav">
+      <div class="brand-cluster">
+        <div class="brand-orb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3.5"></circle>
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(28 12 12)"></ellipse>
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-32 12 12)"></ellipse>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <h1>
+            星轨账本 · AETHER
+            <span class="brand-badge" id="brandShieldBadge">护盾 74%</span>
+          </h1>
+          <div class="brand-sub">引力星核 3D 财务天文台 · 每一笔收支都是一颗环绕你的星辰</div>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="视图模式">
+        <button class="mode-tab active" data-view="observatory" role="tab">🪐 星轨总览</button>
+        <button class="mode-tab" data-view="analytics" role="tab">🌊 能量流向与光谱</button>
+        <button class="mode-tab" data-view="timemachine" role="tab">⏳ 平行宇宙推演</button>
+        <button class="mode-tab" data-view="ledger" role="tab">📜 全息账单舱</button>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="theme-pills" role="group" aria-label="视觉宇宙切换">
+          <button class="theme-btn active" data-theme="aurora" title="深空极光">🌌 极光</button>
+          <button class="theme-btn" data-theme="solaris" title="赛博鎏金">🌇 鎏金</button>
+          <button class="theme-btn" data-theme="cryo" title="极昼琉璃">❄️ 琉璃</button>
+        </div>
+        <a class="util-btn" href="../" style="text-decoration:none" title="回到个人工作台首页">🏠 枢机首页</a>
+        <button class="util-btn receipt-trigger" id="btnPrintReceipt">🧾 打印月度小票</button>
+        <button class="util-btn" id="btnToggleSound">🔊 星音开启</button>
+        <button class="util-btn" id="btnOpenDataModal">⚙️ 数据与预算</button>
+      </div>
+    </header>
+
+    <!-- ==================== QUANTUM NATURAL LANGUAGE ENTRY CONSOLE ==================== -->
+    <section class="quantum-console" aria-label="量子自然语言记账台">
+      <div class="quantum-row">
+        <div class="quantum-icon-pulse" id="quantumOrbIcon" title="智能语义引擎已就绪">✨</div>
+        <div class="quantum-input-wrap">
+          <input
+            type="text"
+            id="nlpInput"
+            class="quantum-input"
+            autocomplete="off"
+            placeholder="自然语言极速记账：输入如「今天和朋友吃海底捞 328 #聚餐 招行卡」或「副业设计费 +3600」回车发射入轨..."
+          />
+        </div>
+        <span class="quantum-kbd-hint mono">Ctrl + K</span>
+        <button class="btn-manual-pad" id="btnToggleKeypad" type="button">🎛️ 全息拨盘</button>
+        <button class="btn-launch-star" id="btnLaunchTx" type="button">🚀 发射入轨</button>
+      </div>
+
+      <div class="quantum-subbar">
+        <div class="nlp-preview-pills" id="nlpPreviewPills">
+          <!-- Dynamically populated NLP semantic tokens -->
+        </div>
+        <div class="quick-chips">
+          <span class="quick-chip-label">⚡ 一键发射体验：</span>
+          <button class="quick-chip" data-sample="瑞幸生椰拿铁 16.5 支付宝 #续命">☕ 瑞幸拿铁 16.5</button>
+          <button class="quick-chip" data-sample="周末海底捞夜宵聚餐 358 信用卡 #聚餐">🍲 海底捞 358</button>
+          <button class="quick-chip" data-sample="深夜直播间手办盲盒 189 #冲动">🔥 盲盒剁手 189</button>
+          <button class="quick-chip" data-sample="独立项目里程碑奖金 +5200 招行卡">💎 项目奖金 +5200</button>
+        </div>
+      </div>
+
+      <!-- Expandable Holographic Manual Keypad & Category Matrix -->
+      <div class="manual-drawer" id="manualDrawer">
+        <div class="drawer-left">
+          <div class="type-switch-row">
+            <button type="button" class="seg-btn active-expense" id="segExpense">📉 记录支出</button>
+            <button type="button" class="seg-btn" id="segIncome">📈 记录收入</button>
+            <span class="panel-sub" style="margin-left:auto">支持算式连加（如 35+18.5）</span>
+          </div>
+
+          <div class="cat-grid-picker" id="manualCatGrid"></div>
+
+          <div class="drawer-meta-inputs">
+            <input type="text" id="manualTitleInput" class="cyber-field" placeholder="备注说明（如：周末超市采购）" />
+            <select id="manualAccountSelect" class="cyber-field"></select>
+            <select id="manualMoodSelect" class="cyber-field"></select>
+            <input type="date" id="manualDateInput" class="cyber-field mono" />
+          </div>
+        </div>
+
+        <div class="holo-keypad">
+          <div class="keypad-screen">
+            <span class="keypad-expr mono" id="keypadExpr">0</span>
+            <span class="keypad-val mono" id="keypadVal">¥0.00</span>
+          </div>
+          <div class="keypad-grid" id="keypadGrid">
+            <button type="button" class="key-btn mono" data-key="7">7</button>
+            <button type="button" class="key-btn mono" data-key="8">8</button>
+            <button type="button" class="key-btn mono" data-key="9">9</button>
+            <button type="button" class="key-btn mono" data-key="BACK">⌫</button>
+            <button type="button" class="key-btn mono" data-key="4">4</button>
+            <button type="button" class="key-btn mono" data-key="5">5</button>
+            <button type="button" class="key-btn mono" data-key="6">6</button>
+            <button type="button" class="key-btn mono" data-key="+">+</button>
+            <button type="button" class="key-btn mono" data-key="1">1</button>
+            <button type="button" class="key-btn mono" data-key="2">2</button>
+            <button type="button" class="key-btn mono" data-key="3">3</button>
+            <button type="button" class="key-btn mono" data-key="-">−</button>
+            <button type="button" class="key-btn mono" data-key="C">C</button>
+            <button type="button" class="key-btn mono" data-key="0">0</button>
+            <button type="button" class="key-btn mono" data-key=".">.</button>
+            <button type="button" class="key-btn key-submit" data-key="OK">入轨 🚀</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1: STAR-ORBIT OBSERVATORY ==================== -->
+    <main class="view-section active" id="view-observatory">
+      <!-- KPI Telemetry Strip -->
+      <div class="kpi-strip" id="kpiStrip"></div>
+
+      <!-- 3D Cosmos + Live Stream & Budget Shields -->
+      <div class="observatory-grid">
+        <div class="glass-panel cosmos-panel">
+          <div class="cosmos-hud-top">
+            <div class="cosmos-title-block">
+              <div class="panel-title">🪐 引力星核 · 3D 实时星轨观测舱</div>
+              <div class="panel-sub">内环金绿光点为收入聚能，外环星体为各分类支出（拖拽旋转视角 · 悬停锁定账单）</div>
+            </div>
+            <div class="cosmos-controls">
+              <button class="hud-icon-btn" id="btnZoomIn" title="拉近星轨">＋</button>
+              <button class="hud-icon-btn" id="btnZoomOut" title="拉远星轨">－</button>
+              <button class="hud-icon-btn" id="btnResetCam" title="复位三维视角">⟲</button>
+            </div>
+          </div>
+
+          <div class="cosmos-canvas-stage">
+            <canvas id="cosmosCanvas"></canvas>
+            <div class="cosmos-tooltip" id="cosmosTooltip"></div>
+          </div>
+
+          <div class="cosmos-hud-bottom">
+            <div class="cosmos-legend-pills" id="cosmosCategoryPills"></div>
+            <div class="cosmos-hint">🖱️ 按住拖拽可 360° 倾转星系 · 点击星体定位明细</div>
+          </div>
+        </div>
+
+        <div class="observatory-side">
+          <div class="glass-panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">⚡ 实时星轨跃迁流</div>
+                <div class="panel-sub">悬停列表项可发射激光束锁定左侧对应星辰</div>
+              </div>
+              <button class="util-btn" id="btnJumpAllLedger">全部账单 →</button>
+            </div>
+            <div class="recent-tx-list" id="recentTxList"></div>
+          </div>
+
+          <div class="glass-panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">🛡️ 分区预算能量护盾</div>
+                <div class="panel-sub">近30日各星系额度损耗监控</div>
+              </div>
+              <button class="util-btn" id="btnQuickEditBudget">调整总预算</button>
+            </div>
+            <div class="shield-list" id="shieldList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Holographic Prism Account Vaults -->
+      <div class="glass-panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">💳 全息棱镜金库舱 (3D 光感账户矩阵)</div>
+            <div class="panel-sub">移动鼠标感受金属全息折射 · 点击任意金库卡可筛选该账户流水</div>
+          </div>
+        </div>
+        <div class="vaults-grid" id="vaultsGrid"></div>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 2: ENERGY RIVER & EMOTIONAL SPECTRUM ==================== -->
+    <section class="view-section" id="view-analytics">
+      <div class="glass-panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">🌊 财富能量桑基流向图 (Cashflow Photon River)</div>
+            <div class="panel-sub">光子流速与带宽实时映射你的收入来源、净结余沉淀与各大消费去向（悬停光带查看精确占比）</div>
+          </div>
+        </div>
+        <div class="sankey-stage">
+          <canvas id="sankeyCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="analytics-split">
+        <div class="glass-panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">📈 30日时光脉搏波形 & 消费星耀热力格</div>
+              <div class="panel-sub">绿点代表收入入账日 · 下方矩阵展示近 28 天每日消费热力强度</div>
+            </div>
+          </div>
+          <div class="wave-stage">
+            <canvas id="chronoWaveCanvas"></canvas>
+          </div>
+          <div class="heatmap-grid" id="heatmapGrid"></div>
+        </div>
+
+        <div class="glass-panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">🧠 消费情绪光谱 & 后悔药诊断雷达</div>
+              <div class="panel-sub">洞察每一分钱背后的心理驱动力：快乐复利 vs 多巴胺冲动</div>
+            </div>
+          </div>
+          <div id="moodSpectrumBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: PARALLEL UNIVERSE TIME MACHINE ==================== -->
+    <section class="view-section" id="view-timemachine">
+      <div class="timemachine-grid">
+        <div class="glass-panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">🎛️ 平行宇宙世界线推演台</div>
+              <div class="panel-sub">基于你当前的真实净资产与消费习惯，推演微调习惯后的 10 年财富分叉</div>
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <div class="sim-control">
+              <div class="sim-label-row">
+                <span>✂️ 削减「冲动剁手 / 非刚需」比例</span>
+                <span class="sim-val" id="simCutVal">40%</span>
+              </div>
+              <input type="range" id="simCutImpulse" min="0" max="80" step="5" value="40" />
+            </div>
+
+            <div class="sim-control">
+              <div class="sim-label-row">
+                <span>💰 每月额外主动定投储蓄</span>
+                <span class="sim-val" id="simExtraVal">¥1,500</span>
+              </div>
+              <input type="range" id="simExtraSave" min="0" max="10000" step="250" value="1500" />
+            </div>
+
+            <div class="sim-control">
+              <div class="sim-label-row">
+                <span>📈 觉醒世界线预期年化复利</span>
+                <span class="sim-val" id="simYieldVal">7.0%</span>
+              </div>
+              <input type="range" id="simYield" min="2" max="15" step="0.5" value="7" />
+            </div>
+
+            <div class="sim-delta-banner" id="simDeltaBanner"></div>
+          </div>
+        </div>
+
+        <div class="glass-panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">⏳ 十年双世界线资产分叉曲线</div>
+              <div class="panel-sub">虚线：维持惯性世界线 · 极光绿实线：觉醒复利世界线（移动鼠标检视任意年份）</div>
+            </div>
+          </div>
+          <div class="tm-canvas-stage">
+            <canvas id="timeMachineCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">🌠 星际心愿储蓄舱 (Wish Capsules)</div>
+            <div class="panel-sub">把抽象的攒钱变成可视化的充能进度，随时为你的梦想注入引力燃料</div>
+          </div>
+          <button class="util-btn" id="btnOpenNewGoalModal">＋ 新建心愿舱</button>
+        </div>
+        <div class="goals-grid" id="goalsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: FULL HOLOGRAPHIC LEDGER ==================== -->
+    <section class="view-section" id="view-ledger">
+      <div class="glass-panel">
+        <div class="ledger-toolbar">
+          <div class="filter-group">
+            <input type="text" id="filterSearch" class="cyber-field" style="max-width:220px" placeholder="🔍 搜索标题、标签..." />
+            <select id="filterType" class="cyber-field" style="max-width:125px">
+              <option value="all">全部收支</option>
+              <option value="expense">仅看支出</option>
+              <option value="income">仅看收入</option>
+            </select>
+            <select id="filterCategory" class="cyber-field" style="max-width:140px">
+              <option value="all">全部分类</option>
+            </select>
+            <select id="filterAccount" class="cyber-field" style="max-width:155px">
+              <option value="all">全部金库账户</option>
+            </select>
+            <select id="filterMood" class="cyber-field" style="max-width:140px">
+              <option value="all">全部消费情绪</option>
+            </select>
+          </div>
+
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="panel-sub mono" id="ledgerSummaryText"></span>
+            <button class="util-btn" id="btnExportCSV">📥 导出 CSV</button>
+            <button class="util-btn" id="btnExportJSON">📦 备份 JSON</button>
+          </div>
+        </div>
+
+        <div class="ledger-table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>日期时间</th>
+                <th>分类星系</th>
+                <th>账单明细与标签</th>
+                <th>所属金库</th>
+                <th>消费情绪</th>
+                <th style="text-align:right">能量变动</th>
+                <th style="text-align:center">操作</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== MODAL 1: CYBER THERMAL RECEIPT ==================== -->
+  <div class="modal-backdrop" id="receiptModal">
+    <div class="modal-box">
+      <div class="panel-head">
+        <div class="panel-title">🧾 星轨热敏月度账单小票</div>
+        <button class="hud-icon-btn" id="btnCloseReceiptModal">✕</button>
+      </div>
+      <div class="printer-slot"></div>
+      <div id="receiptSlotContainer"></div>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button class="btn-launch-star" style="flex:1;justify-content:center" id="btnDownloadReceiptPNG">
+          📸 保存高清小票海报 (.PNG)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: DATA & BUDGET SETTINGS ==================== -->
+  <div class="modal-backdrop" id="dataModal">
+    <div class="modal-box">
+      <div class="panel-head">
+        <div class="panel-title">⚙️ 星核预算与数据控制台</div>
+        <button class="hud-icon-btn" id="btnCloseDataModal">✕</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="sim-control">
+          <div class="sim-label-row">
+            <span>🛡️ 月度总预算护盾上限 (元)</span>
+          </div>
+          <div style="display:flex;gap:8px">
+            <input type="number" id="inputMonthlyBudget" class="cyber-field mono" min="500" step="500" />
+            <button class="btn-launch-star" id="btnSaveBudget">保存预算</button>
+          </div>
+        </div>
+
+        <div class="sim-control">
+          <div class="sim-label-row"><span>📂 数据备份导入 (.JSON)</span></div>
+          <input type="file" id="fileImportJSON" accept=".json" class="cyber-field" />
+        </div>
+
+        <div class="sim-control">
+          <div class="sim-label-row"><span>🌌 账本宇宙状态切换</span></div>
+          <p class="panel-sub" style="margin-bottom:10px">
+            当前所有账单自动保存在浏览器本地存储中。你可以随时清空演示数据开始真实记账，或一键恢复演示星系。
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="util-btn" id="btnClearEmpty" style="color:var(--rose);border-color:rgba(244,63,94,0.35)">
+              🧹 开启纯净空白账本
+            </button>
+            <button class="util-btn" id="btnResetDemo">
+              ✨ 恢复预设演示星系
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: NEW WISH CAPSULE ==================== -->
+  <div class="modal-backdrop" id="goalModal">
+    <div class="modal-box">
+      <div class="panel-head">
+        <div class="panel-title">🌠 创建新星际心愿舱</div>
+        <button class="hud-icon-btn" id="btnCloseGoalModal">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <input type="text" id="goalTitleInput" class="cyber-field" placeholder="心愿名称（如：北海道粉雪之旅 / 新镜头）" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <input type="text" id="goalIconInput" class="cyber-field" placeholder="图标 Emoji（如 🏂）" value="🌠" />
+          <input type="month" id="goalDeadlineInput" class="cyber-field mono" value="2027-06" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <input type="number" id="goalTargetInput" class="cyber-field mono" placeholder="目标金额 (¥)" value="10000" />
+          <input type="number" id="goalSavedInput" class="cyber-field mono" placeholder="已攒金额 (¥)" value="1000" />
+        </div>
+        <button class="btn-launch-star" style="justify-content:center;margin-top:6px" id="btnCreateGoal">
+          🚀 点亮心愿舱
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <!-- Modular Offline-Ready Scripts (Zero CORS issues on both file:// and http://) -->
+  <script src="./js/sound.js"></script>
+  <script src="./js/nlp.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/cosmos.js"></script>
+  <script src="./js/charts.js"></script>
+  <script src="./js/receipt.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
