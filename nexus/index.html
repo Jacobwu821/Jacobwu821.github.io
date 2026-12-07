@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="observatory">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>枢机 · 个人工作台</title>
+  <meta name="description" content="个人起始页：待办、倒数日、随手记、常用网页与科研入口" />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/master-portal.css" />
+</head>
+<body>
+  <!-- Sticky Master Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="2" stroke="var(--accent-cyan)" stroke-width="1.8"/>
+            <rect x="13.5" y="3.5" width="7" height="7" rx="2" stroke="var(--accent-amber)" stroke-width="1.8"/>
+            <rect x="3.5" y="13.5" width="7" height="7" rx="2" stroke="var(--accent-emerald)" stroke-width="1.8"/>
+            <circle cx="17" cy="17" r="3.5" stroke="var(--accent-primary)" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <div>
+          <strong style="font-family:var(--font-serif);font-size:18px;display:block;line-height:1.18">枢机 · Nexus OS</strong>
+          <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted)">PERSONAL WORKBENCH</span>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="world-clocks" id="world-clocks">本地 --:-- · 北京 --:--</span>
+        <button class="btn btn-amber" id="pomo-btn" type="button">🍅 专注 25:00</button>
+        <button class="btn" id="open-cmdk-btn" type="button">⌕ 速查 <kbd style="font-family:var(--font-mono);font-size:10.5px;opacity:0.7">Ctrl K</kbd></button>
+        <button class="btn" id="backup-btn" type="button" title="把本机浏览器里的全部数据下载成一个 JSON 文件">⬇ 备份</button>
+        <label class="btn" style="cursor:pointer" title="导入备份文件，覆盖本机数据（换电脑/手机时用）">⬆ 恢复
+          <input type="file" id="restore-input" accept=".json,application/json" style="display:none" />
+        </label>
+        <div class="theme-switcher">
+          <button class="theme-btn active" data-theme-val="observatory">暗夜</button>
+          <button class="theme-btn" data-theme-val="ivory">晨报</button>
+          <button class="theme-btn" data-theme-val="celadon">青瓷</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="portal-shell">
+    <!-- Hero Omni-Launcher -->
+    <section class="hero-bar" aria-label="全域指令与搜索">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+        <div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--accent-cyan);letter-spacing:0.08em" id="today-line">PERSONAL WORKBENCH</div>
+          <h1 style="font-family:var(--font-serif);font-size:clamp(23px,2.8vw,31px);margin:4px 0" id="master-greeting">早安 · 开启今日生活、资讯与科研节奏</h1>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a href="./daily-pulse/index.html" class="btn">🤖 AI 与科技资讯 →</a>
+          <a href="./research/index.html" class="btn btn-primary">⚛ 科研工作台 →</a>
+        </div>
+      </div>
+
+      <div class="engine-row">
+        <button class="engine-pill active" data-eng="nexus" type="button">⚡ 站内（页面 + 链接 + 文献）</button>
+        <button class="engine-pill" data-eng="web" type="button">🌐 Google 网页</button>
+        <button class="engine-pill" data-eng="github" type="button">🐙 GitHub 仓库</button>
+        <button class="engine-pill" data-eng="arxiv" type="button">📄 arXiv（输编号直达）</button>
+      </div>
+
+      <form class="omni-form" id="omni-form">
+        <input type="search" id="omni-input" class="omni-input" placeholder="搜站内页面、常用链接、文献，或直接输入 arXiv 编号…" />
+        <button class="btn btn-primary" type="submit" style="padding:0 22px;font-size:14px">搜索 ↵</button>
+      </form>
+    </section>
+
+    <!-- Row 3: Daily Productivity Widgets & Custom Everyday Web Apps -->
+    <section class="life-bento" aria-label="日常待办、倒数日与自定义网页">
+      <!-- Widget 1: Daily Todo Checklist -->
+      <div class="bento-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="font-family:var(--font-serif);font-size:18px;margin:0">✅ 今日待办</h3>
+          <div style="display:flex;align-items:center;gap:8px">
+            <button class="btn" id="clear-done-btn" type="button" style="padding:2px 8px;font-size:11px;display:none">清除已完成</button>
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--accent-emerald)" id="todo-progress">0/0</span>
+          </div>
+        </div>
+        <form id="add-todo-form" style="display:flex;gap:6px">
+          <input class="mini-input" type="text" id="new-todo-input" placeholder="写一件事，回车添加…" />
+          <button class="btn" type="submit">＋</button>
+        </form>
+        <div style="display:flex;flex-direction:column;gap:6px" id="todo-list"></div>
+      </div>
+
+      <!-- Widget 2: Milestone Countdowns -->
+      <div class="bento-panel">
+        <h3 style="font-family:var(--font-serif);font-size:18px;margin:0">⏳ 倒数日</h3>
+        <form id="add-cd-form" style="display:grid;grid-template-columns:1fr auto auto;gap:6px">
+          <input class="mini-input" type="text" id="cd-title-input" placeholder="事件名称..." required />
+          <input class="mini-input" type="date" id="cd-date-input" required style="width:122px" />
+          <button class="btn" type="submit">＋</button>
+        </form>
+        <div style="display:flex;flex-direction:column;gap:8px" id="countdown-list"></div>
+      </div>
+
+      <!-- Widget 3: Everyday Web Links & Custom Sites -->
+      <div class="bento-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="font-family:var(--font-serif);font-size:18px;margin:0">🧭 我的网页与常用链接</h3>
+          <button class="btn" id="inline-add-daily-btn" type="button" style="padding:4px 10px;font-size:12px">＋ 添加</button>
+        </div>
+        <div class="daily-sites-grid" id="daily-sites-grid"></div>
+      </div>
+    </section>
+
+    <!-- Row 1: Primary Flagship Spaces — Research Sub-Workbench Gateway (Left) + Personal Ledger (Right) -->
+    <section class="flagship-bento" aria-label="科研空间与个人记账中枢">
+      <!-- Gateway 1: Research Sub-Workbench -->
+      <div class="gateway-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="kicker-pill">⚛ 科研工作台</span>
+          <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted)" id="res-stat-badge">馆藏 20 篇</span>
+        </div>
+
+        <div>
+          <h2 style="font-family:var(--font-serif);font-size:23px;margin:0 0 5px">腔 QED 与量子计算</h2>
+          <p style="margin:0;font-size:13.3px;color:var(--text-secondary)">
+            文献、知识图谱、学术主页和计算小工具的入口。
+          </p>
+        </div>
+
+        <div class="research-pipeline-grid">
+          <a class="pipeline-step-tile" href="./research/literature/index.html">
+            <span class="step-num">01</span>
+            <div>
+              <strong style="font-size:13.5px;display:block">论文板块 · 腔光脉搏</strong>
+              <span style="font-size:11.5px;color:var(--text-muted)">20 篇精选 + arXiv 实时检索入库</span>
+            </div>
+          </a>
+          <a class="pipeline-step-tile" href="../mailuo/">
+            <span class="step-num">02</span>
+            <div>
+              <strong style="font-size:13.5px;display:block">知识图谱 · 脉络</strong>
+              <span style="font-size:11.5px;color:var(--text-muted)">已读文献的分支脉络（天枢在下方链接区）</span>
+            </div>
+          </a>
+          <a class="pipeline-step-tile" href="./research/academic/index.html">
+            <span class="step-num">03</span>
+            <div>
+              <strong style="font-size:13.5px;display:block">我的个人学术主页</strong>
+              <span style="font-size:11.5px;color:var(--text-muted)">草稿：待填写个人信息</span>
+            </div>
+          </a>
+          <a class="pipeline-step-tile" href="./research/lab-tools/index.html">
+            <span class="step-num">04</span>
+            <div>
+              <strong style="font-size:13.5px;display:block">实验计算小工具</strong>
+              <span style="font-size:11.5px;color:var(--text-muted)">腔稳定性、拉比谱、浏览器跑 Python</span>
+            </div>
+          </a>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:6px">
+          <a href="./research/literature/index.html#action=arxiv" style="font-size:12px;color:var(--accent-cyan)">🌐 今天 arXiv 有什么新文 →</a>
+          <a href="./research/index.html" class="btn btn-primary" style="padding:9px 18px">进入科研工作台 →</a>
+        </div>
+      </div>
+
+      <!-- Gateway 2: Personal Ledger & Reimbursement Quick-Pad -->
+      <div class="gateway-card ledger-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="kicker-pill" style="color:var(--accent-amber);border-color:color-mix(in srgb,var(--accent-amber) 40%,transparent);background:color-mix(in srgb,var(--accent-amber) 14%,transparent)">💰 随手记 · 记账本入口</span>
+          <div style="display:flex;gap:6px">
+            <button class="btn" id="edit-ledger-btn" type="button" style="padding:4px 9px;font-size:11.5px">✎ 绑定记账本</button>
+            <button class="btn" id="export-ledger-csv" type="button" style="padding:4px 9px;font-size:11.5px">导出 CSV</button>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:12px;color:var(--text-muted)"><span id="ledger-month-label">本月随手记累计</span> <span id="ledger-budget" style="font-family:var(--font-mono)"></span></div>
+            <div style="display:flex;align-items:baseline;gap:10px">
+              <strong style="font-family:var(--font-mono);font-size:24px;color:var(--accent-amber)" id="ledger-spent">€0.00</strong>
+              <span style="font-family:var(--font-mono);font-size:12px;color:var(--accent-cyan)" id="ledger-reimb">待报销 €0.00</span>
+            </div>
+          </div>
+          <a id="ledger-open-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-amber" style="padding:9px 15px">
+            打开我的记账本 ↗
+          </a>
+        </div>
+
+        <div>
+          <div class="budget-bar-track" id="ledger-bar-track"><div class="budget-bar-fill" id="ledger-bar-fill" style="width:0%"></div></div>
+          <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+            记账本地址：<span id="ledger-url-hint"></span>
+          </div>
+        </div>
+
+        <form class="quick-expense-form" id="quick-expense-form">
+          <input class="mini-input" type="text" id="exp-item" placeholder="随手记一笔（如：午饭 / 光纤跳线）" required />
+          <input class="mini-input" type="number" step="0.01" id="exp-amount" placeholder="金额" required />
+          <label style="font-size:11.5px;display:flex;align-items:center;gap:4px;white-space:nowrap;cursor:pointer;color:var(--text-secondary)" title="替实验室垫付、之后要报销的，勾上">
+            <input type="checkbox" id="exp-reimb" /> 待报销
+          </label>
+          <button class="btn btn-primary" type="submit" style="padding:7px 11px">记账</button>
+        </form>
+
+        <div class="expense-list" id="expense-list"></div>
+      </div>
+    </section>
+
+    <!-- Row 2: AI Development Trends & Daily News Briefing -->
+    <section class="intel-bento" aria-label="AI发展近况与每日新闻阅读">
+      <div class="bento-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <div>
+            <h2 style="font-family:var(--font-serif);font-size:20px;margin:0">🤖 AI 热门</h2>
+            <span style="font-size:11.5px;color:var(--text-muted);font-family:var(--font-mono)" id="ai-feed-status">—</span>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn" id="refresh-feed-btn" type="button" title="重新联网获取">↻</button>
+            <a href="./daily-pulse/index.html" class="btn btn-primary">更多 →</a>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px" id="ai-mini-feed"></div>
+      </div>
+
+      <div class="bento-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <div>
+            <h2 style="font-family:var(--font-serif);font-size:20px;margin:0">📰 科技头条</h2>
+            <span style="font-size:11.5px;color:var(--text-muted);font-family:var(--font-mono)" id="news-feed-status">—</span>
+          </div>
+          <a href="./daily-pulse/index.html" class="btn">Top 10 →</a>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px" id="news-mini-feed"></div>
+        <div class="media-pills-grid" id="media-pills-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Backdrop -->
+  <div class="modal-backdrop" id="modal-backdrop"></div>
+
+  <!-- Modal 1: Bind Personal Ledger URL -->
+  <section class="modal-dialog" id="ledger-modal" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h3 style="margin:0;font-family:var(--font-serif)">💰 记账本设置</h3>
+      <button class="btn" type="button" data-close-modal>✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="ledger-config-form" style="display:flex;flex-direction:column;gap:12px">
+        <div>
+          <label style="font-size:12px;font-weight:600;display:block;margin-bottom:5px">记账本网页地址（只保存在这台设备的浏览器里，不会上传）</label>
+          <input class="omni-input" style="width:100%;padding:9px 12px" type="text" id="ledger-url-input" placeholder="例如 Tailscale 地址 http://你的电脑名:端口/" />
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:600;display:block;margin-bottom:5px">每月预算（填 0 表示不设）</label>
+          <input class="omni-input" style="width:100%;padding:9px 12px" type="number" min="0" id="ledger-budget-input" />
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:600;display:block;margin-bottom:5px">货币符号</label>
+          <select class="omni-input" style="width:100%;padding:9px 12px" id="ledger-currency-input">
+            <option value="€">€ 欧元</option>
+            <option value="¥">¥ 人民币</option>
+            <option value="$">$ 美元</option>
+          </select>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px">
+          <button class="btn" type="button" data-close-modal>取消</button>
+          <button class="btn btn-primary" type="submit">✓ 保存</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Modal 2: Add / Edit Daily Web Link -->
+  <section class="modal-dialog" id="daily-site-modal" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h3 style="margin:0;font-family:var(--font-serif)">＋ 添加 / 编辑链接</h3>
+      <button class="btn" type="button" data-close-modal>✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="daily-site-form" style="display:flex;flex-direction:column;gap:12px">
+        <input type="hidden" id="ds-id" />
+        <div>
+          <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">网页名称 *</label>
+          <input class="omni-input" style="width:100%;padding:9px 12px" type="text" id="ds-name" required placeholder="如：我的个人博客 / 豆瓣 / 滴答清单" />
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">链接地址 URL *</label>
+          <input class="omni-input" style="width:100%;padding:9px 12px" type="text" id="ds-url" required placeholder="https://..." />
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">分类标签</label>
+          <input class="omni-input" style="width:100%;padding:9px 12px" type="text" id="ds-badge" placeholder="如：自建应用 / 效率日常" />
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">简短描述</label>
+          <input class="omni-input" style="width:100%;padding:9px 12px" type="text" id="ds-desc" placeholder="一句话用途说明..." />
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px">
+          <button class="btn" type="button" id="ds-delete-btn" style="color:var(--accent-rose);border-color:var(--accent-rose)">删除此项</button>
+          <div style="display:flex;gap:8px;margin-left:auto">
+            <button class="btn" type="button" data-close-modal>取消</button>
+            <button class="btn btn-primary" type="submit">✓ 保存</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Modal 3: Universal Command+K -->
+  <section class="modal-dialog" id="cmdk-modal" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h3 style="margin:0;font-family:var(--font-serif)">⚡ 快速跳转</h3>
+      <button class="btn" type="button" data-close-modal>Esc</button>
+    </div>
+    <div class="modal-body">
+      <input type="search" id="cmdk-input" class="omni-input" style="width:100%;margin-bottom:12px" placeholder="输入页面名、链接名、作者或论文关键词…" />
+      <div id="cmdk-results" style="max-height:360px;overflow-y:auto"></div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./research/literature/assets/papers-data.js"></script>
+  <script src="./daily-pulse/assets/daily-data.js"></script>
+  <script src="./assets/portal-data.js"></script>
+  <script src="./assets/master-portal.js"></script>
+</body>
+</html>

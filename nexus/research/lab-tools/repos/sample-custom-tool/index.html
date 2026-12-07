@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sample Mounted Repo — 量子光学波长/频率/光子数速算微工具</title>
+  <style>
+    body { margin: 0; padding: 22px; font-family: 'Inter', -apple-system, sans-serif; background: #0b1222; color: #f1f5f9; }
+    .box { background: #131e36; border: 1px solid rgba(56,189,248,0.3); border-radius: 14px; padding: 18px 20px; max-width: 720px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    label { font-size: 12px; color: #94a3b8; display: block; margin-bottom: 4px; }
+    input { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; border: 1px solid #334155; background: #0b1222; color: #22d3ee; font-family: monospace; font-size: 14px; }
+    .out { background: #090f1d; border: 1px solid #1e293b; border-radius: 10px; padding: 11px 14px; margin-top: 14px; font-family: monospace; font-size: 13px; line-height: 1.7; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div style="font-size:11px;color:#fbbf24;font-family:monospace">MOUNTED REPO DEMO · lab-tools/repos/sample-custom-tool/</div>
+    <h3 style="margin:4px 0 6px">激光波长 · 频率 · 单光子能量与腔内光子通量换算器</h3>
+    <p style="margin:0;font-size:12.5px;color:#94a3b8">这是一个挂载在 <code>repos/sample-custom-tool/</code> 目录下的示例独立代码库，展示未来你上传任何自建工具库后在工作舱内嵌直接使用的效果：</p>
+    <div class="grid">
+      <div>
+        <label>激光真空波长 λ (nm，如 780.241 为 ⁸⁷Rb D₂)</label>
+        <input type="number" step="0.001" id="wl" value="780.241" />
+      </div>
+      <div>
+        <label>激光功率 P (μW)</label>
+        <input type="number" step="0.1" id="pw" value="1.0" />
+      </div>
+    </div>
+    <div class="out" id="res"></div>
+  </div>
+  <script>
+    const c = 299792458, h = 6.62607015e-34, eV = 1.602176634e-19;
+    function calc() {
+      const wl_nm = parseFloat(document.getElementById('wl').value) || 780.241;
+      const pw_uw = parseFloat(document.getElementById('pw').value) || 1.0;
+      const wl_m = wl_nm * 1e-9;
+      const freq_THz = (c / wl_m) / 1e12;
+      const wn_cm = 1 / (wl_m * 100);
+      const E_J = h * (c / wl_m);
+      const E_eV = E_J / eV;
+      const flux = (pw_uw * 1e-6) / E_J;
+      const dbm = 10 * Math.log10((pw_uw * 1e-3) || 1e-12);
+      document.getElementById('res').innerHTML =
+        `光学频率 ν = <strong style="color:#22d3ee">${freq_THz.toFixed(5)} THz</strong>  (波数 k = ${wn_cm.toFixed(3)} cm⁻¹)<br>` +
+        `单光子能量 hν = <strong style="color:#fbbf24">${E_eV.toFixed(5)} eV</strong>  (${(E_J * 1e19).toFixed(4)} × 10⁻¹⁹ J)<br>` +
+        `光功率电平 = <strong>${dbm.toFixed(2)} dBm</strong> · 每秒光子通量 Φ = <strong style="color:#34d399">${flux.toExponential(3)} photons/s</strong> (${(flux / 1e6).toFixed(2)} ph/μs)`;
+    }
+    document.getElementById('wl').addEventListener('input', calc);
+    document.getElementById('pw').addEventListener('input', calc);
+    calc();
+  </script>
+</body>
+</html>

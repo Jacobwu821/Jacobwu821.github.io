@@ -1,0 +1,889 @@
+/**
+ * CavityQED Pulse — Core Application Engine
+ * Syncs seamlessly with Resonance Workbench via shared localStorage keys.
+ */
+(function () {
+  const THEME_KEY = 'cqed_suite_theme';
+  const STATE_KEY = 'cqed_pulse_user_state_v1';
+
+  const STATUS_LABELS = {
+    none: '标记状态',
+    todo: '📌 待精读',
+    reading: '🔬 精读中',
+    done: '✅ 已归档'
+  };
+
+  const STATUS_ORDER = ['none', 'todo', 'reading', 'done'];
+
+  // Load persisted state with thoughtful initial defaults for first-time demo
+  function loadUserState() {
+    try {
+      const raw = localStorage.getItem(STATE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          customPapers: Array.isArray(parsed.customPapers) ? parsed.customPapers : [],
+          starred: parsed.starred || {},
+          status: parsed.status || {},
+          notes: parsed.notes || {}
+        };
+      }
+    } catch (e) {
+      console.warn('State load fallback:', e);
+    }
+    // 首次打开：不预置任何星标、阅读状态或批注，全部由你自己标
+    return { customPapers: [], starred: {}, status: {}, notes: {} };
+  }
+
+  let userState = loadUserState();
+
+  function saveUserState() {
+    try {
+      localStorage.setItem(STATE_KEY, JSON.stringify(userState));
+    } catch (e) {
+      console.warn('Failed to persist state:', e);
+    }
+  }
+
+  // Merge custom papers (newest first) + verified curated papers
+  function getAllPapers() {
+    const base = window.CAVITY_QED_DEFAULT_PAPERS || [];
+    const custom = userState.customPapers || [];
+    const seen = new Set();
+    const merged = [];
+    custom.concat(base).forEach((p) => {
+      if (!seen.has(p.id)) {
+        seen.add(p.id);
+        merged.push(p);
+      }
+    });
+    return merged;
+  }
+
+  // View State
+  let activeCategory = 'all';
+  let activeStatusFilter = 'all'; // 'all' | 'starred' | 'todo' | 'reading' | 'done'
+  let searchQuery = '';
+  let layoutMode = 'grid'; // 'grid' | 'mobile' | 'compact'
+  let currentDrawerPaperId = null;
+
+  // Helpers
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderMathString(latex, displayMode) {
+    if (!latex) return '';
+    if (window.katex && typeof window.katex.renderToString === 'function') {
+      try {
+        return window.katex.renderToString(latex, {
+          displayMode: !!displayMode,
+          throwOnError: false,
+          strict: false
+        });
+      } catch (e) {
+        return `<code>${escapeHtml(latex)}</code>`;
+      }
+    }
+    return `<code style="font-family:var(--font-mono);color:var(--accent-cyan)">${escapeHtml(latex)}</code>`;
+  }
+
+  function buildBibTeX(paper) {
+    const firstAuthor = (paper.authors || 'Author').split(',')[0].trim().split(/\s+/).pop().replace(/[^a-zA-Z]/g, '') || 'CavityQED';
+    const year = (paper.date || '2025').slice(0, 4);
+    const idClean = (paper.arxivId || paper.id || '0000').replace(/[^0-9.]/g, '');
+    const citeKey = `${firstAuthor}${year}_${idClean.replace('.', '_')}`;
+    const authorBib = (paper.authors || '').split(',').map((s) => s.trim()).filter(Boolean)
+      .map((n) => (/^et al\.?$/i.test(n) ? 'others' : n)).join(' and ');
+    return `@article{${citeKey},
+  title         = {${paper.enTitle || paper.zhTitle}},
+  author        = {${authorBib}},
+  year          = {${year}},
+  eprint        = {${paper.arxivId || ''}},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {${paper.url}}
+}`;
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function copyText(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`✓ 已复制${label}`);
+      }).catch(() => fallbackCopy(text, label));
+    } else {
+      fallbackCopy(text, label);
+    }
+  }
+
+  function fallbackCopy(text, label) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    showToast(`✓ 已复制${label}`);
+  }
+
+  // Theme Management
+  function applyTheme(theme) {
+    const valid = ['observatory', 'ivory', 'celadon'].includes(theme) ? theme : 'observatory';
+    document.documentElement.setAttribute('data-theme', valid);
+    try {
+      localStorage.setItem(THEME_KEY, valid);
+    } catch (e) {}
+    document.querySelectorAll('.theme-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.themeVal === valid);
+    });
+  }
+
+  // Filter logic
+  function filterPapers(papers) {
+    const q = searchQuery.trim().toLowerCase();
+    return papers.filter((p) => {
+      if (activeCategory !== 'all' && p.category !== activeCategory) return false;
+      const st = userState.status[p.id] || 'none';
+      const isStar = !!userState.starred[p.id];
+      if (activeStatusFilter === 'starred' && !isStar) return false;
+      if (['todo', 'reading', 'done'].includes(activeStatusFilter) && st !== activeStatusFilter) return false;
+
+      if (!q) return true;
+      const hay = [
+        p.zhTitle,
+        p.enTitle,
+        p.authors,
+        p.affiliation,
+        p.summary,
+        p.insight,
+        p.platform,
+        p.source,
+        p.arxivId,
+        (p.tags || []).join(' '),
+        userState.notes[p.id] || ''
+      ].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  // Render Masthead Stats & Category Pills
+  function renderHeaderAndPills() {
+    const allPapers = getAllPapers();
+    const categories = window.CAVITY_QED_CATEGORIES || [];
+
+    const starredCount = allPapers.filter((p) => userState.starred[p.id]).length;
+    const queueCount = allPapers.filter((p) => ['todo', 'reading'].includes(userState.status[p.id])).length;
+
+    document.getElementById('stat-total').textContent = allPapers.length;
+    document.getElementById('stat-cats').textContent = categories.length;
+    document.getElementById('stat-starred').textContent = starredCount;
+    document.getElementById('stat-queue').textContent = queueCount;
+
+    const pillsContainer = document.getElementById('category-pills');
+    const countsByCat = {};
+    categories.forEach((c) => { countsByCat[c.id] = 0; });
+    allPapers.forEach((p) => {
+      countsByCat[p.category] = (countsByCat[p.category] || 0) + 1;
+    });
+
+    let html = `
+      <button class="cat-pill ${activeCategory === 'all' ? 'active' : ''}" data-cat="all">
+        <span>全部方向</span>
+        <span class="count">${allPapers.length}</span>
+      </button>
+    `;
+
+    categories.forEach((c) => {
+      html += `
+        <button class="cat-pill ${activeCategory === c.id ? 'active' : ''}" data-cat="${c.id}">
+          <span>${c.code} ${escapeHtml(c.name)}</span>
+          <span class="count">${countsByCat[c.id] || 0}</span>
+        </button>
+      `;
+    });
+
+    pillsContainer.innerHTML = html;
+    pillsContainer.querySelectorAll('.cat-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        renderAll();
+      });
+    });
+
+    // Status subfilter chips
+    document.querySelectorAll('.status-chip').forEach((chip) => {
+      chip.classList.toggle('active', chip.dataset.st === activeStatusFilter);
+    });
+  }
+
+  // Render Paper Cards Grouped by Numbered Section (01..05)
+  function renderFeed() {
+    const container = document.getElementById('feed-container');
+    const allPapers = getAllPapers();
+    const filtered = filterPapers(allPapers);
+    const categories = window.CAVITY_QED_CATEGORIES || [];
+
+    const shell = document.getElementById('page-shell');
+    shell.classList.toggle('mobile-magazine-mode', layoutMode === 'mobile');
+
+    if (filtered.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <p style="font-size:16px;font-weight:600;color:var(--text-primary);margin:0 0 8px">未找到匹配的腔 QED 文献</p>
+          <p style="font-size:13px;margin:0 0 16px">可以尝试清空筛选条件，或点击右上角「🌐 arXiv 实时雷达」联网检索最新预印本。</p>
+          <button class="btn btn-primary" id="reset-filters-btn">重置所有筛选</button>
+        </div>
+      `;
+      const resetBtn = document.getElementById('reset-filters-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          activeCategory = 'all';
+          activeStatusFilter = 'all';
+          searchQuery = '';
+          document.getElementById('search-input').value = '';
+          renderAll();
+        });
+      }
+      return;
+    }
+
+    const sectionsHtml = categories
+      .map((cat) => {
+        const items = filtered.filter((p) => p.category === cat.id);
+        if (items.length === 0) return '';
+        const cardsHtml = items.map((p) => renderPaperCard(p)).join('');
+        return `
+          <section class="category-section" data-section="${cat.id}">
+            <div class="section-header">
+              <div class="section-title-group">
+                <span class="section-code">${cat.code}</span>
+                <h2 class="section-name">${escapeHtml(cat.name)}</h2>
+                <span class="section-en">${escapeHtml(cat.enName)} · ${items.length} 篇</span>
+              </div>
+              <span class="section-desc">${escapeHtml(cat.desc)}</span>
+            </div>
+            <div class="papers-grid ${layoutMode === 'compact' ? 'compact-list' : ''}">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
+      })
+      .filter(Boolean)
+      .join('');
+
+    container.innerHTML = sectionsHtml;
+
+    // Bind card interactions
+    container.querySelectorAll('[data-open-drawer]').forEach((el) => {
+      el.addEventListener('click', () => openDrawer(el.dataset.openDrawer));
+    });
+
+    container.querySelectorAll('[data-toggle-star]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const pid = btn.dataset.toggleStar;
+        userState.starred[pid] = !userState.starred[pid];
+        if (!userState.starred[pid]) delete userState.starred[pid];
+        saveUserState();
+        renderAll();
+      });
+    });
+
+    container.querySelectorAll('[data-cycle-status]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const pid = btn.dataset.cycleStatus;
+        const curr = userState.status[pid] || 'none';
+        const next = STATUS_ORDER[(STATUS_ORDER.indexOf(curr) + 1) % STATUS_ORDER.length];
+        if (next === 'none') delete userState.status[pid];
+        else userState.status[pid] = next;
+        saveUserState();
+        renderAll();
+      });
+    });
+
+    container.querySelectorAll('[data-copy-bib]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const pid = btn.dataset.copyBib;
+        const paper = getAllPapers().find((x) => x.id === pid);
+        if (paper) copyText(buildBibTeX(paper), ` BibTeX (${paper.arxivId || paper.id})`);
+      });
+    });
+  }
+
+  function renderPaperCard(p) {
+    const isStar = !!userState.starred[p.id];
+    const st = userState.status[p.id] || 'none';
+    const note = (userState.notes[p.id] || '').trim();
+    const svgHtml = window.renderPhysicsSchematic ? window.renderPhysicsSchematic(p.schematic) : '';
+    const formulaHtml = p.formula ? renderMathString(p.formula, false) : '';
+
+    return `
+      <article class="paper-card" id="card-${escapeHtml(p.id)}">
+        <div class="card-meta-top">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <span class="platform-badge">⚛ ${escapeHtml(p.platform || 'Cavity QED')}</span>
+            ${p.featured ? '<span class="featured-badge">★ 重点推荐</span>' : ''}
+            ${p.isCustom ? '<span class="featured-badge" style="color:var(--accent-emerald)">新增收录</span>' : ''}
+          </div>
+          <div class="card-quick-toggles">
+            <button class="status-pill-btn" data-status="${st}" data-cycle-status="${escapeHtml(p.id)}" title="点击切换阅读进度">
+              ${STATUS_LABELS[st]}
+            </button>
+            <button class="icon-toggle ${isStar ? 'starred' : ''}" data-toggle-star="${escapeHtml(p.id)}" title="星标收藏">
+              ${isStar ? '★ 已收藏' : '☆ 收藏'}
+            </button>
+          </div>
+        </div>
+
+        <div class="card-hero-split">
+          <div>
+            <h3 class="card-zh-title" data-open-drawer="${escapeHtml(p.id)}">${escapeHtml(p.zhTitle)}</h3>
+            <p class="card-en-title">${escapeHtml(p.enTitle)}</p>
+            <div class="card-authors">
+              <span>${escapeHtml(p.authors)}</span>
+              ${p.affiliation ? `<span class="affil-tag">· ${escapeHtml(p.affiliation)}</span>` : ''}
+            </div>
+          </div>
+          <div class="schematic-box" data-open-drawer="${escapeHtml(p.id)}" title="点击展开深度研读面板">
+            ${svgHtml}
+          </div>
+        </div>
+
+        <p class="card-summary">${escapeHtml(p.summary)}</p>
+
+        ${p.formula ? `
+          <div class="formula-strip">
+            <div>${formulaHtml}</div>
+            <span class="regime-label">${escapeHtml(p.regime || '')}</span>
+          </div>
+        ` : ''}
+
+        <div class="insight-box">
+          <span class="insight-label">⚡ 物理锐评 & 看点</span>${escapeHtml(p.insight)}
+        </div>
+
+        ${note ? `
+          <div class="personal-note-preview">
+            <strong style="color:var(--accent-emerald)">📝 我的批注：</strong>${escapeHtml(note)}
+          </div>
+        ` : ''}
+
+        <div class="card-footer">
+          <span class="source-meta">${escapeHtml(p.date)} · ${escapeHtml(p.source)}</span>
+          <div class="card-actions">
+            <button class="card-link-btn" data-open-drawer="${escapeHtml(p.id)}">研读 & 笔记</button>
+            <button class="card-link-btn" data-copy-bib="${escapeHtml(p.id)}">BibTeX</button>
+            ${p.pdfUrl ? `<a class="card-link-btn" href="${escapeHtml(p.pdfUrl)}" target="_blank" rel="noopener noreferrer">PDF ↗</a>` : ''}
+            <a class="card-link-btn orig-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  // Deep Reading Inspector Drawer
+  function openDrawer(paperId) {
+    const paper = getAllPapers().find((p) => p.id === paperId);
+    if (!paper) return;
+    currentDrawerPaperId = paperId;
+
+    const st = userState.status[paperId] || 'none';
+    const isStar = !!userState.starred[paperId];
+    const note = userState.notes[paperId] || '';
+    const bibtex = buildBibTeX(paper);
+    const svgHtml = window.renderPhysicsSchematic ? window.renderPhysicsSchematic(paper.schematic) : '';
+
+    const body = document.getElementById('drawer-body');
+    body.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <span class="platform-badge">⚛ ${escapeHtml(paper.platform || 'Cavity QED')}</span>
+        <span class="source-meta">${escapeHtml(paper.date)} · ${escapeHtml(paper.source)}</span>
+      </div>
+
+      <div>
+        <h2 style="font-family:var(--font-serif);font-size:22px;margin:0 0 6px;line-height:1.35">${escapeHtml(paper.zhTitle)}</h2>
+        <p style="margin:0 0 8px;font-size:13.5px;color:var(--text-muted)">${escapeHtml(paper.enTitle)}</p>
+        <p style="margin:0;font-size:12.5px;color:var(--text-secondary)">
+          <strong>作者：</strong>${escapeHtml(paper.authors)}
+          ${paper.affiliation ? `<br><strong style="color:var(--accent-primary)">团队/机构：</strong>${escapeHtml(paper.affiliation)}` : ''}
+        </p>
+      </div>
+
+      <div class="drawer-schematic-large">
+        ${svgHtml}
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <select id="drawer-status-select" class="btn" style="font-weight:600">
+          <option value="none" ${st === 'none' ? 'selected' : ''}>状态：未标记</option>
+          <option value="todo" ${st === 'todo' ? 'selected' : ''}>📌 待精读 (同步至工作台)</option>
+          <option value="reading" ${st === 'reading' ? 'selected' : ''}>🔬 精读中 (同步至工作台)</option>
+          <option value="done" ${st === 'done' ? 'selected' : ''}>✅ 已归档</option>
+        </select>
+        <button class="btn ${isStar ? 'btn-amber' : ''}" id="drawer-star-btn">
+          ${isStar ? '★ 已星标收藏' : '☆ 加入星标收藏'}
+        </button>
+        <a class="btn btn-primary" href="${escapeHtml(paper.url)}" target="_blank" rel="noopener noreferrer">打开 arXiv 原文 ↗</a>
+        ${paper.pdfUrl ? `<a class="btn" href="${escapeHtml(paper.pdfUrl)}" target="_blank" rel="noopener noreferrer">直达 PDF ↗</a>` : ''}
+      </div>
+
+      ${paper.formula ? `
+        <div>
+          <div class="drawer-section-label" style="display:flex;justify-content:space-between;align-items:center">
+            <span>核心物理机制 / 有效哈密顿量 (${escapeHtml(paper.regime || '')})</span>
+            <button class="card-link-btn" id="drawer-copy-latex">复制 LaTeX</button>
+          </div>
+          <div class="formula-strip" style="justify-content:center;padding:14px">
+            ${renderMathString(paper.formula, true)}
+          </div>
+        </div>
+      ` : ''}
+
+      <div>
+        <div class="drawer-section-label">研究内容精要</div>
+        <p style="margin:0;font-size:14px;line-height:1.72;color:var(--text-secondary)">${escapeHtml(paper.summary)}</p>
+      </div>
+
+      <div class="insight-box">
+        <span class="insight-label">⚡ 物理锐评 & 实验启示</span>${escapeHtml(paper.insight)}
+      </div>
+
+      ${(paper.tags && paper.tags.length) ? `
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${paper.tags.map((t) => `<span class="status-chip" style="cursor:default"># ${escapeHtml(t)}</span>`).join('')}
+        </div>
+      ` : ''}
+
+      <div>
+        <div class="drawer-section-label">📝 个人科研批注（自动保存并与个人工作台实时同步）</div>
+        <textarea id="drawer-note-input" class="note-textarea" placeholder="记录实验参数对比、推导疑问或本组可借鉴的腔参数设计...">${escapeHtml(note)}</textarea>
+      </div>
+
+      <div>
+        <div class="drawer-section-label" style="display:flex;justify-content:space-between;align-items:center">
+          <span>标准 BibTeX 引用（可直接粘贴至 Overleaf）</span>
+          <div style="display:flex;gap:6px">
+            <button class="card-link-btn" id="drawer-copy-md">复制 Markdown 读书卡</button>
+            <button class="card-link-btn orig-link" id="drawer-copy-bib">复制 BibTeX</button>
+          </div>
+        </div>
+        <pre class="bibtex-pre">${escapeHtml(bibtex)}</pre>
+      </div>
+
+      ${paper.isCustom ? `
+        <div style="padding-top:8px;border-top:1px solid var(--border-subtle)">
+          <button class="btn" id="drawer-delete-custom" style="color:var(--accent-rose);border-color:var(--accent-rose)">删除此条自定义收录文献</button>
+        </div>
+      ` : ''}
+    `;
+
+    document.getElementById('drawer-backdrop').classList.add('open');
+    document.getElementById('inspector-drawer').classList.add('open');
+
+    // Bind drawer controls
+    document.getElementById('drawer-status-select').addEventListener('change', (e) => {
+      const val = e.target.value;
+      if (val === 'none') delete userState.status[paperId];
+      else userState.status[paperId] = val;
+      saveUserState();
+      renderAll();
+      showToast('✓ 阅读状态已同步至工作台');
+    });
+
+    document.getElementById('drawer-star-btn').addEventListener('click', () => {
+      userState.starred[paperId] = !userState.starred[paperId];
+      if (!userState.starred[paperId]) delete userState.starred[paperId];
+      saveUserState();
+      openDrawer(paperId);
+      renderAll();
+    });
+
+    const latexBtn = document.getElementById('drawer-copy-latex');
+    if (latexBtn) {
+      latexBtn.addEventListener('click', () => copyText(paper.formula, ' LaTeX 公式'));
+    }
+
+    document.getElementById('drawer-copy-bib').addEventListener('click', () => {
+      copyText(bibtex, ' BibTeX 引用');
+    });
+
+    document.getElementById('drawer-copy-md').addEventListener('click', () => {
+      const md = `### ${paper.zhTitle}\n- **Title**: ${paper.enTitle}\n- **Authors**: ${paper.authors}\n- **Source**: [${paper.source}](${paper.url})\n- **Summary**: ${paper.summary}\n- **Insight**: ${paper.insight}\n${userState.notes[paperId] ? `- **My Notes**: ${userState.notes[paperId]}\n` : ''}`;
+      copyText(md, ' Markdown 文献卡片');
+    });
+
+    const noteInput = document.getElementById('drawer-note-input');
+    noteInput.addEventListener('input', () => {
+      const val = noteInput.value.trim();
+      if (val) userState.notes[paperId] = noteInput.value;
+      else delete userState.notes[paperId];
+      saveUserState();
+      renderFeed();
+    });
+
+    const delBtn = document.getElementById('drawer-delete-custom');
+    if (delBtn) {
+      delBtn.addEventListener('click', () => {
+        userState.customPapers = (userState.customPapers || []).filter((x) => x.id !== paperId);
+        saveUserState();
+        closeDrawer();
+        renderAll();
+        showToast('已移除自定义文献');
+      });
+    }
+  }
+
+  function closeDrawer() {
+    document.getElementById('drawer-backdrop').classList.remove('open');
+    document.getElementById('inspector-drawer').classList.remove('open');
+    currentDrawerPaperId = null;
+  }
+
+  // Modal helpers
+  function openModal(id) {
+    document.getElementById('modal-backdrop').classList.add('open');
+    document.querySelectorAll('.modal-dialog').forEach((m) => m.classList.remove('open'));
+    const target = document.getElementById(id);
+    if (target) target.classList.add('open');
+  }
+
+  function closeAllModals() {
+    document.getElementById('modal-backdrop').classList.remove('open');
+    document.querySelectorAll('.modal-dialog').forEach((m) => m.classList.remove('open'));
+  }
+
+  // ================= Live arXiv API Radar =================
+  function autoClassifyArxivPaper(title, summary) {
+    const text = (title + ' ' + summary).toLowerCase();
+    if (text.includes('cat') || text.includes('bosonic') || text.includes('transmon') || text.includes('superconducting') || text.includes('circuit qed')) {
+      return { category: 'circuit-qed', schematic: 'bosonic-cat', platform: 'Circuit QED / Microwave Cavity' };
+    }
+    if (text.includes('photonic crystal') || text.includes('nanophoton') || text.includes('ultrastrong') || text.includes('plasmon') || text.includes('nanocavity')) {
+      return { category: 'nanophotonic', schematic: 'photonic-crystal', platform: 'Nanophotonic Cavity QED' };
+    }
+    if (text.includes('network') || text.includes('interconnect') || text.includes('telecom') || text.includes('ion') || text.includes('repeater')) {
+      return { category: 'quantum-network', schematic: text.includes('ion') ? 'ion-cavity' : 'quantum-network', platform: 'Cavity Quantum Network' };
+    }
+    if (text.includes('squeez') || text.includes('superradian') || text.includes('dicke') || text.includes('spin liquid') || text.includes('many-body')) {
+      return { category: 'many-body', schematic: text.includes('superradian') ? 'superradiant-laser' : 'spin-squeezing', platform: 'Cavity Many-Body / Spin Ensemble' };
+    }
+    return { category: 'atom-array', schematic: 'rydberg-cavity', platform: 'Atom-Cavity QED Platform' };
+  }
+
+  async function fetchArxivLive(searchExpr) {
+    const statusEl = document.getElementById('arxiv-live-status');
+    const listEl = document.getElementById('arxiv-live-results');
+    statusEl.textContent = '正在直连 arXiv 官方开放接口 (export.arxiv.org) 检索最新预印本...';
+    listEl.innerHTML = '';
+
+    const url = `https://export.arxiv.org/api/query?search_query=${encodeURIComponent(searchExpr)}&sortBy=submittedDate&sortOrder=descending&max_results=8`;
+    try {
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const xmlText = await resp.text();
+      const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+      const entries = Array.from(doc.querySelectorAll('entry'));
+
+      if (entries.length === 0) {
+        statusEl.textContent = '未检索到对应预印本，请尝试更换关键词。';
+        return;
+      }
+
+      statusEl.textContent = `✓ 成功实时拉取 ${entries.length} 篇 arXiv 最新预印本（均附真实核验链接，可一键收入本地馆藏）：`;
+      const existingIds = new Set(getAllPapers().map((p) => p.arxivId));
+
+      const parsedItems = entries.map((entry) => {
+        const rawId = (entry.querySelector('id')?.textContent || '').trim();
+        const arxivId = rawId.split('/abs/').pop().replace(/v\d+$/, '');
+        const title = (entry.querySelector('title')?.textContent || '').replace(/\s+/g, ' ').trim();
+        const summary = (entry.querySelector('summary')?.textContent || '').replace(/\s+/g, ' ').trim();
+        const published = (entry.querySelector('published')?.textContent || '').slice(0, 7);
+        const authors = Array.from(entry.querySelectorAll('author > name')).map((n) => n.textContent.trim()).slice(0, 6).join(', ');
+        const meta = autoClassifyArxivPaper(title, summary);
+        return {
+          id: 'arxiv-' + arxivId.replace('.', '-'),
+          arxivId,
+          enTitle: title,
+          zhTitle: title,
+          authors,
+          date: published,
+          source: 'arXiv:' + arxivId,
+          url: `https://arxiv.org/abs/${arxivId}`,
+          pdfUrl: `https://arxiv.org/pdf/${arxivId}`,
+          summary: summary.length > 340 ? summary.slice(0, 340) + '...' : summary,
+          insight: '通过 arXiv 实时雷达拉取的最新预印本；点击「研读 & 笔记」可补充中文物理锐评与哈密顿量笔记。',
+          category: meta.category,
+          schematic: meta.schematic,
+          platform: meta.platform,
+          regime: 'Live arXiv Preprint',
+          tags: ['arXiv Live', arxivId],
+          isCustom: true
+        };
+      });
+
+      listEl.innerHTML = parsedItems.map((item, idx) => {
+        const already = existingIds.has(item.arxivId);
+        return `
+          <div class="arxiv-live-item">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px">
+              <div>
+                <span class="platform-badge" style="margin-bottom:6px">${escapeHtml(item.source)} · ${escapeHtml(item.date)}</span>
+                <h4 style="margin:4px 0;font-size:15px;font-family:var(--font-serif)">${escapeHtml(item.enTitle)}</h4>
+                <div style="font-size:12px;color:var(--text-muted)">${escapeHtml(item.authors)}</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-shrink:0">
+                <a class="card-link-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+                <button class="btn ${already ? '' : 'btn-primary'}" data-import-idx="${idx}" ${already ? 'disabled' : ''}>
+                  ${already ? '✓ 已在库中' : '+ 收入文献库'}
+                </button>
+              </div>
+            </div>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--text-secondary);line-height:1.55">${escapeHtml(item.summary)}</p>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-import-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = parsedItems[Number(btn.dataset.importIdx)];
+          if (!item) return;
+          userState.customPapers.unshift(item);
+          userState.status[item.id] = 'todo';
+          saveUserState();
+          btn.textContent = '✓ 已收入待精读';
+          btn.disabled = true;
+          btn.classList.remove('btn-primary');
+          renderAll();
+          showToast(`✓ 已收录 arXiv:${item.arxivId}`);
+        });
+      });
+    } catch (err) {
+      statusEl.textContent = '⚠ 当前网络环境无法连接 export.arxiv.org（如处于离线沙盒环境），部署至 GitHub Pages 后即可在浏览器端直接实时拉取。';
+    }
+  }
+
+  // Auto-fill single arXiv ID in Manual Add Modal
+  async function autoFillByArxivId() {
+    const raw = document.getElementById('add-arxiv-id').value.trim();
+    const match = raw.match(/(\d{4}\.\d{4,5})/);
+    if (!match) {
+      showToast('请输入有效的 arXiv 编号，如 2504.17078');
+      return;
+    }
+    const arxivId = match[1];
+    showToast('正在向 arXiv 查询元数据...');
+    try {
+      const resp = await fetch(`https://export.arxiv.org/api/query?id_list=${encodeURIComponent(arxivId)}`);
+      const xml = await resp.text();
+      const doc = new DOMParser().parseFromString(xml, 'application/xml');
+      const entry = doc.querySelector('entry');
+      if (!entry || !entry.querySelector('title')) throw new Error('Not found');
+      const title = entry.querySelector('title').textContent.replace(/\s+/g, ' ').trim();
+      const summary = entry.querySelector('summary').textContent.replace(/\s+/g, ' ').trim();
+      const authors = Array.from(entry.querySelectorAll('author > name')).map((n) => n.textContent.trim()).join(', ');
+      const date = (entry.querySelector('published')?.textContent || '').slice(0, 7);
+      const meta = autoClassifyArxivPaper(title, summary);
+
+      document.getElementById('add-en-title').value = title;
+      if (!document.getElementById('add-zh-title').value) {
+        document.getElementById('add-zh-title').value = title;
+      }
+      document.getElementById('add-authors').value = authors;
+      document.getElementById('add-date').value = date;
+      document.getElementById('add-url').value = `https://arxiv.org/abs/${arxivId}`;
+      document.getElementById('add-summary').value = summary;
+      document.getElementById('add-category').value = meta.category;
+      document.getElementById('add-schematic').value = meta.schematic;
+      document.getElementById('add-platform').value = meta.platform;
+      showToast(`✓ 已自动填充 arXiv:${arxivId}`);
+    } catch (e) {
+      document.getElementById('add-url').value = `https://arxiv.org/abs/${arxivId}`;
+      showToast('离线环境已自动生成标准链接，其余字段可手动填写');
+    }
+  }
+
+  function renderAll() {
+    renderHeaderAndPills();
+    renderFeed();
+  }
+
+  // Initialization & Event Wiring
+  function init() {
+    const savedTheme = localStorage.getItem(THEME_KEY) || 'observatory';
+    applyTheme(savedTheme);
+
+    document.querySelectorAll('.theme-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyTheme(btn.dataset.themeVal));
+    });
+
+    // Search input & '/' shortcut
+    const searchInput = document.getElementById('search-input');
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      renderFeed();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        searchInput.focus();
+      }
+      if (e.key === 'Escape') {
+        closeDrawer();
+        closeAllModals();
+      }
+    });
+
+    // Reading status chips
+    document.querySelectorAll('.status-chip[data-st]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeStatusFilter = chip.dataset.st;
+        renderAll();
+      });
+    });
+
+    // Layout mode switcher (Grid / Mobile Portrait / Compact)
+    document.querySelectorAll('.layout-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        layoutMode = btn.dataset.layout;
+        document.querySelectorAll('.layout-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderFeed();
+      });
+    });
+
+    // Drawer & Modal close wiring
+    document.getElementById('drawer-close-btn').addEventListener('click', closeDrawer);
+    document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
+    document.getElementById('modal-backdrop').addEventListener('click', closeAllModals);
+    document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+      btn.addEventListener('click', closeAllModals);
+    });
+
+    // Critique modal button
+    document.getElementById('open-critique-btn').addEventListener('click', () => openModal('critique-modal'));
+
+    // arXiv Radar modal button
+    document.getElementById('open-arxiv-btn').addEventListener('click', () => {
+      openModal('arxiv-modal');
+    });
+
+    document.querySelectorAll('[data-arxiv-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const q = btn.dataset.arxivPreset;
+        document.getElementById('arxiv-query-input').value = q;
+        fetchArxivLive(q);
+      });
+    });
+
+    document.getElementById('arxiv-fetch-btn').addEventListener('click', () => {
+      const q = document.getElementById('arxiv-query-input').value.trim();
+      if (q) fetchArxivLive(q);
+    });
+
+    // Add / Export modal
+    document.getElementById('open-add-btn').addEventListener('click', () => openModal('add-modal'));
+    document.getElementById('btn-autofill-arxiv').addEventListener('click', autoFillByArxivId);
+
+    document.getElementById('add-paper-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const urlVal = document.getElementById('add-url').value.trim();
+      if (!urlVal) {
+        showToast('必须提供真实原文链接（死规矩：杜绝无来源条目）');
+        return;
+      }
+      const arxivId = document.getElementById('add-arxiv-id').value.trim();
+      const zhTitle = document.getElementById('add-zh-title').value.trim();
+      const enTitle = document.getElementById('add-en-title').value.trim() || zhTitle;
+      const newPaper = {
+        id: 'custom-' + Date.now(),
+        category: document.getElementById('add-category').value,
+        schematic: document.getElementById('add-schematic').value,
+        zhTitle,
+        enTitle,
+        authors: document.getElementById('add-authors').value.trim() || 'Unknown Authors',
+        date: document.getElementById('add-date').value.trim() || new Date().toISOString().slice(0, 7),
+        source: arxivId ? `arXiv:${arxivId}` : 'Verified Link',
+        arxivId,
+        url: urlVal,
+        pdfUrl: arxivId ? `https://arxiv.org/pdf/${arxivId}` : '',
+        platform: document.getElementById('add-platform').value.trim() || 'Cavity QED',
+        formula: document.getElementById('add-formula').value.trim(),
+        summary: document.getElementById('add-summary').value.trim(),
+        insight: document.getElementById('add-insight').value.trim() || '自定义收录重点文献。',
+        isCustom: true
+      };
+      userState.customPapers.unshift(newPaper);
+      userState.status[newPaper.id] = 'todo';
+      saveUserState();
+      e.target.reset();
+      closeAllModals();
+      renderAll();
+      showToast('✓ 新文献已收录并同步至工作台');
+    });
+
+    // Export BibTeX All & Export JSON
+    document.getElementById('export-all-bib-btn').addEventListener('click', () => {
+      const allBib = getAllPapers().map(buildBibTeX).join('\n\n');
+      downloadFile('cavity-qed-collection.bib', allBib, 'text/plain');
+      showToast('✓ 已导出全部文献 BibTeX (.bib)');
+    });
+
+    document.getElementById('export-json-btn').addEventListener('click', () => {
+      const payload = JSON.stringify({ papers: getAllPapers(), userState }, null, 2);
+      downloadFile('cavity-qed-backup.json', payload, 'application/json');
+      showToast('✓ 已导出文献与批注备份 (.json)');
+    });
+
+    renderAll();
+
+    // Handle deep link hashes from Workbench (#paper=..., #cat=..., #action=arxiv)
+    handleUrlHash();
+    window.addEventListener('hashchange', handleUrlHash);
+  }
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime + ';charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  function handleUrlHash() {
+    const hash = window.location.hash.slice(1);
+    if (!hash) return;
+    const params = new URLSearchParams(hash);
+    if (params.get('cat')) {
+      activeCategory = params.get('cat');
+      renderAll();
+    }
+    if (params.get('paper')) {
+      const pid = params.get('paper');
+      setTimeout(() => openDrawer(pid), 120);
+    }
+    if (params.get('action') === 'arxiv') {
+      setTimeout(() => openModal('arxiv-modal'), 120);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+  // Re-render math once KaTeX script finishes defer loading
+  window.addEventListener('load', () => renderAll());
+})();

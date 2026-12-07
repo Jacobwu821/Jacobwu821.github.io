@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="observatory">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>腔光脉搏 · CavityQED Pulse — 腔-原子相互作用与量子计算文献风向标</title>
+  <meta name="description" content="面向腔量子电动力学（Cavity QED）与量子计算研究者的专业文献收录、物理示意图解、哈密顿量速览与实时 arXiv 情报周刊" />
+
+  <!-- Academic Serif, UI Sans & Monospace Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for Native Hamiltonian & Cavity QED Formula Rendering (with clean offline fallback) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="./assets/literature.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="../../index.html" class="portal-back-btn" title="返回全场景个人总工作台">
+          <span>🏠</span>
+          <span>个人总台</span>
+        </a>
+        <a href="../index.html" class="portal-back-btn" title="返回量子科研专属工作台" style="border-color:var(--border-accent);color:var(--accent-cyan)">
+          <span>←</span>
+          <span>科研工作台</span>
+        </a>
+        <div class="brand-logo">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M5 4C7.5 8 7.5 16 5 20" stroke="var(--accent-cyan)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M19 4C16.5 8 16.5 16 19 20" stroke="var(--accent-cyan)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="2.6" fill="var(--accent-amber)"/>
+              <path d="M7 12C9 9.5 15 14.5 17 12" stroke="var(--accent-primary)" stroke-width="1.4" stroke-dasharray="2 1.5"/>
+            </svg>
+          </div>
+          <div class="brand-title-wrap">
+            <span class="brand-title">腔光脉搏 · CavityQED Pulse</span>
+            <span class="brand-subtitle">CAVITY-ATOM INTERACTION &amp; QUANTUM COMPUTING DIGEST</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-amber" id="open-critique-btn" style="display:none" title="查看对原视频方案的锐评与本系统升级点">
+          ⚡ 原版锐评 &amp; 升级
+        </button>
+        <button class="btn btn-primary" id="open-arxiv-btn">
+          🌐 arXiv 实时雷达
+        </button>
+        <button class="btn" id="open-add-btn">
+          + 收录 / 导出
+        </button>
+        <div class="theme-Readout" role="group" aria-label="主题切换">
+          <button class="theme-btn active" data-theme-val="observatory">暗室</button>
+          <button class="theme-btn" data-theme-val="ivory">期刊</button>
+          <button class="theme-btn" data-theme-val="celadon">青瓷</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Shell -->
+  <main class="page-shell" id="page-shell">
+    <!-- Masthead & Interactive Category Filter Console -->
+    <section class="masthead-card" aria-label="文献总览与分类筛选">
+      <div class="masthead-top">
+        <div>
+          <div class="issue-kicker">
+            <span class="pulse-dot"></span>
+            <span>ARXIV 编号 · 标题 · 作者已核对（2026-12-07）· 中文摘要为 AI 导读</span>
+          </div>
+          <h1 class="masthead-headline">腔-原子相互作用与量子计算风向标</h1>
+          <p class="masthead-desc">
+            光镊原子阵列耦合腔、量子网络节点、超导腔玻色纠错、纳米光子腔、腔介导多体物理五个方向的精选文献。每条的 arXiv 链接真实可点；中文摘要、公式和「锐评」是 AI 写的导读，可能有错（已发现并改正两篇），写进论文前请以原文为准。
+          </p>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-chip">
+            <span class="stat-num" id="stat-total">20</span>
+            <span class="stat-label">收录文献</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-num" id="stat-cats">5</span>
+            <span class="stat-label">核心板块</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-num" id="stat-starred">0</span>
+            <span class="stat-label">星标馆藏</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-num" id="stat-queue">0</span>
+            <span class="stat-label">待读/精读</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Capsule Filter Matrix -->
+      <div class="category-pills" id="category-pills" role="tablist" aria-label="研究领域筛选"></div>
+
+      <!-- Search + Status Subfilters + Layout Mode -->
+      <div class="toolbar-row">
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="search" id="search-input" placeholder="检索标题、作者（如 Rempe / Vuletić / Thompson）、体系、arXiv 号或批注..." />
+          <span class="search-kbd">/</span>
+        </div>
+
+        <div class="subfilter-group">
+          <button class="status-chip active" data-st="all">全部条目</button>
+          <button class="status-chip" data-st="starred">★ 星标收藏</button>
+          <button class="status-chip" data-st="todo">📌 待精读</button>
+          <button class="status-chip" data-st="reading">🔬 精读中</button>
+          <button class="status-chip" data-st="done">✅ 已归档</button>
+
+          <div class="layout-toggle" title="切换浏览排版">
+            <button class="layout-btn active" data-layout="grid">双栏周刊</button>
+            <button class="layout-btn" data-layout="mobile">竖屏杂志</button>
+            <button class="layout-btn" data-layout="compact">紧凑速览</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categorized Literature Sections -->
+    <div id="feed-container"></div>
+  </main>
+
+  <!-- Slide-Over Deep Reading Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="inspector-drawer" id="inspector-drawer" aria-label="文献深度研读抽屉">
+    <div class="drawer-header">
+      <strong style="font-family:var(--font-serif);font-size:16.5px">🔬 文献深度研读与个人批注</strong>
+      <button class="btn" id="drawer-close-btn">关闭 Esc</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- Shared Modal Backdrop -->
+  <div class="modal-backdrop" id="modal-backdrop"></div>
+
+  <!-- Modal 1: Live arXiv API Radar -->
+  <section class="modal-dialog" id="arxiv-modal" role="dialog" aria-modal="true" aria-labelledby="arxiv-modal-title">
+    <div class="modal-header">
+      <h3 id="arxiv-modal-title">🌐 arXiv 实时预印本雷达（直连官方 API · 一键入库）</h3>
+      <button class="btn" data-close-modal>✕ 关闭</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0 0 10px;font-size:13px;color:var(--text-muted)">
+        告别视频原版“静态写死、过一周就作废”的致命痛点！点击下方专业检索预设或输入自定义语法，即可从 <code>export.arxiv.org</code> 实时拉取最新 <code>quant-ph / physics.atom-ph</code> 论文并一键收入你的文献库：
+      </p>
+      <div class="arxiv-preset-bar">
+        <button class="btn" data-arxiv-preset='all:"cavity QED" AND cat:quant-ph'>腔 QED 最新 (cavity QED)</button>
+        <button class="btn" data-arxiv-preset='ti:cavity AND (abs:Rydberg OR abs:"atom array")'>里德堡/原子阵列 + 腔</button>
+        <button class="btn" data-arxiv-preset='abs:"optical cavity" AND abs:"quantum network"'>光学腔量子网络</button>
+        <button class="btn" data-arxiv-preset='abs:"circuit QED" AND (abs:bosonic OR abs:cat)'>Circuit QED 玻色猫态</button>
+        <button class="btn" data-arxiv-preset='abs:cavity AND (abs:"spin squeezing" OR abs:superradiant)'>腔自旋压缩与超辐射</button>
+      </div>
+      <div class="arxiv-query-row">
+        <input type="text" id="arxiv-query-input" value='all:"cavity QED" AND cat:quant-ph' placeholder="输入 arXiv API 查询表达式..." />
+        <button class="btn btn-primary" id="arxiv-fetch-btn">立即实时检索</button>
+      </div>
+      <div id="arxiv-live-status" style="font-size:12.5px;color:var(--accent-cyan);margin-bottom:12px">
+        提示：点击上方任一腔 QED 专题预设即可发起实时联网抓取。
+      </div>
+      <div class="arxiv-live-list" id="arxiv-live-results"></div>
+    </div>
+  </section>
+
+  <!-- Modal 2: Manual Add / arXiv ID Auto-Fill / BibTeX & JSON Export -->
+  <section class="modal-dialog" id="add-modal" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+    <div class="modal-header">
+      <h3 id="add-modal-title">📥 收录新文献 &amp; 馆藏数据导出</h3>
+      <button class="btn" data-close-modal>✕ 关闭</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--border-subtle)">
+        <button class="btn btn-primary" type="button" id="export-all-bib-btn">⬇ 导出全库 BibTeX (.bib)</button>
+        <button class="btn" type="button" id="export-json-btn">⬇ 导出文献与批注备份 (.json)</button>
+      </div>
+
+      <form id="add-paper-form">
+        <div class="form-grid">
+          <div class="form-field full">
+            <label>通过 arXiv 编号一键自动补全（推荐）</label>
+            <div style="display:flex;gap:8px">
+              <input class="form-input" type="text" id="add-arxiv-id" placeholder="例如：2504.17078 或 arXiv:2504.17078" />
+              <button class="btn btn-amber" type="button" id="btn-autofill-arxiv">自动抓取元数据</button>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>所属腔 QED 板块 *</label>
+            <select class="form-input" id="add-category" required>
+              <option value="atom-array">01 原子阵列与腔耦合</option>
+              <option value="quantum-network">02 量子网络与光子互连</option>
+              <option value="circuit-qed">03 超导腔与玻色量子纠错</option>
+              <option value="nanophotonic">04 纳米光子腔与极强耦合</option>
+              <option value="many-body">05 腔介导多体与自旋压缩</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label>专属物理矢量图解模板 *</label>
+            <select class="form-input" id="add-schematic">
+              <option value="rydberg-cavity">F-P 光学腔 + 里德堡原子阵列</option>
+              <option value="cavity-microscope">腔内透镜并行多模腔显微镜</option>
+              <option value="fiber-cavity">光纤端面微腔 + 原子阵列</option>
+              <option value="quantum-network">双腔远程光子干涉量子网络</option>
+              <option value="ion-cavity">线性离子阱 + 倾斜光学谐振腔</option>
+              <option value="bosonic-cat">超导腔薛定谔猫态 Wigner 分布</option>
+              <option value="photonic-crystal">光子晶体纳米梁腔 + 缺陷发射体</option>
+              <option value="spin-squeezing">Bloch 球集体自旋压缩态</option>
+              <option value="many-body-xyz">腔光子介导全连接多体自旋网络</option>
+              <option value="superradiant-laser">Dicke 能级级联与压缩超辐射激光</option>
+            </select>
+          </div>
+
+          <div class="form-field full">
+            <label>中文导读标题 *</label>
+            <input class="form-input" type="text" id="add-zh-title" required placeholder="清晰概括核心物理突破..." />
+          </div>
+
+          <div class="form-field full">
+            <label>英文原题 (Original Title)</label>
+            <input class="form-input" type="text" id="add-en-title" placeholder="Paper original English title..." />
+          </div>
+
+          <div class="form-field">
+            <label>作者 / 课题组</label>
+            <input class="form-input" type="text" id="add-authors" placeholder="如：Chengyi Luo, ..., James K. Thompson" />
+          </div>
+
+          <div class="form-field">
+            <label>实验/理论物理平台标签</label>
+            <input class="form-input" type="text" id="add-platform" placeholder="如：87Sr 高精细度光学腔" />
+          </div>
+
+          <div class="form-field">
+            <label>发表年月</label>
+            <input class="form-input" type="text" id="add-date" placeholder="2026-03" />
+          </div>
+
+          <div class="form-field">
+            <label>真实原文链接 (URL，必填死规矩) *</label>
+            <input class="form-input" type="url" id="add-url" required placeholder="https://arxiv.org/abs/..." />
+          </div>
+
+          <div class="form-field full">
+            <label>核心哈密顿量或关键公式（支持 LaTeX 语法，可选）</label>
+            <input class="form-input" type="text" id="add-formula" placeholder="如：H = \hbar g (a^\dagger \sigma^- + a \sigma^+)" />
+          </div>
+
+          <div class="form-field full">
+            <label>核心摘要 *</label>
+            <textarea class="note-textarea" id="add-summary" required placeholder="提炼研究解决的核心痛点、实验方案与定量指标..."></textarea>
+          </div>
+
+          <div class="form-field full">
+            <label>物理锐评 &amp; 看点</label>
+            <input class="form-input" type="text" id="add-insight" placeholder="一句话点透对腔原子相互作用或量子计算架构的启发..." />
+          </div>
+        </div>
+
+        <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:10px">
+          <button class="btn" type="button" data-close-modal>取消</button>
+          <button class="btn btn-primary" type="submit">✓ 确认收录至文献库</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Modal 3: Razor-Sharp Critique vs Original Video -->
+  <section class="modal-dialog" id="critique-modal" role="dialog" aria-modal="true" aria-labelledby="critique-modal-title">
+    <div class="modal-header">
+      <h3 id="critique-modal-title">⚡ 对原视频「0代码手搓网页」的深度锐评与降维升级</h3>
+      <button class="btn" data-close-modal>✕ 关闭</button>
+    </div>
+    <div class="modal-body">
+      <div class="critique-grid">
+        <div class="critique-item">
+          <div class="critique-bad">❌ 原版痛点 1：一次性“死网页”，过一周彻底报废</div>
+          <div class="critique-good">✅ <strong>进化方案</strong>：从硬编码静态页面升级为<strong>「精选核验库 + arXiv 官方 API 实时雷达 + arXiv ID 自动抓取入库」</strong>双引擎。随时联网拉取最新 <code>quant-ph</code> 预印本并持久化保存。</div>
+        </div>
+        <div class="critique-item">
+          <div class="critique-bad">❌ 原版痛点 2：AI 小窗配图频频裂图、图文不符需返工</div>
+          <div class="critique-good">✅ <strong>进化方案</strong>：摒弃不可控的外部图片链接，专为腔 QED 手写 <strong>10 套高精度微动效物理矢量图解（SVG）</strong>——涵盖 F-P 腔驻波里德堡阻断、腔阵列显微镜、Wigner 猫态干涉条纹、光子晶体纳米梁与 Bloch 球自旋压缩，永不裂图且物理细节拉满。</div>
+        </div>
+        <div class="critique-item">
+          <div class="critique-bad">❌ 原版痛点 3：泛娱乐新闻卡片，缺乏硬核学术生产力</div>
+          <div class="critique-good">✅ <strong>进化方案</strong>：内置 <strong>KaTeX 有效哈密顿量公式渲染</strong>、物理平台/耦合机制标签、<strong>一键复制 Overleaf 标准 BibTeX 与 Markdown 读书卡</strong>、以及「待读 → 精读中 → 已归档」工作流与个人批注抽屉。</div>
+        </div>
+        <div class="critique-item">
+          <div class="critique-bad">❌ 原版痛点 4：所谓“工作台”只是简陋九宫格书签堆砌</div>
+          <div class="critique-good">✅ <strong>进化方案</strong>：打造真正的<strong>量子科研指挥舱工作台</strong>——不仅跨站实时同步这里的待读队列与批注、预置你的《经纬 · Jingwei》知识星图与自定义站点管理器，更内嵌<strong>「腔-原子强耦合协同参数 C 与真空拉比劈裂光谱实时仿真仪」</strong>！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (Zero-build file:// AND GitHub Pages compatible) -->
+  <script src="./assets/physics-svg.js"></script>
+  <script src="./assets/papers-data.js"></script>
+  <script src="./assets/literature.js"></script>
+</body>
+</html>
